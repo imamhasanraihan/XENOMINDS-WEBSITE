@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xenominds - 3D Print Estimator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>: root{ --bg: #0b1020; --card: #141b2b; --primary: #4e8cff; --text: #e9f0ff; --muted: #a6aebb; } *{box-sizing: border-box} body{margin: 0; font-family: Inter, system-ui, Arial; background: #0b1020; color: var(--text); } header{position: sticky; top: 0; background: #11162a; padding: 14px 20px; border-bottom: 1px solid #2a2a2a} header .brand{font-weight: 700; font-size: 1.05rem} .container{max-width: 1100px; margin: 0 auto; padding: 0 20px} .hero{padding: 40px 0 20px} .hero h1{font-size: 2.2rem; margin: 0 0 10px} .grid{display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start} .card{background: var(--card); border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px} .section{margin: 28px 0} h2{margin: 0 0 12px; font-size: 1.25rem} label{display: block; margin: 10px 0 6px} input, select {padding: 10px; width: 100%; border-radius: 6px; border: 1px solid #333; background: #111827; color: #fff}
+    #stlPreview{height:200px; background:#0a0a0a; border:1px dashed #555; display:flex; align-items:center; justify-content:center; color:#888}
+    #result{font-family: monospace; white-space: pre-wrap; background:#0b1220; padding:12px; border-radius:8px; border:1px solid #2a2a2a}
+    .btn{background:var(--primary); color:white; border:none; padding:12px 16px; border-radius:6px; cursor:pointer}
+  </style>
+</head>
+<body>
+  <header class="container" aria-label="Top bar">
+    <div class="brand">Xenominds</div>
+  </header>
+
+  <main class="container">
+    <section class="hero section">
+      <h1>Publish a free, customizable landing page with a built-in 3D print estimator</h1>
+      <p>Upload your STL, pick a material, set infill, and instantly see weight and price estimates in BDT. All hosted for free on GitHub Pages.</p>
+    </section>
+
+    <section class="grid section" aria-label="Uploader & Estimator">
+      <div class="card" id="uploadCard">
+        <h2>1) Upload your STL</h2>
+        <input type="file" id="stlInput" accept=".stl" />
+        <div id="stlPreview" style="margin-top:12px;">STL preview area (ASCII STL only in this starter)</div>
+      </div>
+
+      <div class="card" id="calcCard">
+        <h2>2) Configure & Estimate</h2>
+        <label for="material">Material</label>
+        <select id="material" aria-label="Material">
+          <option value="PLA" data-density="1.24" data-price="5">PLA</option>
+          <option value="PETG" data-density="1.27" data-price="7">PETG</option>
+          <option value="ABS" data-density="1.04" data-price="6">ABS</option>
+          <option value="TPU" data-density="1.20" data-price="9">TPU</option>
+          <option value="CarbonPLA" data-density="1.30" data-price="10">Carbon PLA</option>
+        </select>
+
+        <label for="infill">Infill (%)</label>
+        <input type="number" id="infill" min="0" max="100" value="20" />
+
+        <label for="shellFactor" style="margin-top:8px">Shell/Other adjustments (optional)</label>
+        <input type="number" id="shellFactor" min="0.5" max="2" step="0.1" value="1" />
+
+        <h3 style="margin-top:14px">Estimate</h3>
+        <div id="result">Weight: N/A g\nCost (BDT): N/A</div>
+
+        <button class="btn" id="publishBtn" style="margin-top:12px" disabled>Prepare for Publish (GitHub Pages)</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Simple ASCII STL parser (basic; for demo use robust lib in production)
+    // This estimates volume by summing signed volumes of triangles from origin.
+    function parseASCIIStlVolume(text) {
+      const verts = [];
+      const lines = text.split(/\\r?\\n/);
+      for (let i = 0; i < lines.length; i++) {
+        const m = lines[i].trim().match(/^vertex\\s+([+-]?[0-9.eE]+)\\s+([+-]?[0-9.eE]+)\\s+([+-]?[0-9.eE]+)$/i);
+        if (m) {
+          verts.push([parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3])]);
+        }
+      }
+      let vol = 0;
+      for (let i = 0; i + 2 < verts.length; i += 3) {
+        const a = verts[i], b = verts[i+1], c = verts[i+2];
+        const v = (
+          a[0]*(b[1]*c[2] - b[2]*c[1]) +
+          a[1]*(b[2]*c[0] - b[0]*c[2]) +
+          a[2]*(b[0]*c[1] - b[1]*c[0])
+        ) / 6.0;
+        vol += v;
+      }
+      return Math.abs(vol) / 1000.0; // cc
+    }
+
+    const stlInput = document.getElementById('stlInput');
+    const stlPreview = document.getElementById('stlPreview');
+    const materialSel = document.getElementById('material');
+    const infillInput = document.getElementById('infill');
+    const shellFactorInput = document.getElementById('shellFactor');
+    const resultDiv = document.getElementById('result');
+    const publishBtn = document.getElementById('publishBtn');
+
+    let latestVolumeCc = null;
+
+    stlInput.addEventListener('change', async () => {
+      const file = stlInput.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        if (!text.includes('solid') && !text.includes('facet')) {
+          stlPreview.textContent = 'Unsupported STL (non-ASCII/empty).';
+          latestVolumeCc = null;
+          publishBtn.disabled = true;
+          return;
+        }
+        const volCc = parseASCIIStlVolume(text);
+        latestVolumeCc = volCc;
+        stlPreview.textContent = `STL parsed. Approximate solid volume: ${volCc.toFixed(2)} cc`;
+        updateEstimate();
+      } catch (e) {
+        stlPreview.textContent = 'Error reading STL: ' + e.message;
+        latestVolumeCc = null;
+        publishBtn.disabled = true;
+      }
+    });
+
+    function updateEstimate() {
+      if (latestVolumeCc == null) return;
+      const materialOption = materialSel.selectedOptions[0];
+      const density = parseFloat(materialOption.getAttribute('data-density')) || 1.2;
+      const pricePerG = parseFloat(materialOption.getAttribute('data-price')) || 5;
+
+      const infill = Math.max(0, Math.min(100, parseFloat(infillInput.value) || 0)) / 100;
+      const shellFactor = parseFloat(shellFactorInput.value) || 1;
+
+      const massG = latestVolumeCc * density * infill * shellFactor;
+      const costBDT = massG * pricePerG;
+
+      resultDiv.textContent = `Weight: ${massG.toFixed(2)} g
+Cost (BDT): ${costBDT.toFixed(2)}`;
+
+      publishBtn.disabled = false;
+    }
+
+    materialSel.addEventListener('change', updateEstimate);
+    infillInput.addEventListener('input', updateEstimate);
+    shellFactorInput.addEventListener('input', updateEstimate);
+
+    publishBtn.addEventListener('click', () => {
+      alert('To publish: commit your code to GitHub, push to main, and enable GitHub Pages (Settings > Pages) for your repo. Then visit https://your-username.github.io/your-repo/. You can connect a custom domain later if you own one.');
+    });
+  </script>
+</body>
+</html>
