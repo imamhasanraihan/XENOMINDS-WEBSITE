@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /orders.html
+
+Sitemap: https://imamhasanraihan.github.io/XENOMINDS-WEBSITE/sitemap.xml
