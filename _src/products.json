@@ -469,15 +469,7 @@
    "lfr-16ch-ir-array"
   ],
   "variants": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Arduino_nano_isometr.jpg?width=800"
-  ],
-  "credit": {
-   "by": "MakeMagazinDE",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Arduino_nano_isometr.jpg"
-  }
+  "images": []
  },
  {
   "id": "tb6612fng-driver",
@@ -569,15 +561,7 @@
    "esp32-devkit"
   ],
   "variants": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/HC_SR04_Ultrasonic_Module.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Suyash Dwivedi",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:HC_SR04_Ultrasonic_Module.jpg"
-  }
+  "images": []
  },
  {
   "id": "jumper-wire-set",
@@ -629,15 +613,7 @@
   ],
   "faq": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/FF_Jumper_Wires.jpg?width=800"
-  ],
-  "credit": {
-   "by": "oomlout (Flickr)",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:FF_Jumper_Wires.jpg"
-  }
+  "images": []
  },
  {
   "id": "custom-3d-printing",
@@ -734,15 +710,7 @@
    "usb-cable-a-b",
    "breadboard-830"
   ],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Arduino_Uno_R3_development_board_%281%29.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Suyash Dwivedi",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Arduino_Uno_R3_development_board_%281%29.jpg"
-  }
+  "images": []
  },
  {
   "id": "arduino-mega-2560",
@@ -796,15 +764,7 @@
   "fbt": [
    "usb-cable-a-b"
   ],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Arduino_MEGA_2560_R3%2C_front_side.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Dsimic",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Arduino_MEGA_2560_R3%2C_front_side.jpg"
-  }
+  "images": []
  },
  {
   "id": "arduino-pro-mini",
@@ -850,15 +810,7 @@
    "cp2102-usb-ttl",
    "header-pins"
   ],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Arduino_Pro_Mini.jpg?width=800"
-  ],
-  "credit": {
-   "by": "shiu_ (Flickr)",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Arduino_Pro_Mini.jpg"
-  }
+  "images": []
  },
  {
   "id": "nodemcu-esp8266",
@@ -912,15 +864,7 @@
   "fbt": [
    "relay-module-1ch"
   ],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/NodeMCU_DEVKIT_1.0.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Vowstar",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:NodeMCU_DEVKIT_1.0.jpg"
-  }
+  "images": []
  },
  {
   "id": "esp32-cam",
@@ -1013,15 +957,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Raspberry_Pi_Pico_oblique.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Phiarc",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_oblique.jpg"
-  }
+  "images": []
  },
  {
   "id": "usb-cable-a-b",
@@ -1055,15 +991,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/A-B_Usb_Cable.jpg?width=800"
-  ],
-  "credit": {
-   "by": "oomlout (Flickr)",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:A-B_Usb_Cable.jpg"
-  }
+  "images": []
  },
  {
   "id": "usb-cable-mini",
@@ -1552,15 +1480,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%B3dulo_Sensor_Seguidor_de_Linha_IR_HW-201_%28Vista_Frontal%29.png?width=800"
-  ],
-  "credit": {
-   "by": "Luiz Augusto Souza de Mesquita",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Sensor_Seguidor_de_Linha_IR_HW-201_%28Vista_Frontal%29.png"
-  }
+  "images": []
  },
  {
   "id": "dht11-sensor",
@@ -1608,15 +1528,7 @@
    ]
   ],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Dht11.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Edwiyanto",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Dht11.jpg"
-  }
+  "images": []
  },
  {
   "id": "dht22-sensor",
@@ -1655,15 +1567,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/AM2302_%28DHT22%29_digital_temperature_and_humidity_sensor_module.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Suyash Dwivedi",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:AM2302_%28DHT22%29_digital_temperature_and_humidity_sensor_module.jpg"
-  }
+  "images": []
  },
  {
   "id": "mpu6050-gy521",
@@ -1702,15 +1606,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/GY-521_MPU-6050_Module_3_Axis_Gyroscope_%2B_Accelerometer_0487.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Nevit Dilmen",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:GY-521_MPU-6050_Module_3_Axis_Gyroscope_%2B_Accelerometer_0487.jpg"
-  }
+  "images": []
  },
  {
   "id": "soil-moisture-capacitive",
@@ -1779,15 +1675,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%B3dulo_Sensor_de_Chuva_-_N%C3%ADvel_de_%C3%81gua_HW-038_%28Vista_Frontal%29.png?width=800"
-  ],
-  "credit": {
-   "by": "Luiz Augusto Souza de Mesquita",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Sensor_de_Chuva_-_N%C3%ADvel_de_%C3%81gua_HW-038_%28Vista_Frontal%29.png"
-  }
+  "images": []
  },
  {
   "id": "pir-hc-sr501",
@@ -1826,15 +1714,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%B3dulo_Sensor_de_Presen%C3%A7a_PIR_%28Lente_Fresnel_-_Vista_Frontal%29.png?width=800"
-  ],
-  "credit": {
-   "by": "Luiz Augusto Souza de Mesquita",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Sensor_de_Presen%C3%A7a_PIR_%28Lente_Fresnel_-_Vista_Frontal%29.png"
-  }
+  "images": []
  },
  {
   "id": "ldr-light-sensor",
@@ -2056,15 +1936,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Sonda_de_Temperatura_Imperme%C3%A1vel_DS18B20.png?width=800"
-  ],
-  "credit": {
-   "by": "Luiz Augusto Souza de Mesquita",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Sonda_de_Temperatura_Imperme%C3%A1vel_DS18B20.png"
-  }
+  "images": []
  },
  {
   "id": "jsn-sr04t-waterproof",
@@ -2440,15 +2312,7 @@
   "fbt": [
    "wheel-65mm"
   ],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Motor_DC_Amarelo_com_Caixa_de_Redu%C3%A7%C3%A3o_%28Vista_Frontal-Lateral%29.png?width=800"
-  ],
-  "credit": {
-   "by": "Luiz Augusto Souza de Mesquita",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Motor_DC_Amarelo_com_Caixa_de_Redu%C3%A7%C3%A3o_%28Vista_Frontal-Lateral%29.png"
-  }
+  "images": []
  },
  {
   "id": "sg90-servo",
@@ -2487,15 +2351,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Tower_Pro_SG90_micro_servo_motor.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Suyash Dwivedi",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Tower_Pro_SG90_micro_servo_motor.jpg"
-  }
+  "images": []
  },
  {
   "id": "mg996r-servo",
@@ -2569,15 +2425,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/28BYJ-48_unipolar_stepper_motor_with_ULN2003_driver.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Kushagra Keshari",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:28BYJ-48_unipolar_stepper_motor_with_ULN2003_driver.jpg"
-  }
+  "images": []
  },
  {
   "id": "nema17-stepper",
@@ -2618,15 +2466,7 @@
   "fbt": [
    "a4988-driver"
   ],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Nema_17_Stepper_Motor.jpg?width=800"
-  ],
-  "credit": {
-   "by": "oomlout (Flickr)",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Nema_17_Stepper_Motor.jpg"
-  }
+  "images": []
  },
  {
   "id": "dc-motor-130",
@@ -2660,15 +2500,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Mini_Motor_DC_%28Vista_Lateral%29.png?width=800"
-  ],
-  "credit": {
-   "by": "Luiz Augusto Souza de Mesquita",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Mini_Motor_DC_%28Vista_Lateral%29.png"
-  }
+  "images": []
  },
  {
   "id": "l298n-driver",
@@ -2707,15 +2539,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%B3dulo_Driver_de_Motor_Ponte_H_L298N_%28Vista_Superior%29.png?width=800"
-  ],
-  "credit": {
-   "by": "Luiz Augusto Souza de Mesquita",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Driver_de_Motor_Ponte_H_L298N_%28Vista_Superior%29.png"
-  }
+  "images": []
  },
  {
   "id": "l293d-motor-shield",
@@ -2750,15 +2574,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Motor_Shield_HW-130_V0.0.4_para_Arduino_%28Vista_Superior%29.png?width=800"
-  ],
-  "credit": {
-   "by": "Luiz Augusto Souza de Mesquita",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Motor_Shield_HW-130_V0.0.4_para_Arduino_%28Vista_Superior%29.png"
-  }
+  "images": []
  },
  {
   "id": "drv8833-driver",
@@ -2828,15 +2644,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/A4988_stepper_motor_driver.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Kushagra Keshari",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:A4988_stepper_motor_driver.jpg"
-  }
+  "images": []
  },
  {
   "id": "drv8825-driver",
@@ -2981,15 +2789,7 @@
   ],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/SRD-05VDC-SL-C_5V_one-channel_relay_module.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Suyash Dwivedi",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:SRD-05VDC-SL-C_5V_one-channel_relay_module.jpg"
-  }
+  "images": []
  },
  {
   "id": "relay-module-4ch",
@@ -3102,15 +2902,7 @@
   ],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/NRF24l01_Nordic_Semiconductor_radio.JPG?width=800"
-  ],
-  "credit": {
-   "by": "Dmcole",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:NRF24l01_Nordic_Semiconductor_radio.JPG"
-  }
+  "images": []
  },
  {
   "id": "rfid-rc522",
@@ -3145,15 +2937,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/RFID-RC522_photo.jpg?width=800"
-  ],
-  "credit": {
-   "by": "Giacomo Alessandroni",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:RFID-RC522_photo.jpg"
-  }
+  "images": []
  },
  {
   "id": "rtc-ds3231",
@@ -3334,15 +3118,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%B3dulo_Regulador_de_Tens%C3%A3o_Step-Down_LM259S_%28Vista_Superior%29.png?width=800"
-  ],
-  "credit": {
-   "by": "Luiz Augusto Souza de Mesquita",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Regulador_de_Tens%C3%A3o_Step-Down_LM259S_%28Vista_Superior%29.png"
-  }
+  "images": []
  },
  {
   "id": "mt3608-boost",
@@ -3425,15 +3201,7 @@
    ]
   ],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/TP4056_board_P1089956.jpg?width=800"
-  ],
-  "credit": {
-   "by": "-stk",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:TP4056_board_P1089956.jpg"
-  }
+  "images": []
  },
  {
   "id": "li-ion-18650",
@@ -3892,15 +3660,7 @@
   "fbt": [
    "solder-wire"
   ],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Soldering_iron_%28UK_Plug%29.jpg?width=800"
-  ],
-  "credit": {
-   "by": "oomlout (Flickr), Bomazi",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Soldering_iron_%28UK_Plug%29.jpg"
-  }
+  "images": []
  },
  {
   "id": "solder-wire",
@@ -3994,15 +3754,7 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": [
-   "https://commons.wikimedia.org/wiki/Special:FilePath/Heat-shrink_tubing.jpg?width=800"
-  ],
-  "credit": {
-   "by": "oomlout (Flickr)",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "src": "https://commons.wikimedia.org/wiki/File:Heat-shrink_tubing.jpg"
-  }
+  "images": []
  },
  {
   "id": "custom-name-keychain",

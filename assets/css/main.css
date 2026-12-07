@@ -336,6 +336,3 @@ input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none}
 .gal .main img{transition:transform .25s}
 
 [hidden]{display:none!important}
-/* openly licensed product photos: show the whole part on white, never crop */
-.card .im img.ext,.gal .main img.ext,.gal .thumbs img.ext,.sres .th img.ext,.ci .th img.ext,.fbt .th img.ext{object-fit:contain;background:#fff}
-.pcredit{font-size:12px;line-height:1.5;color:var(--mut,#8a8a8a);margin:10px 0 0}.pcredit a{color:inherit}

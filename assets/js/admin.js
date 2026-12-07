@@ -91,7 +91,7 @@ function renderEditor() {
   <div class="cta">${p._new ? "" : `<a class="btn sm ghost" href="products/${esc(p.id)}.html" target="_blank" rel="noopener">View page</a>`}<button class="btn sm ghost" id="dupBtn">Duplicate</button><button class="btn sm danger" id="delBtn">Delete</button></div></div>
   <div class="sec"><h2>Photos</h2><div class="photos" id="photos">${(p.images || []).map((im, i) => `<div class="ph"><img src="${esc(S.previews.get(im) || im)}" alt="">${i === 0 ? '<span class="tag">Main</span>' : ""}<div class="b"><button type="button" data-mv="-1" data-i="${i}" aria-label="Move left">‹</button><button type="button" data-rm="${i}" aria-label="Remove photo">🗑</button><button type="button" data-mv="1" data-i="${i}" aria-label="Move right">›</button></div></div>`).join("")}
   <label class="ph add">+ Add photos<br><small>JPG/PNG, auto-resized</small><input type="file" id="phIn" accept="image/*" multiple hidden></label></div>
-  <p class="muted" style="font-size:13px;margin:10px 0 0">${p.images?.length ? "The first photo is the main one." + (p.credit && /^https?:/.test(p.images[0]) ? ` Current main photo: openly licensed (${esc(p.credit.license)}, ${esc(p.credit.by)}) — upload your own and move it first to replace it.` : "") : "No photo yet — the drawn illustration is shown. Use your own photos only."}</p></div>
+  <p class="muted" style="font-size:13px;margin:10px 0 0">${p.images?.length ? "The first photo is the main one." : "No photo yet — the drawn illustration is shown. Use your own photos only."}</p></div>
   <div class="sec"><h2>Basics</h2>
   <div class="fld"><label for="e_name">Product name</label><input id="e_name" data-k="name" value="${esc(p.name)}"></div>
   <div class="g2"><div class="fld"><label for="e_id">Page address (ID) <small>${p._new ? "letters, numbers and -" : "changing it breaks old links"}</small></label><input id="e_id" value="${esc(p.id)}" ${p._new ? "" : "readonly"}></div>
@@ -192,7 +192,7 @@ function validate() {
   }
   return "";
 }
-const clean = () => S.products.map(p => { const q = { ...p }; delete q._new; if (q.credit && !/^https?:/.test(q.images?.[0] || "")) delete q.credit; q.specs = (q.specs || []).filter(r => r[0] || r[1]); q.faq = (q.faq || []).filter(r => r[0] || r[1]);
+const clean = () => S.products.map(p => { const q = { ...p }; delete q._new; q.specs = (q.specs || []).filter(r => r[0] || r[1]); q.faq = (q.faq || []).filter(r => r[0] || r[1]);
   q.variants = (q.variants || []).filter(v => v[0]).map(v => [v[0], v[1] || ""]); return q; });
 $("#saveBtn").addEventListener("click", async () => {
   const msg = $("#saveMsg"), btn = $("#saveBtn");
