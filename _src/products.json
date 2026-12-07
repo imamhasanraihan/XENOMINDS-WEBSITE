@@ -4208,7 +4208,12 @@
    "superhero-keychain",
    "minecraft-keychain"
   ],
-  "images": []
+  "images": [
+   "assets/img/gifts/anime-ninja-keychain-1.jpg",
+   "assets/img/gifts/anime-ninja-keychain-2.jpg",
+   "assets/img/gifts/anime-ninja-keychain-3.jpg",
+   "assets/img/gifts/anime-ninja-keychain-4.jpg"
+  ]
  },
  {
   "id": "superhero-keychain",
@@ -4275,7 +4280,12 @@
    "anime-ninja-keychain",
    "gamepad-keychain"
   ],
-  "images": []
+  "images": [
+   "assets/img/gifts/superhero-keychain-1.jpg",
+   "assets/img/gifts/superhero-keychain-2.jpg",
+   "assets/img/gifts/superhero-keychain-3.jpg",
+   "assets/img/gifts/superhero-keychain-4.jpg"
+  ]
  },
  {
   "id": "football-keychain",
@@ -4330,7 +4340,12 @@
    "gamepad-keychain",
    "bike-keychain"
   ],
-  "images": []
+  "images": [
+   "assets/img/gifts/football-keychain-1.jpg",
+   "assets/img/gifts/football-keychain-2.jpg",
+   "assets/img/gifts/football-keychain-3.jpg",
+   "assets/img/gifts/football-keychain-4.jpg"
+  ]
  },
  {
   "id": "minecraft-keychain",
@@ -4385,7 +4400,11 @@
    "gamepad-keychain",
    "anime-ninja-keychain"
   ],
-  "images": []
+  "images": [
+   "assets/img/gifts/minecraft-keychain-1.jpg",
+   "assets/img/gifts/minecraft-keychain-2.jpg",
+   "assets/img/gifts/minecraft-keychain-3.jpg"
+  ]
  },
  {
   "id": "gamepad-keychain",
@@ -4452,7 +4471,11 @@
    "minecraft-keychain",
    "football-keychain"
   ],
-  "images": []
+  "images": [
+   "assets/img/gifts/gamepad-keychain-1.jpg",
+   "assets/img/gifts/gamepad-keychain-2.jpg",
+   "assets/img/gifts/gamepad-keychain-3.jpg"
+  ]
  },
  {
   "id": "bike-keychain",
@@ -4515,7 +4538,10 @@
    "bike-key-tag",
    "gamepad-keychain"
   ],
-  "images": []
+  "images": [
+   "assets/img/gifts/bike-keychain-1.jpg",
+   "assets/img/gifts/bike-keychain-2.jpg"
+  ]
  },
  {
   "id": "flynova-spinner",
@@ -4576,6 +4602,15 @@
    "gamepad-keychain",
    "minecraft-keychain"
   ],
-  "images": []
+  "images": [
+   "assets/img/gifts/flynova-spinner-1.jpg",
+   "assets/img/gifts/flynova-spinner-2.jpg",
+   "assets/img/gifts/flynova-spinner-3.jpg",
+   "assets/img/gifts/flynova-spinner-4.jpg",
+   "assets/img/gifts/flynova-spinner-5.jpg",
+   "assets/img/gifts/flynova-spinner-6.jpg",
+   "assets/img/gifts/flynova-spinner-7.jpg",
+   "assets/img/gifts/flynova-spinner-8.jpg"
+  ]
  }
 ]
