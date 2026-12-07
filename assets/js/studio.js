@@ -450,15 +450,18 @@ const SYN = { red: "Red", pink: "Pink", "baby pink": "Baby Pink", "light pink": 
   লাল: "Red", গোলাপি: "Pink", নীল: "Blue", সবুজ: "Green", হলুদ: "Yellow", সাদা: "White", কালো: "Black", বেগুনি: "Purple", কমলা: "Orange", সোনালি: "Silk Gold" };
 const STYLE = { cute: "Fredoka", kids: "Luckiest Guy", child: "Chewy", cursive: "Pacifico", script: "Dancing Script", handwriting: "Caveat", romantic: "Great Vibes", love: "Great Vibes", elegant: "Playfair Display", classy: "Cinzel", royal: "Cinzel", bold: "Anton", strong: "Archivo Black", gaming: "Orbitron", gamer: "Orbitron", tech: "Audiowide", robot: "Orbitron", military: "Black Ops One", comic: "Bangers", graffiti: "Permanent Marker", bangla: "Baloo Da 2", bengali: "Baloo Da 2", বাংলা: "Baloo Da 2", simple: "Poppins", modern: "Montserrat" };
 function colorWord(s) { const keys = Object.keys(SYN).sort((a, b) => b.length - a.length); for (const k of keys) if (new RegExp(`(^|[^a-z])${k}([^a-z]|$)`, "i").test(s)) return SYN[k]; for (const f of FIL) if (s.includes(f.name.toLowerCase())) return f.name; return null; }
-function partWord(s) { if (/\b(text|letter|letters|name|word|writing|font)\b|লেখা|নাম/.test(s)) return "text"; if (/\b(border|edge|rim|outline)\b/.test(s)) return "border"; if (/\blogo\b/.test(s)) return "logo"; if (/\b(base|background|bg|body|plate|board|back)\b/.test(s)) return "base"; return null; }
-function setColor(part, name, log) {
+function partWord(s) { if (/\b(text|letter|letters|name|word|writing|font)\b|লেখা|নাম/.test(s)) return "text"; if (/\b(border|edge|rim|outline)\b/.test(s)) return "border"; if (/\blogo\b/.test(s)) return "logo"; if (/\b(base|background|bg|body|plate|board|back|hearts?|stars?|circles?|keychains?|key ?chains?|tags?|signs?|shapes?|pieces?|hexagons?|badges?|shields?)\b/.test(s)) return "base"; return null; }
+function setColor(part, name, log, noContrast) {
   const f = filByName(name); if (!f) return;
   if (f.stock === false) { const alt = inStock.filter(x => x.name !== name).slice(0, 4).map(x => x.name).join(", "); log.push(`${f.name} is out of stock right now. In stock: ${alt}…`); return; }
   const other = partsUsed().filter(p => p !== part).map(p => D.colors[p]);
   if (!other.includes(f.name) && new Set([...other, f.name]).size > MAXC) { log.push(`That would make ${MAXC + 1} colours — the limit is ${MAXC}. Reuse a colour you already have for one part.`); return; }
   if (!partsUsed().includes(part)) { if (part === "border") D.border = true; else if (part === "logo") { log.push("Add a logo first (step 3), then I can colour it."); return; } }
   D.colors[part] = f.name; log.push(`${PARTNAME[part]} → ${f.name}.`);
-  // letters must stand out from the base
+  if (!noContrast) contrast(part, f, log);
+}
+// letters must stand out from the base
+function contrast(part, f, log) {
   if (D.colors.text === D.colors.base) { const other = part === "text" ? "base" : "text", lum = h => { const n = parseInt(h.slice(1), 16); return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11; };
     const alt = inStock.filter(c => c.name !== f.name).sort((a, b) => Math.abs(lum(b.hex) - lum(f.hex)) - Math.abs(lum(a.hex) - lum(f.hex)))
       .find(c => usedColors().includes(c.name) || usedColors().length < MAXC);
@@ -484,7 +487,12 @@ function localBot(msg) {
   else if (/smaller|decrease|ছোট/.test(s)) { D.h = clamp(+(D.h / 1.15).toFixed(1), 5, 40); log.push(`Smaller letters: ${D.h} mm.`); changed = true; }
   const qty = s.match(/(\d{2,5})\s*(pcs|pieces|pc|keychains|units)/); if (qty) { D.qty = +qty[1]; log.push(`Quantity → ${D.qty}.`); changed = true; }
   // colours: split into clauses so "pink base and white text" works
-  for (const cl of s.split(/,| and |;|\bwith\b|\bon\b/)) { const c = colorWord(cl); if (!c) continue; const p = partWord(cl) || (/\b(letters?|text)\b/.test(s) && !/\b(base|background)\b/.test(cl) ? "text" : null) || "base"; setColor(p, c, log); changed = true; }
+  const done = new Set(); let last = null;
+  for (const cl of s.split(/,| and |;|\bwith\b|\bon\b/)) { const c = colorWord(cl); if (!c) continue;
+    let p = partWord(cl) || (/\b(letters?|text)\b/.test(s) && !/\b(base|background)\b/.test(cl) ? "text" : null) || "base";
+    if (done.has(p)) p = ["base", "text", "border"].find(x => !done.has(x)) || p;  // "black and gold sign" → black base, gold letters
+    done.add(p); setColor(p, c, log, true); last = p; changed = true; }
+  if (last && D.colors.text === D.colors.base) { const f = filByName(D.colors[last]); if (f) contrast(done.has("text") && done.has("base") ? "text" : last, f, log); }
   if (/colou?rs?.*(available|stock|have)|which colou?r|কি কি রং/.test(s)) log.push(`In stock now: ${inStock.map(f => f.name).join(", ")}. You can use up to ${MAXC} colours.`);
   if (/price|cost|how much|দাম/.test(s)) { const p = price(); log.push(p.quote ? "That's a bulk order — press “Bulk / company quote” and we'll send a special price." : `This design is ${tk(p.total)} (${tk(p.unit)} each) plus delivery.`); }
   if (/idea|suggest|help|what should|recommend|gift/.test(s) && !changed) log.push(
