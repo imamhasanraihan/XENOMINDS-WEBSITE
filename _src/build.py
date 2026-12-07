@@ -27,11 +27,23 @@ def ico(name):
          "arrow": '<path d="M7 17 17 7M9 7h8v8"/>', "orders": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'}[name]
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 
+def isurl(im): return im.startswith(("http://", "https://"))
+def isrc(r, im): return im if isurl(im) else r + im
+def icls(im): return ' class="ext"' if isurl(im) else ""
+
 def pimg(p, r, v=None, eager=False):
-    """Real photo if the shop uploaded one, otherwise the drawn illustration."""
+    """Real photo (uploaded, or an openly licensed one with credit), otherwise the drawn illustration."""
     if p.get("images"):
-        return f'<img src="{r}{E(p["images"][0])}" alt="{E(p["name"])}" {"" if eager else 'loading="lazy" '}decoding="async">'
+        im = p["images"][0]
+        return f'<img{icls(im)} src="{E(isrc(r, im))}" alt="{E(p["name"])}" {"" if eager else 'loading="lazy" '}decoding="async">'
     return product_art(p, v)
+
+def credit_html(p, r):
+    c = p.get("credit")
+    if not (c and p.get("images") and isurl(p["images"][0])): return ""
+    return (f'<p class="pcredit">Photo: <a href="{E(c["src"])}" target="_blank" rel="noopener">{E(c["by"])}</a>, '
+            f'<a href="{E(c["licenseUrl"])}" target="_blank" rel="noopener license">{E(c["license"])}</a>, via Wikimedia Commons. '
+            f'Representative photo — the item you receive may differ slightly in colour or board marking. <a href="{r}photo-credits.html">All credits</a></p>')
 
 def stock_info(p):
     s = p["stock"]
@@ -99,7 +111,7 @@ def footer(r):
 <div><h4>Shop</h4><ul><li><a href="{r}xenominds.html">Xeno Minds — Robotics</a></li><li><a href="{r}chotto-surprise.html">Chotto Surprise — Gifts</a></li><li><a href="{r}products/lfr-16ch-ir-array.html">16-CH LFR Array</a></li><li><a href="{r}3d-print-quote.html">3D Print Quote</a></li><li><a href="{r}chotto-surprise.html#custom">Custom &amp; bulk orders</a></li></ul></div>
 <div><h4>Help</h4><ul><li><a href="{r}orders.html">My orders</a></li><li><a href="{r}shipping-policy.html">Delivery</a></li><li><a href="{r}return-policy.html">Returns &amp; refunds</a></li><li><a href="{r}contact.html">Contact</a></li><li><a href="{r}index.html#faq">FAQ</a></li></ul></div>
 <div><h4>Contact</h4><ul><li>Call: <a href="tel:+88{C["phone"]}">{C["phoneDisplay"]}</a></li><li><a href="https://wa.me/{C["whatsapp"]}" rel="noopener">WhatsApp us</a></li>{em}<li><a href="{r}community.html">Next Gen Robotics BD</a></li><li><a href="{r}about.html">About us</a></li>{fb}</ul></div>
-</div><div class="bot"><span>© <span data-year>{datetime.date.today().year}</span> Xeno Minds × Chotto Surprise · {C["city"]}</span><span><a href="{r}privacy-policy.html">Privacy</a> · <a href="{r}terms.html">Terms</a></span></div></div></footer>'''
+</div><div class="bot"><span>© <span data-year>{datetime.date.today().year}</span> Xeno Minds × Chotto Surprise · {C["city"]}</span><span><a href="{r}privacy-policy.html">Privacy</a> · <a href="{r}terms.html">Terms</a> · <a href="{r}photo-credits.html">Photo credits</a></span></div></div></footer>'''
 
 def page(path, title, desc, body, schema=(), cur="", head="", scripts=(), og=None, index=True, ogtype="website"):
     r = "../" * path.count("/")
@@ -249,7 +261,7 @@ def product(p):
     variants = p["variants"]
     thumbs = ""
     if len(p.get("images") or []) > 1:
-        thumbs = '<div class="thumbs">' + "".join(f'<button aria-pressed="{str(i == 0).lower()}" aria-label="Photo {i + 1}"><img src="{r}{E(im)}" alt="" loading="lazy"></button>' for i, im in enumerate(p["images"])) + '</div>'
+        thumbs = '<div class="thumbs">' + "".join(f'<button aria-pressed="{str(i == 0).lower()}" aria-label="Photo {i + 1}"><img{icls(im)} src="{E(isrc(r, im))}" alt="" loading="lazy"></button>' for i, im in enumerate(p["images"])) + '</div>'
     elif variants and p["art"] in ("keychain", "couple", "plate", "buddy", "keytag") and not p.get("images"):
         thumbs = '<div class="thumbs">' + "".join(f'<button aria-pressed="{str(i == 0).lower()}" aria-label="{E(v[0])}">{product_art(p, v)}</button>' for i, v in enumerate(variants)) + '</div>'
     opts = ""
@@ -281,7 +293,7 @@ def product(p):
     rel = [x for x in PRODUCTS if x["brand"] == p["brand"] and x["id"] != p["id"]]
     rel.sort(key=lambda x: (x["cat"] != p["cat"], x["pop"])); rel = rel[:4]
     sch, bc = crumbs([("Home", "index.html"), (BRANDS[p["brand"]], SHOP[p["brand"]]), (p["name"], p["url"])])
-    img = BASE + (p["images"][0] if p.get("images") else f"assets/img/p/{p['id']}.png")
+    img = isrc(BASE, p["images"][0]) if p.get("images") else BASE + f"assets/img/p/{p['id']}.png"
     prod = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "image": [img], "description": " ".join(p["desc"]), "sku": p["id"], "brand": {"@type": "Brand", "name": BRANDS[p["brand"]]},
             "category": p["cat"], "offers": {"@type": "Offer", "url": BASE + p["url"], "priceCurrency": "BDT", "price": p["price"], "availability": "https://schema.org/" + avail, "itemCondition": "https://schema.org/NewCondition",
                                              "seller": {"@type": "Organization", "name": BRANDS[p["brand"]]},
@@ -293,7 +305,7 @@ def product(p):
     tabbar = '<div class="tabs" role="tablist">' + "".join(f'<button role="tab" aria-selected="{str(i == 0).lower()}" aria-controls="{t}">{n}</button>' for i, (t, n, _) in enumerate(tabs)) + '</div>'
     panes = "".join(f'<div class="tp prose" id="{t}" role="tabpanel"{" hidden" if i else ""}>{c}</div>' for i, (t, _, c) in enumerate(tabs))
     sticky = "" if (p.get("quote") or p.get("custom") or p["stock"] == 0) else f'<div class="sticky-buy"><span class="nm">{E(p["name"])}<br>{price_html(p)}</span><button class="btn sm{btncls}" data-addp>{"Pre-order" if p["stock"] == "pre" else "Add to cart"}</button></div>'
-    body = f'''{bc}<div class="wrap" data-product="{p["id"]}"><div class="pp"><div class="gal"><div class="main">{pimg(p, r, eager=True)}</div>{thumbs}</div>
+    body = f'''{bc}<div class="wrap" data-product="{p["id"]}"><div class="pp"><div class="gal"><div class="main">{pimg(p, r, eager=True)}</div>{thumbs}{credit_html(p, r)}</div>
 <div class="pi"><p class="muted" style="margin:0 0 6px"><a href="{r}{SHOP[p["brand"]]}" style="text-decoration:none">{BRANDS[p["brand"]]}</a> · {E(p["cat"])}</p><h1>{E(p["name"])}</h1>
 <p style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">{price_html(p)}<span class="stock {cls}"><i></i>{txt}</span></p><p>{E(p["short"])}</p>
 {f'<p><a class="btn sm ghost" href="#exploded">▶ Explore the 3D exploded view</a></p>' if p.get("has3d") else ""}{opts}{buy}{info}</div></div>
@@ -387,6 +399,11 @@ def misc():
     simple("terms.html", "Terms | Xeno Minds × Chotto Surprise", "Terms of sale.", "Terms of sale",
            '''<div class="prose"><ul><li>Prices are in Bangladeshi Taka (৳). An order is confirmed when we confirm it on WhatsApp or by phone.</li><li>Pre-order dates are estimates; if a batch is delayed we'll tell you and you can cancel for a full refund of anything paid.</li>
 <li>Electronic parts must be used within their rated limits. You are responsible for safe wiring and use.</li><li>See our <a href="shipping-policy.html">delivery</a> and <a href="return-policy.html">returns</a> policies.</li></ul></div>''')
+    cred = [x for x in PRODUCTS if x.get("credit") and x.get("images") and isurl(x["images"][0])]
+    rows = "".join(f'<tr><th><a href="{x["url"]}">{E(x["name"])}</a></th><td><a href="{E(x["credit"]["src"])}" target="_blank" rel="noopener">{E(x["credit"]["by"])}</a> · <a href="{E(x["credit"]["licenseUrl"])}" target="_blank" rel="noopener license">{E(x["credit"]["license"])}</a></td></tr>' for x in cred)
+    simple("photo-credits.html", "Photo credits | Xeno Minds × Chotto Surprise", "Credits and licences for the product photos used on this site.", "Photo credits",
+           f'''<div class="prose"><p>Some product photos on this site are openly licensed photos from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, used under the licence shown and unchanged apart from resizing. They show a typical example of each part; the item you receive may differ slightly in colour or board marking. Photos not listed here are our own.</p>
+<table class="spec">{rows}</table></div>''')
     page("404.html", "Page not found | Xeno Minds × Chotto Surprise", "This page doesn't exist.",
          '<section class="err404"><div><b>404</b><h1>This page took a wrong turn</h1><p class="muted">Even line followers lose the line sometimes.</p><div class="cta" style="justify-content:center"><a class="btn" href="{R}index.html">Back home</a><button class="btn ghost" data-search>Search products</button></div></div></section>', index=False)
 
