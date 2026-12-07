@@ -396,3 +396,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none}
 .st-bot .sugg{padding:0 12px 8px;gap:6px}.st-bot .sugg .chip{font-size:12px;background:#fff;color:var(--choc);border-color:#efd2c6}
 .st-bot form{display:flex;gap:6px;padding:10px;border-top:1px solid #f3d9cc}.st-bot form input{flex:1;background:#fff;color:var(--choc);border-color:#efd2c6}
 @media (max-width:900px){.studio{grid-template-columns:1fr}.st-stick{position:static}.st-part{grid-template-columns:1fr}}
+/* ---------- customer account ---------- */
+#acctBtn{position:relative}#acctBtn.in::after{content:"";position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px var(--bg,#0b0b0c)}
+.acct-btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}.acct-btns .btn b{font-size:17px}
+.acct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.acct-box{border:1px solid var(--line);border-radius:16px;padding:16px 18px}.acct-box h3{margin:0 0 10px;font-size:16px}
+.lnk{background:none;border:0;padding:8px 0 0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;opacity:.8}

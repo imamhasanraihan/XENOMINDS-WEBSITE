@@ -52,3 +52,36 @@ Customers design name keychains, logo keychains, couple sets, bike/car tags, des
 
 ## How orders work
 No backend: the cart lives in the shopper's browser. At checkout the order (with COD / bKash / Nagad + TrxID) is sent to your WhatsApp in one tap. Optional: set a free Formspree URL in `formspree` to also receive orders by email.
+
+## Customer sign-in (optional, free)
+
+Without any setup, the site remembers each customer's delivery details and cart **on their own device** and fills in checkout for them.
+To let customers sign in (Google, Facebook, email or phone) and keep their cart, details and orders on every device:
+
+1. Go to <https://console.firebase.google.com> → **Add project** (free Spark plan is fine).
+2. **Build → Authentication → Get started**, then switch on the sign-in methods you want:
+   - **Google** — one click.
+   - **Email/Password** — one click.
+   - **Phone** — one click (the free plan allows a small number of SMS per day).
+   - **Facebook** — needs a free app at <https://developers.facebook.com>; paste its App ID and secret into Firebase.
+3. **Authentication → Settings → Authorized domains** → add `imamhasanraihan.github.io` (and your own domain if you get one).
+4. **Build → Firestore Database → Create database**, then **Rules** → paste and publish:
+
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{db}/documents {
+       match /users/{uid} {
+         allow read, write: if request.auth != null && request.auth.uid == uid;
+       }
+     }
+   }
+   ```
+5. **Project settings → Your apps → Web (</>)** → register the app and copy `apiKey`, `authDomain`, `projectId`, `appId`.
+6. Open **Admin → Shop settings → Customer sign-in (Firebase)**, paste the four values, and press **Save & publish**.
+
+These Firebase web settings are designed to be public — the rules above are what keep each customer's data private.
+
+## 3D printing prices
+
+Admin → Shop settings → **3D printing prices**: price per gram for each filament (PLA+, PETG, TPU, ABS, carbon fiber), setup fee, minimum price and largest size. The quote page and its price table update after you publish.

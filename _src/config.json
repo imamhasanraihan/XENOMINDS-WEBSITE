@@ -1,6 +1,6 @@
 {
  "name": "Xeno Minds × Chotto Surprise",
- "base_url": "https://imamhasanraihan.github.io/XENOMINDS-WEBSITE/",
+ "base_url": "https://imamhasanraihan.github.io/xenominds-website/",
  "phone": "01612215356",
  "phoneDisplay": "01612-215356",
  "whatsapp": "8801612215356",
@@ -31,17 +31,25 @@
  "formspree": "",
  "print": {
   "materials": {
-   "PLA": {
+   "PLA+": {
     "density": 1.24,
-    "perGram": 4
+    "perGram": 5
    },
    "PETG": {
     "density": 1.27,
-    "perGram": 5
+    "perGram": 8.5
    },
    "TPU": {
     "density": 1.21,
-    "perGram": 8
+    "perGram": 8.5
+   },
+   "ABS": {
+    "density": 1.04,
+    "perGram": 10
+   },
+   "Carbon Fiber (PLA-CF)": {
+    "density": 1.29,
+    "perGram": 10
    }
   },
   "setup": 60,
@@ -174,5 +182,12 @@
   "aiEndpoint": "",
   "cloudinaryCloud": "",
   "cloudinaryPreset": ""
- }
+ },
+ "firebase": {
+  "apiKey": "",
+  "authDomain": "",
+  "projectId": "",
+  "appId": ""
+ },
+ "gsc": ""
 }

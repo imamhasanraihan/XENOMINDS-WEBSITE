@@ -24,7 +24,8 @@ def ico(name):
          "truck": '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
          "shield": '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
          "chat": '<path d="M4 5h16v11H8l-4 4z"/>', "cash": '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
-         "arrow": '<path d="M7 17 17 7M9 7h8v8"/>', "orders": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'}[name]
+         "arrow": '<path d="M7 17 17 7M9 7h8v8"/>', "orders": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+         "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'}[name]
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 
 def pimg(p, r, v=None, eager=False):
@@ -87,7 +88,7 @@ def header(r, cur):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap"><a class="logo" href="{r}index.html" aria-label="Home — Xeno Minds and Chotto Surprise"><img class="lg-xm" src="{r}assets/img/brand/xm-mark-white.png" alt="" width="46" height="33"><img class="lg-ck" src="{r}assets/img/brand/chotto-surprise-logo-sm.jpg" alt="" width="34" height="34"><span>Xeno Minds<small>× Chotto Surprise</small></span></a>
 <nav class="nav" id="nav" aria-label="Main">{links}</nav>
-<div class="hico"><button class="ibtn" data-search aria-label="Search products (press /)">{ico("search")}</button><a class="ibtn" href="{r}orders.html" aria-label="My orders">{ico("orders")}</a><a class="ibtn" id="cartBtn" href="{r}cart.html" aria-label="Cart">{ico("cart")}<span class="ct">0</span></a><button class="ibtn menu-btn" aria-label="Menu" aria-controls="nav" aria-expanded="false">{ico("menu")}</button></div></div></header>
+<div class="hico"><button class="ibtn" data-search aria-label="Search products (press /)">{ico("search")}</button><a class="ibtn" href="{r}orders.html" aria-label="My orders">{ico("orders")}</a><a class="ibtn" id="acctBtn" href="{r}account.html" aria-label="Sign in">{ico("user")}</a><a class="ibtn" id="cartBtn" href="{r}cart.html" aria-label="Cart">{ico("cart")}<span class="ct">0</span></a><button class="ibtn menu-btn" aria-label="Menu" aria-controls="nav" aria-expanded="false">{ico("menu")}</button></div></div></header>
 <div class="sbox" id="sbox" role="dialog" aria-label="Search"><div class="in"><input id="sq" type="search" placeholder="Search sensors, ESP32, keychains…" autocomplete="off" aria-label="Search products"><div class="sres" id="sres"></div></div></div>'''
 
 def footer(r):
@@ -101,13 +102,28 @@ def footer(r):
 <div><h4>Contact</h4><ul><li>Call: <a href="tel:+88{C["phone"]}">{C["phoneDisplay"]}</a></li><li><a href="https://wa.me/{C["whatsapp"]}" rel="noopener">WhatsApp us</a></li>{em}<li><a href="{r}community.html">Next Gen Robotics BD</a></li>{('<li><a href="' + C["community_url"] + '" target="_blank" rel="noopener">Join our Messenger community</a></li>') if C["community_url"] else ""}<li><a href="{r}about.html">About us</a></li>{fb}</ul></div>
 </div><div class="bot"><span>© <span data-year>{datetime.date.today().year}</span> Xeno Minds × Chotto Surprise · {C["city"]}</span><span><a href="{r}privacy-policy.html">Privacy</a> · <a href="{r}terms.html">Terms</a></span></div></div></footer>'''
 
+def seo_title(t, n=65):
+    """Keep titles short enough for Google: drop the brand suffix first, then cut at a word."""
+    if len(t) <= n: return t
+    if " | " in t:
+        head, tail = t.rsplit(" | ", 1)
+        for suf in (" | " + tail, " | Xeno Minds", ""):
+            if len(head + suf) <= n: return head + suf
+        t = head
+    return t[:n].rsplit(" ", 1)[0].rstrip(" -—,·|")
+
+def seo_desc(d, n=158):
+    if len(d) <= n: return d
+    return d[:n].rsplit(" ", 1)[0].rstrip(" ,.;:—-") + "…"
+
 def page(path, title, desc, body, schema=(), cur="", head="", scripts=(), og=None, index=True, ogtype="website"):
     r = "../" * path.count("/")
+    title, desc = seo_title(title), seo_desc(desc)
     url = BASE + ("" if path == "index.html" else path)
     og = og or BASE + "assets/img/og.png"
     NOIDX = '<meta name="robots" content="noindex, follow">'
     sch = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schema)
-    js = "".join((f'<script type="module" src="{r}assets/js/{s[:-4]}.js"></script>' if s.endswith(".mod") else f'<script src="{r}assets/js/{s}" defer></script>') for s in ("config.js", "products.js", "app.js") + tuple(scripts))
+    js = "".join((f'<script type="module" src="{r}assets/js/{s[:-4]}.js"></script>' if s.endswith(".mod") else f'<script src="{r}assets/js/{s}" defer></script>') for s in ("config.js", "products.js", "app.js", "account.js") + tuple(scripts))
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,7 +133,7 @@ def page(path, title, desc, body, schema=(), cur="", head="", scripts=(), og=Non
 <meta name="claude:search" content="An online store website for two Bangladeshi brands: Xeno Minds (robotics parts and a self-designed 16-channel line-follower sensor array with an interactive 3D exploded view) and Chotto Surprise (personalised keychains and small gifts). Visitors browse, search, add to cart and check out with Cash on Delivery, bKash or Nagad. Dark black-and-yellow tech look with a cream-and-pink gift section, like a maker shop.">
 <meta name="description" content="{E(desc)}">
 {NOIDX if not index else ""}
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{('<meta name="google-site-verification" content="' + E(C.get("gsc", "")) + '">') if C.get("gsc") else ""}
 <meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="{E(C["name"])}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{og}"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="bn_BD">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{og}">
 <meta name="theme-color" content="#0b0b0c">
@@ -336,14 +352,20 @@ def checkout():
 <button class="btn" type="submit">Place order</button><p class="muted" style="font-size:13px;margin:0">You'll send the order to us on WhatsApp in the next step. By ordering you agree to our <a href="{{R}}terms.html">terms</a>.</p></aside></div></form>'''
     simple("checkout.html", "Checkout | Xeno Minds × Chotto Surprise", "Complete your order with Cash on Delivery, bKash or Nagad.", "Checkout", inner, index=False, wide=True)
 
+def account_page():
+    inner = '<div id="acct"><p class="muted">Loading…</p></div>'
+    simple("account.html", "My account | Xeno Minds × Chotto Surprise", "Sign in to keep your cart on every device and check out faster.", "My account", inner, index=False)
+
 def quote_page():
     mats = "".join(f'<option>{m}</option>' for m in C["print"]["materials"])
     inner = f'''<p class="muted" style="max-width:62ch">Upload an STL file to get an instant weight and price estimate. Your file stays in your browser — nothing is uploaded until you send it to us.</p>
 <form id="quote" class="co" style="padding-top:12px"><div><div class="fld"><label for="qFile">STL file (ASCII or binary)</label><input id="qFile" name="file" type="file" accept=".stl"></div><p id="qInfo" class="muted" style="font-size:14px">No file selected.</p>
 <div class="row2"><div class="fld"><label for="qMat">Material</label><select id="qMat" name="mat">{mats}</select></div><div class="fld"><label for="qWalls">Walls</label><select id="qWalls" name="walls"><option value="2">2 walls (light)</option><option value="3" selected>3 walls (standard)</option><option value="4">4 walls (strong)</option></select></div></div>
 <div class="row2"><div class="fld"><label for="qInf">Infill <span id="infillV">20%</span></label><input id="qInf" name="infill" type="range" min="5" max="100" step="5" value="20" style="padding:0;border:0;accent-color:var(--y)"></div><div class="fld"><label for="qQty">Quantity</label><input id="qQty" name="qty" type="number" min="1" value="1" inputmode="numeric"></div></div></div>
-<aside class="sum"><h3 style="margin:0">Estimate</h3><div id="qOut"><p class="muted" style="margin:0">Upload a file to see the estimate.</p></div><a class="btn wa" id="qSend" hidden target="_blank" rel="noopener" href="#">Send for a confirmed price</a></aside></form>'''
-    simple("3d-print-quote.html", "3D Printing Service in Bangladesh — Instant STL Quote | Xeno Minds", "Upload your STL for an instant 3D printing estimate in PLA, PETG or TPU. Robot parts, enclosures and prototypes printed in Dhaka by Xeno Minds.", "3D printing — instant quote", inner, scripts=("quote.js",), cur="3d-print-quote.html", wide=True)
+<aside class="sum"><h3 style="margin:0">Estimate</h3><div id="qOut"><p class="muted" style="margin:0">Upload a file to see the estimate.</p></div><a class="btn wa" id="qSend" hidden target="_blank" rel="noopener" href="#">Send for a confirmed price</a></aside></form>
+<h2 style="font-size:24px;margin-top:40px">Filament prices</h2><table class="spec" style="max-width:520px"><tr><th>Material</th><td><b>Price per gram</b></td></tr>{"".join(f"<tr><th>{E(m)}</th><td>{tk(v['perGram']) if float(v['perGram']).is_integer() else '৳' + str(v['perGram'])}</td></tr>" for m, v in C["print"]["materials"].items())}</table>
+<p class="muted" style="font-size:14px">Plus {tk(C["print"]["setup"])} setup per part · minimum {tk(C["print"]["minPrice"])} · largest size {C["print"]["maxSize"]} mm.</p>'''
+    simple("3d-print-quote.html", "3D Printing Service in Bangladesh — Instant STL Quote | Xeno Minds", "Upload your STL for an instant 3D printing estimate in PLA+, PETG, TPU, ABS or carbon fiber. Robot parts, enclosures and prototypes printed in Dhaka by Xeno Minds.", "3D printing — instant quote", inner, scripts=("quote.js",), cur="3d-print-quote.html", wide=True)
 
 def blog():
     inner = '<div class="grid" style="margin-top:24px">' + "".join(post_card(b, "{R}") for b in POSTS) + "</div>"
@@ -360,7 +382,7 @@ def blog():
 
 def misc():
     simple("cart.html", "Your cart | Xeno Minds × Chotto Surprise", "Your shopping cart.", "Your cart", '<div id="cartView"></div>', index=False, wide=True)
-    checkout(); quote_page(); blog()
+    checkout(); account_page(); quote_page(); blog()
     simple("orders.html", "My orders | Xeno Minds × Chotto Surprise", "Orders placed from this device.", "My orders", '<p class="muted">Orders you placed from this browser. For the latest status, tap “Ask for status”.</p><div class="cl" id="ordersView"></div>', index=False)
     comm = f'<a class="btn" href="{C["community_url"]}" target="_blank" rel="noopener">Join the group on Messenger</a>' if C["community_url"] else f'<a class="btn" href="https://wa.me/{C["whatsapp"]}?text=Hi!%20I%20want%20to%20join%20Next%20Gen%20Robotics%20BD" rel="noopener">Ask to join on WhatsApp</a>'
     simple("community.html", "Next Gen Robotics BD — Robotics Community in Bangladesh", "Join Next Gen Robotics BD: a robotics community for students across Bangladesh to share ideas, build together, find rare components and enter competitions.", "Next Gen Robotics BD",
@@ -373,7 +395,7 @@ def misc():
     simple("contact.html", "Contact | Xeno Minds × Chotto Surprise", f"Call or WhatsApp {C['phoneDisplay']} for orders, custom requests and robotics part sourcing.", "Contact us",
            f'''<p>The fastest way to reach us is WhatsApp.</p><div class="cta" style="margin:20px 0"><a class="btn wa" href="https://wa.me/{C["whatsapp"]}" rel="noopener">WhatsApp {C["phoneDisplay"]}</a><a class="btn ghost" href="tel:+88{C["phone"]}">Call {C["phoneDisplay"]}</a></div>
 {f'<p>Email: <a href="mailto:{C["email"]}">{C["email"]}</a></p>' if C["email"] else ""}<p class="muted">Location: {C["city"]}. Online orders only — delivery across Bangladesh.</p>''')
-    simple("shipping-policy.html", "Delivery Policy | Xeno Minds × Chotto Surprise", "Delivery charges and times across Bangladesh.", "Delivery",
+    simple("shipping-policy.html", "Delivery Policy | Xeno Minds × Chotto Surprise", "Delivery charges and times for orders across Bangladesh: inside Dhaka, Dhaka suburbs and all 64 districts, with Cash on Delivery, bKash and Nagad.", "Delivery",
            f'''<div class="prose"><table class="spec"><tr><th>Inside Dhaka city</th><td>{tk(C["delivery"]["inside"])} · usually 1–2 days</td></tr><tr><th>Dhaka suburbs</th><td>{tk(C["delivery"]["sub"])} · usually 1–3 days</td></tr><tr><th>Outside Dhaka</th><td>{tk(C["delivery"]["outside"])} · usually 2–4 days</td></tr><tr><th>Free delivery</th><td>Orders over {tk(C["freeShipOver"])}</td></tr></table>
 <p>Made-to-order gifts usually take 1–3 extra days. Pre-order items ship with their batch — we confirm the date on WhatsApp.</p><p>For Cash on Delivery orders we call to confirm before dispatch. Please keep your phone reachable.</p></div>''')
     simple("return-policy.html", "Returns & Refunds | Xeno Minds × Chotto Surprise", "Our replacement and refund policy for damaged, faulty or wrong items.", "Returns & refunds",
@@ -381,12 +403,12 @@ def misc():
 <li><b>Personalised items</b> (name keychains, custom gifts) can't be returned for change of mind, because they're made just for you — but we always fix our own mistakes.</li>
 <li>Electronic parts damaged by wrong wiring, over-voltage or soldering can't be replaced. Ask us before you wire — we're happy to help.</li>
 <li>Refunds are sent by bKash or Nagad within 3 working days after we confirm the issue.</li></ul></div>''')
-    simple("privacy-policy.html", "Privacy Policy | Xeno Minds × Chotto Surprise", "How we handle your information.", "Privacy policy",
+    simple("privacy-policy.html", "Privacy Policy | Xeno Minds × Chotto Surprise", "How Xeno Minds and Chotto Surprise handle your name, phone number, address and order details, and how to ask us to delete them.", "Privacy policy",
            '''<div class="prose"><p>We collect only what we need to deliver your order: name, phone, address and order details. You send these to us on WhatsApp when you place an order.</p>
 <p>Your cart, saved address and order history are stored <b>only in your own browser</b> (localStorage) so you don't have to type them again. Clearing your browser data removes them.</p>
 <p>If analytics are enabled, we use Google Analytics and/or the Meta Pixel to understand which pages are useful. They use cookies; you can block them in your browser.</p>
 <p>We never sell your information. Ask us on WhatsApp to delete anything we hold about you.</p></div>''')
-    simple("terms.html", "Terms | Xeno Minds × Chotto Surprise", "Terms of sale.", "Terms of sale",
+    simple("terms.html", "Terms | Xeno Minds × Chotto Surprise", "Terms of sale for Xeno Minds robotics parts and Chotto Surprise gifts: orders, payment, delivery, returns and custom 3D-printed items.", "Terms of sale",
            '''<div class="prose"><ul><li>Prices are in Bangladeshi Taka (৳). An order is confirmed when we confirm it on WhatsApp or by phone.</li><li>Pre-order dates are estimates; if a batch is delayed we'll tell you and you can cancel for a full refund of anything paid.</li>
 <li>Electronic parts must be used within their rated limits. You are responsible for safe wiring and use.</li><li>See our <a href="shipping-policy.html">delivery</a> and <a href="return-policy.html">returns</a> policies.</li></ul></div>''')
     page("404.html", "Page not found | Xeno Minds × Chotto Surprise", "This page doesn't exist.",
@@ -464,7 +486,7 @@ def data_files():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f'  <url><loc>{BASE + ("" if u == "index.html" else u)}</loc><lastmod>{TODAY}</lastmod><priority>{"1.0" if u == "index.html" else "0.8" if u.startswith("products/") or u in SHOP.values() else "0.6"}</priority></url>\n' for u in PAGES) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
-    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /orders.html\nDisallow: /admin.html\n\nSitemap: {BASE}sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /orders.html\nDisallow: /account.html\nDisallow: /admin.html\n\nSitemap: {BASE}sitemap.xml\n")
     os.makedirs(os.path.join(OUT, "assets/data"), exist_ok=True)   # public copies for the admin demo mode
     import shutil
     for f in ("products.json", "config.json"): shutil.copy(os.path.join(OUT, "_src", f), os.path.join(OUT, "assets/data", f))

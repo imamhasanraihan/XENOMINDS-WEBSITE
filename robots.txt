@@ -3,6 +3,7 @@ Allow: /
 Disallow: /cart.html
 Disallow: /checkout.html
 Disallow: /orders.html
+Disallow: /account.html
 Disallow: /admin.html
 
-Sitemap: https://imamhasanraihan.github.io/XENOMINDS-WEBSITE/sitemap.xml
+Sitemap: https://imamhasanraihan.github.io/xenominds-website/sitemap.xml

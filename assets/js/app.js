@@ -36,7 +36,7 @@ let tt; function toast(html) { toastEl.innerHTML = html; toastEl.classList.add("
 /* ---------- cart ---------- */
 const cart = {
   items() { return store.get("xc_cart", []).filter(i => byId[i.id]); },
-  save(it) { store.set("xc_cart", it); badge(); },
+  save(it) { store.set("xc_cart", it); badge(); dispatchEvent(new CustomEvent("xc:cart", { detail: it })); },
   add(id, v = "", q = 1) {
     const it = this.items(), f = it.find(i => i.id === id && i.v === v);
     if (f) f.q = Math.min(99, f.q + q); else it.push({ id, v, q });
@@ -50,6 +50,8 @@ const cart = {
 window.XC.cart = cart;
 function badge() { $$(".ct").forEach(b => { const n = cart.count(); b.textContent = n; b.classList.toggle("on", n > 0); }); }
 badge();
+/* the account script (account.js) merges a signed-in customer's saved cart and fires this */
+addEventListener("xc:synced", () => { badge(); if (document.body.dataset.page === "cart" || location.pathname.endsWith("/cart.html")) location.reload(); });
 
 function flyTo(fromEl) {
   const target = $("#cartBtn"); if (!fromEl || !target || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
@@ -189,7 +191,8 @@ if (cf) {
     track("begin_checkout", { currency: "BDT", value: cart.subtotal() });
     $("#coItems").innerHTML = it.map((x, i) => itemRow(x, i, false)).join("");
     const dist = $("#district"); dist.innerHTML = `<option value="">Select district</option>` + S.districts.map(d => `<option>${d}</option>`).join("");
-    const saved = store.get("xc_addr", {}); ["name", "phone", "address", "district"].forEach(k => { if (saved[k] && cf.elements[k]) cf.elements[k].value = saved[k]; });
+    const fill = () => { const saved = store.get("xc_addr", {}); ["name", "phone", "address", "district"].forEach(k => { if (saved[k] && cf.elements[k] && !cf.elements[k].value) { cf.elements[k].value = saved[k]; cf.elements[k].dispatchEvent(new Event("change", { bubbles: true })); } }); };
+    fill(); addEventListener("xc:profile", fill);
     const zoneWrap = $("#zoneWrap");
     let cp = null;
     function zone() { const d = dist.value; if (d === "Dhaka") return cf.elements.dzone.value; if (["Gazipur", "Narayanganj"].includes(d)) return "sub"; return "outside"; }
@@ -224,6 +227,7 @@ if (cf) {
       const order = { id, at: d.toLocaleString("en-GB"), items, ...t, pay: pm, trx: f.trx.value.trim(), name: f.name.value.trim(), phone, district: f.district.value, zone: zone(), address: f.address.value.trim(), note: f.note.value.trim(), coupon: cp && !cp.err ? f.coupon.value.toUpperCase() : "" };
       store.set("xc_addr", { name: order.name, phone, address: order.address, district: order.district });
       const orders = store.get("xc_orders", []); orders.unshift(order); store.set("xc_orders", orders.slice(0, 30));
+      dispatchEvent(new CustomEvent("xc:order", { detail: order }));
       const payName = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad" }[pm];
       const msg = `🛒 NEW ORDER ${id}\n\n${items.map(x => `• ${x.name}${x.v ? " (" + x.v + ")" : ""} × ${x.q} = ${tk(x.price * x.q)}`).join("\n")}\n\nSubtotal: ${tk(t.sub)}${t.off ? `\nDiscount (${order.coupon}): −${tk(t.off)}` : ""}\nDelivery: ${t.fee ? tk(t.fee) : "FREE"}\nTOTAL: ${tk(t.tot)}\n\nPayment: ${payName}${order.trx ? " · TrxID " + order.trx : ""}\n\nName: ${order.name}\nPhone: ${phone}\nAddress: ${order.address}, ${order.district}${order.note ? "\nNote: " + order.note : ""}`;
       if (S.formspree) { try { fetch(S.formspree, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ order: id, message: msg, phone }) }).catch(() => {}); } catch {} }
