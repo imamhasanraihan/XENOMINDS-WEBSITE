@@ -4,8 +4,8 @@
   "brand": "xeno",
   "cat": "Sensors",
   "art": "array",
-  "price": 1650,
-  "compare": 0,
+  "price": 1350,
+  "compare": 1500,
   "stock": "pre",
   "new": 1,
   "name": "XenoMinds 16-Channel IR Sensor Array v8",
@@ -272,7 +272,10 @@
    "tb6612fng-driver"
   ],
   "variants": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/25ga-370-motor-mxduyccp0.jpg",
+   "assets/img/uploads/25ga-370-motor-mxduyccx1.jpg"
+  ]
  },
  {
   "id": "tcrt5000l-sensor",
@@ -318,7 +321,11 @@
    "hw-178-mux"
   ],
   "variants": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/tcrt5000l-sensor-mxdv2el80.jpg",
+   "assets/img/uploads/tcrt5000l-sensor-mxdv2elu1.jpg",
+   "assets/img/uploads/tcrt5000l-sensor-mxdv2em82.jpg"
+  ]
  },
  {
   "id": "hw-178-mux",

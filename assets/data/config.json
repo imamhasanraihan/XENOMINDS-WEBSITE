@@ -1,19 +1,19 @@
 {
  "name": "Xeno Minds × Chotto Surprise",
  "base_url": "https://imamhasanraihan.github.io/XENOMINDS-WEBSITE/",
- "phone": "01612215356",
+ "phone": "",
  "phoneDisplay": "01612-215356",
  "whatsapp": "8801612215356",
- "email": "",
- "bkash": "01612215356",
- "nagad": "01612215356",
- "facebook_xeno": "",
- "facebook_chotto": "",
+ "email": "xenominds.ss@gmail.com",
+ "bkash": "01317410250",
+ "nagad": "01317410250",
+ "facebook_xeno": "https://www.facebook.com/share/1M3hLZvZTp/",
+ "facebook_chotto": "https://www.facebook.com/share/1Fs2m8xBrS/",
  "community_url": "https://m.me/ch/AbYfsDP4Pcmnv1ZK/",
- "youtube": "",
+ "youtube": "https://youtube.com/@xeno-minds?si=w5tc08aw2rOxVv0P",
  "city": "Dhaka, Bangladesh",
  "delivery": {
-  "inside": 70,
+  "inside": 80,
   "sub": 100,
   "outside": 130
  },
@@ -54,90 +54,90 @@
   },
   "setup": 60,
   "minPrice": 150,
-  "maxSize": 220
+  "maxSize": 256
  },
  "studio": {
   "maxColors": 4,
   "filaments": [
    {
     "name": "White",
-    "hex": "#F4F4F1",
+    "hex": "#f4f4f1",
     "stock": true
    },
    {
     "name": "Black",
-    "hex": "#1E1E22",
+    "hex": "#1e1e22",
     "stock": true
    },
    {
     "name": "Red",
-    "hex": "#D7263D",
+    "hex": "#d7263d",
     "stock": true
    },
    {
     "name": "Pink",
-    "hex": "#FF5D8F",
-    "stock": true
+    "hex": "#ff5d8f",
+    "stock": false
    },
    {
     "name": "Baby Pink",
-    "hex": "#F9B8CC",
+    "hex": "#f9b8cc",
     "stock": true
    },
    {
     "name": "Orange",
-    "hex": "#FF8A1F",
+    "hex": "#ff8a1f",
     "stock": true
    },
    {
     "name": "Yellow",
-    "hex": "#FFD400",
+    "hex": "#ffd400",
     "stock": true
    },
    {
     "name": "Green",
-    "hex": "#26A65B",
+    "hex": "#26a65b",
     "stock": true
    },
    {
     "name": "Sky Blue",
-    "hex": "#5BC0EB",
+    "hex": "#5bc0eb",
     "stock": true
    },
    {
     "name": "Blue",
-    "hex": "#1F5FD1",
+    "hex": "#1f5fd1",
     "stock": true
    },
    {
     "name": "Purple",
-    "hex": "#7B4BD8",
-    "stock": true
+    "hex": "#7b4bd8",
+    "stock": false
    },
    {
     "name": "Brown",
-    "hex": "#7A4A2A",
+    "hex": "#7a4a2a",
     "stock": false
    },
    {
     "name": "Silk Gold",
-    "hex": "#D4AF37",
-    "stock": true
+    "hex": "#d4af37",
+    "stock": false
    },
    {
     "name": "Silk Silver",
-    "hex": "#B9BEC6",
+    "hex": "#b9bec6",
     "stock": false
    },
    {
     "name": "Glow in the dark",
-    "hex": "#C9F2B5",
+    "hex": "#c9f2b5",
     "stock": false
    },
    {
     "name": "Grey",
-    "hex": "#8A8D93",
-    "stock": true
+    "hex": "#8a8d93",
+    "stock": false
    }
   ],
   "products": {
