@@ -98,7 +98,7 @@ def footer(r):
 <div class="pay"><span>Cash on Delivery</span><span>bKash</span><span>Nagad</span></div></div>
 <div><h4>Shop</h4><ul><li><a href="{r}xenominds.html">Xeno Minds — Robotics</a></li><li><a href="{r}chotto-surprise.html">Chotto Surprise — Gifts</a></li><li><a href="{r}products/lfr-16ch-ir-array.html">16-CH LFR Array</a></li><li><a href="{r}3d-print-quote.html">3D Print Quote</a></li><li><a href="{r}design-studio.html">Design your own keychain</a></li><li><a href="{r}chotto-surprise.html#custom">Custom &amp; bulk orders</a></li></ul></div>
 <div><h4>Help</h4><ul><li><a href="{r}orders.html">My orders</a></li><li><a href="{r}shipping-policy.html">Delivery</a></li><li><a href="{r}return-policy.html">Returns &amp; refunds</a></li><li><a href="{r}contact.html">Contact</a></li><li><a href="{r}index.html#faq">FAQ</a></li></ul></div>
-<div><h4>Contact</h4><ul><li>Call: <a href="tel:+88{C["phone"]}">{C["phoneDisplay"]}</a></li><li><a href="https://wa.me/{C["whatsapp"]}" rel="noopener">WhatsApp us</a></li>{em}<li><a href="{r}community.html">Next Gen Robotics BD</a></li><li><a href="{r}about.html">About us</a></li>{fb}</ul></div>
+<div><h4>Contact</h4><ul><li>Call: <a href="tel:+88{C["phone"]}">{C["phoneDisplay"]}</a></li><li><a href="https://wa.me/{C["whatsapp"]}" rel="noopener">WhatsApp us</a></li>{em}<li><a href="{r}community.html">Next Gen Robotics BD</a></li>{('<li><a href="' + C["community_url"] + '" target="_blank" rel="noopener">Join our Messenger community</a></li>') if C["community_url"] else ""}<li><a href="{r}about.html">About us</a></li>{fb}</ul></div>
 </div><div class="bot"><span>© <span data-year>{datetime.date.today().year}</span> Xeno Minds × Chotto Surprise · {C["city"]}</span><span><a href="{r}privacy-policy.html">Privacy</a> · <a href="{r}terms.html">Terms</a></span></div></div></footer>'''
 
 def page(path, title, desc, body, schema=(), cur="", head="", scripts=(), og=None, index=True, ogtype="website"):
@@ -179,7 +179,7 @@ def home():
 
 <section class="band" style="padding-top:0"><div class="wrap"><div class="comm rv"><span class="flag"></span><p class="muted" style="margin-bottom:6px">Community</p><h2>Next Gen Robotics BD</h2>
 <p style="max-width:60ch">Our robotics community for students across Bangladesh — school, college, university, polytechnic and madrasa. Share ideas, build together, and get help finding rare components.</p>
-<a class="btn" href="{{R}}community.html">Join the community</a></div></div></section>
+<a class="btn" href="{C["community_url"] or "{R}community.html"}"{' target="_blank" rel="noopener"' if C["community_url"] else ""}>Join the community{" on Messenger" if C["community_url"] else ""}</a></div></div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap"><div class="sh"><div><h2>From the blog</h2><p>Tutorials from our workbench and gift ideas from the Chotto team.</p></div><a class="btn ghost" href="{{R}}blog.html">All posts →</a></div>
 <div class="grid">{"".join(post_card(b, "{R}") for b in POSTS)}</div></div></section>
@@ -362,7 +362,7 @@ def misc():
     simple("cart.html", "Your cart | Xeno Minds × Chotto Surprise", "Your shopping cart.", "Your cart", '<div id="cartView"></div>', index=False, wide=True)
     checkout(); quote_page(); blog()
     simple("orders.html", "My orders | Xeno Minds × Chotto Surprise", "Orders placed from this device.", "My orders", '<p class="muted">Orders you placed from this browser. For the latest status, tap “Ask for status”.</p><div class="cl" id="ordersView"></div>', index=False)
-    comm = f'<a class="btn" href="{C["community_url"]}" rel="noopener">Join the group</a>' if C["community_url"] else f'<a class="btn" href="https://wa.me/{C["whatsapp"]}?text=Hi!%20I%20want%20to%20join%20Next%20Gen%20Robotics%20BD" rel="noopener">Ask to join on WhatsApp</a>'
+    comm = f'<a class="btn" href="{C["community_url"]}" target="_blank" rel="noopener">Join the group on Messenger</a>' if C["community_url"] else f'<a class="btn" href="https://wa.me/{C["whatsapp"]}?text=Hi!%20I%20want%20to%20join%20Next%20Gen%20Robotics%20BD" rel="noopener">Ask to join on WhatsApp</a>'
     simple("community.html", "Next Gen Robotics BD — Robotics Community in Bangladesh", "Join Next Gen Robotics BD: a robotics community for students across Bangladesh to share ideas, build together, find rare components and enter competitions.", "Next Gen Robotics BD",
            f'''<p class="bn" style="font-size:19px;color:var(--y2)">একসাথে শিখি, একসাথে বানাই।</p><p>Next Gen Robotics BD is our robotics community for students from everywhere — school, college, university, polytechnic and madrasa. Members share ideas, build projects together and help each other find rare components.</p>
 <div class="steps" style="margin:28px 0"><div class="step"><b>1</b><h3>Share ideas</h3><p>Post your project, get feedback, find teammates.</p></div><div class="step"><b>2</b><h3>Build together</h3><p>Collaborative projects and workshops.</p></div><div class="step"><b>3</b><h3>Rare parts help</h3><p>We help members source hard-to-find components.</p></div><div class="step"><b>4</b><h3>Compete</h3><p>Events, and teams for national and international competitions.</p></div></div>
