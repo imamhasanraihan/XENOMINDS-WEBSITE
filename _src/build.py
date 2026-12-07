@@ -78,7 +78,7 @@ def header(r, cur):
     AC = ' aria-current="page"'
     links = "".join(f'<a href="{r}{u}"{AC if cur == u else ""}>{t}</a>' for u, t in nav)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="hdr"><div class="wrap"><a class="logo" href="{r}index.html" aria-label="Home — Xeno Minds and Chotto Surprise">{LOGO}<span>Xeno Minds<small>× Chotto Surprise</small></span></a>
+<header class="hdr"><div class="wrap"><a class="logo" href="{r}index.html" aria-label="Home — Xeno Minds and Chotto Surprise"><img class="lg-xm" src="{r}assets/img/brand/xm-mark-white.png" alt="" width="46" height="33"><img class="lg-ck" src="{r}assets/img/brand/chotto-surprise-logo-sm.jpg" alt="" width="34" height="34"><span>Xeno Minds<small>× Chotto Surprise</small></span></a>
 <nav class="nav" id="nav" aria-label="Main">{links}</nav>
 <div class="hico"><button class="ibtn" data-search aria-label="Search products (press /)">{ico("search")}</button><a class="ibtn" href="{r}orders.html" aria-label="My orders">{ico("orders")}</a><a class="ibtn" id="cartBtn" href="{r}cart.html" aria-label="Cart">{ico("cart")}<span class="ct">0</span></a><button class="ibtn menu-btn" aria-label="Menu" aria-controls="nav" aria-expanded="false">{ico("menu")}</button></div></div></header>
 <div class="sbox" id="sbox" role="dialog" aria-label="Search"><div class="in"><input id="sq" type="search" placeholder="Search sensors, ESP32, keychains…" autocomplete="off" aria-label="Search products"><div class="sres" id="sres"></div></div></div>'''
@@ -87,7 +87,7 @@ def footer(r):
     fb = "".join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for u, n in ((C["facebook_xeno"], "Xeno Minds on Facebook"), (C["facebook_chotto"], "Chotto Surprise on Facebook"), (C["youtube"], "YouTube")) if u)
     em = f'<li>Email: <a href="mailto:{C["email"]}">{C["email"]}</a></li>' if C["email"] else ""
     return f'''<footer class="ftr"><div class="wrap"><div class="cols">
-<div><a class="logo" href="{r}index.html">{LOGO}<span>Xeno Minds<small>× Chotto Surprise</small></span></a><p class="muted" style="margin-top:14px;max-width:40ch">Robotics parts we design and test ourselves, and handmade little gifts — from {C["city"]}.</p>
+<div><a class="flogos" href="{r}index.html" aria-label="Home"><img src="{r}assets/img/brand/xm-logo-white.png" alt="Xeno Minds logo" width="130" height="110" loading="lazy"><img class="ck" src="{r}assets/img/brand/chotto-surprise-logo-sm.jpg" alt="Chotto Surprise logo" width="110" height="110" loading="lazy"></a><p class="muted" style="margin-top:14px;max-width:40ch">Robotics parts we design and test ourselves, and handmade little gifts — from {C["city"]}.</p>
 <div class="pay"><span>Cash on Delivery</span><span>bKash</span><span>Nagad</span></div></div>
 <div><h4>Shop</h4><ul><li><a href="{r}xenominds.html">Xeno Minds — Robotics</a></li><li><a href="{r}chotto-surprise.html">Chotto Surprise — Gifts</a></li><li><a href="{r}products/lfr-16ch-ir-array.html">16-CH LFR Array</a></li><li><a href="{r}3d-print-quote.html">3D Print Quote</a></li><li><a href="{r}chotto-surprise.html#custom">Custom &amp; bulk orders</a></li></ul></div>
 <div><h4>Help</h4><ul><li><a href="{r}orders.html">My orders</a></li><li><a href="{r}shipping-policy.html">Delivery</a></li><li><a href="{r}return-policy.html">Returns &amp; refunds</a></li><li><a href="{r}contact.html">Contact</a></li><li><a href="{r}index.html#faq">FAQ</a></li></ul></div>
@@ -114,7 +114,7 @@ def page(path, title, desc, body, schema=(), cur="", head="", scripts=(), og=Non
 <meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="{E(C["name"])}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{og}"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="bn_BD">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{og}">
 <meta name="theme-color" content="#0b0b0c">
-<link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png"><link rel="manifest" href="{r}site.webmanifest">
+<link rel="icon" href="{r}assets/img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png"><link rel="manifest" href="{r}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600&display=swap">
 <link rel="stylesheet" href="{r}assets/css/main.css">
@@ -147,8 +147,8 @@ def home():
 <p class="bnl bn">রোবোটিক্সের পার্টস থেকে প্রিয়জনের উপহার — সব এক জায়গায়।</p>
 <div class="cta"><a class="btn" href="{{R}}products/lfr-16ch-ir-array.html">See the 16-CH LFR array in 3D</a><a class="btn ghost" href="{{R}}chotto-surprise.html">Shop gifts</a></div></div>
 <div class="portals">
-<a class="portal tilt rv" href="{{R}}xenominds.html"><span class="art">{product_art(P["esp32-devkit"])}</span><span><h3>Xeno Minds</h3><p>Sensors, boards, motors, kits and 3D printing — tested on our own robots.</p></span><span class="go">{ico("arrow")}</span></a>
-<a class="portal ck tilt rv d1" href="{{R}}chotto-surprise.html"><span class="art">{product_art(P["custom-name-keychain"])}</span><span><h3>Chotto Surprise</h3><p>Name keychains, desk buddies, couple sets and gift boxes — made to order.</p></span><span class="go">{ico("arrow")}</span></a>
+<a class="portal tilt rv" href="{{R}}xenominds.html"><span class="art xm"><img src="{{R}}assets/img/brand/xm-mark-white.png" alt="Xeno Minds logo" width="256" height="182"></span><span><h3>Xeno Minds</h3><p>Sensors, boards, motors, kits and 3D printing — tested on our own robots.</p></span><span class="go">{ico("arrow")}</span></a>
+<a class="portal ck tilt rv d1" href="{{R}}chotto-surprise.html"><span class="art ck"><img src="{{R}}assets/img/brand/chotto-surprise-logo-sm.jpg" alt="Chotto Surprise logo" width="320" height="320"></span><span><h3>Chotto Surprise</h3><p>Name keychains, desk buddies, couple sets and gift boxes — made to order.</p></span><span class="go">{ico("arrow")}</span></a>
 </div></div></section>
 <div class="mq" aria-hidden="true"><div class="tr"><span>{mq}</span><span>{mq}</span></div></div>
 
@@ -199,13 +199,13 @@ def shop(brand):
     if ck:
         hero = f'''<section class="phero c"><div class="wrap"><div><p style="margin-bottom:6px;color:#a05a74">Chotto Surprise</p><h1>Tiny gifts with <span style="color:var(--pink)">big</span> feelings</h1>
 <p style="max-width:56ch">Personalised name keychains, couple sets, desk buddies and gift boxes — each one made to order with the name you choose. Custom and bulk orders welcome.</p><p class="bn">প্রিয় মানুষের নাম দিয়ে বানানো ছোট্ট উপহার — কাস্টম ও বাল্ক অর্ডার নেওয়া হয়।</p>
-<div class="cta"><a class="btn pink" href="#shop">Shop gifts</a><a class="btn ghost" style="color:var(--choc);box-shadow:inset 0 0 0 1.5px #e9c5b8" href="#custom">Custom order</a></div></div><div class="art float">{product_art(P["couple-keychain-set"])}</div></div></section>'''
+<div class="cta"><a class="btn pink" href="#shop">Shop gifts</a><a class="btn ghost" style="color:var(--choc);box-shadow:inset 0 0 0 1.5px #e9c5b8" href="#custom">Custom order</a></div></div><div class="art float"><img class="ckround" src="{{R}}assets/img/brand/chotto-surprise-logo.jpg" alt="Chotto Surprise — Keychains, Gifts and More. Small things, big happiness." width="640" height="640"></div></div></section>'''
         extra = custom_form()
         title, desc = "Chotto Surprise | Custom Name Keychains & Gifts in Bangladesh", "Personalised name keychains, couple keychain sets, desk name plates, mini desk buddies and gift boxes from ৳180. Custom & bulk orders. Cash on Delivery across Bangladesh."
     else:
         hero = f'''<section class="phero x"><div class="wrap"><div><p class="muted" style="margin-bottom:6px">Xeno Minds</p><h1>Robotics parts, <span style="color:var(--y)">tested on real robots</span></h1>
 <p class="muted" style="max-width:56ch">Sensors, microcontrollers, motors, drivers and our own 16-channel LFR sensor array. Every part here is something we use in our own line followers and rovers.</p><p class="bn" style="color:var(--y2)">লাইন ফলোয়ার, রোভার ও IoT প্রজেক্টের জন্য পরীক্ষিত রোবোটিক্স পার্টস।</p>
-<div class="cta"><a class="btn" href="#shop">Shop parts</a><a class="btn ghost" href="{{R}}3d-print-quote.html">3D print quote</a></div></div><div class="art float">{product_art(P["lfr-robot-kit"])}</div></div></section>'''
+<div class="cta"><a class="btn" href="#shop">Shop parts</a><a class="btn ghost" href="{{R}}3d-print-quote.html">3D print quote</a></div></div><div class="art float"><img src="{{R}}assets/img/brand/xm-logo-white.png" alt="Xeno Minds logo" width="600" height="506"></div></div></section>'''
         extra = f'<section class="band" style="padding-top:0"><div class="wrap"><div class="note">Can\'t find a part? We help source rare components. <a href="https://wa.me/{C["whatsapp"]}?text=Hi%20Xeno%20Minds!%20I%27m%20looking%20for%3A%20" style="color:var(--y)">Ask on WhatsApp →</a></div></div></section>'
         title, desc = "Xeno Minds | Robotics Parts, Sensors & LFR Kits in Bangladesh", "Buy TCRT5000L sensors, our 16-channel LFR sensor array, ESP32, Arduino Nano, TB6612FNG, 25GA-370 motors and more. 3D printing service. Cash on Delivery, bKash & Nagad."
     body = f'''{bc}{hero}<section class="band{" ckband" if ck else ""}" id="shop"><div class="wrap" data-shop>{filt}<div class="grid">{"".join(card(p, "{R}") for p in items)}</div></div></section>{extra}'''
@@ -394,15 +394,9 @@ def data_files():
            "icons": [{"src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
     open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps(man, indent=1))
     img = os.path.join(OUT, "assets/img"); os.makedirs(os.path.join(img, "p"), exist_ok=True); os.makedirs(os.path.join(OUT, "_src/svg"), exist_ok=True)
-    open(os.path.join(img, "favicon.svg"), "w").write(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'))
     for p in PRODUCTS:
         open(os.path.join(OUT, "_src/svg", p["id"] + ".svg"), "w", encoding="utf-8").write(product_art(p).replace("<svg ", '<svg width="800" height="800" ', 1))
-    LOGO_PLAIN = LOGO.replace(' aria-hidden="true"', "")
-    og = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0b0b0c"/><rect y="560" width="1200" height="70" fill="#ffd400"/>'
-          f'<g transform="translate(70 70) scale(2.2)">{LOGO_PLAIN}</g><text x="70" y="250" font-family="DejaVu Sans,Arial" font-weight="700" font-size="66" fill="#f4f2ec">Build smart.</text>'
-          f'<text x="70" y="330" font-family="DejaVu Sans,Arial" font-weight="700" font-size="66" fill="#ff5d8f">Gift sweet.</text><text x="70" y="400" font-family="DejaVu Sans,Arial" font-size="28" fill="#a3a19b">Xeno Minds × Chotto Surprise · Bangladesh</text>'
-          f'<g transform="translate(640 120) scale(2.6)">{ART["array"]()}</g><text x="70" y="606" font-family="DejaVu Sans,Arial" font-weight="700" font-size="28" fill="#111">Robotics parts · 16-CH LFR array · Custom gifts · Cash on Delivery</text></svg>')
-    open(os.path.join(OUT, "_src/svg/og.svg"), "w").write(og)
+    # og.png, favicon.png and app icons come from the brand logos: see _src/brand.py
 
 if __name__ == "__main__":
     home(); shop("xeno"); shop("chotto")
