@@ -29,7 +29,7 @@ def ico(name):
 
 def isurl(im): return im.startswith(("http://", "https://"))
 def isrc(r, im): return im if isurl(im) else r + im
-def icls(im): return ' class="ext"' if (isurl(im) or im.startswith("assets/img/photos/")) else ""
+def icls(im): return ' class="ext"' if isurl(im) else ""
 
 def pimg(p, r, v=None, eager=False):
     """Real photo (uploaded, or an openly licensed one with credit), otherwise the drawn illustration."""
@@ -40,7 +40,7 @@ def pimg(p, r, v=None, eager=False):
 
 def credit_html(p, r):
     c = p.get("credit")
-    if not (c and p.get("images") and p["images"][0] == c.get("img")): return ""
+    if not (c and p.get("images") and isurl(p["images"][0])): return ""
     return (f'<p class="pcredit">Photo: <a href="{E(c["src"])}" target="_blank" rel="noopener">{E(c["by"])}</a>, '
             f'<a href="{E(c["licenseUrl"])}" target="_blank" rel="noopener license">{E(c["license"])}</a>, via Wikimedia Commons. '
             f'Representative photo — the item you receive may differ slightly in colour or board marking. <a href="{r}photo-credits.html">All credits</a></p>')
@@ -399,10 +399,10 @@ def misc():
     simple("terms.html", "Terms | Xeno Minds × Chotto Surprise", "Terms of sale.", "Terms of sale",
            '''<div class="prose"><ul><li>Prices are in Bangladeshi Taka (৳). An order is confirmed when we confirm it on WhatsApp or by phone.</li><li>Pre-order dates are estimates; if a batch is delayed we'll tell you and you can cancel for a full refund of anything paid.</li>
 <li>Electronic parts must be used within their rated limits. You are responsible for safe wiring and use.</li><li>See our <a href="shipping-policy.html">delivery</a> and <a href="return-policy.html">returns</a> policies.</li></ul></div>''')
-    cred = [x for x in PRODUCTS if x.get("credit") and x.get("images") and x["images"][0] == x["credit"].get("img")]
+    cred = [x for x in PRODUCTS if x.get("credit") and x.get("images") and isurl(x["images"][0])]
     rows = "".join(f'<tr><th><a href="{x["url"]}">{E(x["name"])}</a></th><td><a href="{E(x["credit"]["src"])}" target="_blank" rel="noopener">{E(x["credit"]["by"])}</a> · <a href="{E(x["credit"]["licenseUrl"])}" target="_blank" rel="noopener license">{E(x["credit"]["license"])}</a></td></tr>' for x in cred)
     simple("photo-credits.html", "Photo credits | Xeno Minds × Chotto Surprise", "Credits and licences for the product photos used on this site.", "Photo credits",
-           f'''<div class="prose"><p>Some product photos on this site are openly licensed photos from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, used under the licence shown and unchanged apart from resizing and trimming the edges. They show a typical example of each part; the item you receive may differ slightly in colour or board marking. Photos not listed here are our own.</p>
+           f'''<div class="prose"><p>Some product photos on this site are openly licensed photos from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, used under the licence shown and unchanged apart from resizing. They show a typical example of each part; the item you receive may differ slightly in colour or board marking. Photos not listed here are our own.</p>
 <table class="spec">{rows}</table></div>''')
     page("404.html", "Page not found | Xeno Minds × Chotto Surprise", "This page doesn't exist.",
          '<section class="err404"><div><b>404</b><h1>This page took a wrong turn</h1><p class="muted">Even line followers lose the line sometimes.</p><div class="cta" style="justify-content:center"><a class="btn" href="{R}index.html">Back home</a><button class="btn ghost" data-search>Search products</button></div></div></section>', index=False)
