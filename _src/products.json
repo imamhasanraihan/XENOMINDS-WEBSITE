@@ -4612,5 +4612,662 @@
    "assets/img/gifts/flynova-spinner-7.jpg",
    "assets/img/gifts/flynova-spinner-8.jpg"
   ]
+ },
+ {
+  "id": "anime-blade-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "figure",
+  "price": 250,
+  "compare": 300,
+  "stock": 15,
+  "name": "Anime Blade Keychain",
+  "short": "Knife-shaped two-colour keychains with anime character art.",
+  "tags": "anime knife blade keychain naruto kakashi jiraiya jujutsu kaisen gojo sukuna megumi nanami geto black white",
+  "variants": [
+   [
+    "Naruto",
+    "#26262a"
+   ],
+   [
+    "Kakashi",
+    "#26262a"
+   ],
+   [
+    "Jiraiya",
+    "#26262a"
+   ],
+   [
+    "Gojo",
+    "#26262a"
+   ],
+   [
+    "Megumi",
+    "#26262a"
+   ],
+   [
+    "Nanami",
+    "#26262a"
+   ],
+   [
+    "Geto",
+    "#26262a"
+   ],
+   [
+    "Sukuna",
+    "#26262a"
+   ]
+  ],
+  "bn": "অ্যানিমে ব্লেড কিচেইন — কালো-সাদা দুই রঙে থ্রিডি প্রিন্ট, পছন্দের ক্যারেক্টার বেছে নিন।",
+  "desc": [
+   "A flat, two-colour 3D-printed blade keychain with bold black-and-white anime artwork. Comes with a metal ring and chain."
+  ],
+  "feats": [
+   "Two-colour 3D print",
+   "About 12 cm long",
+   "8 characters"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Size",
+    "About 12 cm"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "anime-ninja-keychain",
+   "jersey-name-keychain"
+  ],
+  "images": [
+   "assets/img/gifts/anime-blade-keychain-1.jpg",
+   "assets/img/gifts/anime-blade-keychain-2.jpg",
+   "assets/img/gifts/anime-blade-keychain-3.jpg"
+  ]
+ },
+ {
+  "id": "jersey-name-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "jersey",
+  "price": 250,
+  "compare": 300,
+  "stock": 15,
+  "name": "Custom Football Jersey Keychain",
+  "short": "Your name, number and team on a mini football jersey.",
+  "tags": "football jersey keychain custom name number team personalised gift",
+  "variants": [
+   [
+    "Red / Black",
+    "#d62828"
+   ],
+   [
+    "Blue / Black",
+    "#2a4ea3"
+   ],
+   [
+    "Yellow",
+    "#ffd23f"
+   ],
+   [
+    "Pink / Blue",
+    "#e040a0"
+   ]
+  ],
+  "bn": "কাস্টম ফুটবল জার্সি কিচেইন — আপনার নাম, নম্বর ও দলের নাম সহ।",
+  "desc": [
+   "A mini jersey keychain printed in your team's colours with any name, number and team name. Write the name, number and team in the order note."
+  ],
+  "feats": [
+   "Your name, number and team",
+   "Multi-colour print",
+   "Metal ring"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Personalisation",
+    "Name, number, team"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "football-keychain",
+   "custom-name-keychain"
+  ],
+  "images": [
+   "assets/img/gifts/jersey-name-keychain-1.jpg",
+   "assets/img/gifts/jersey-name-keychain-2.jpg"
+  ]
+ },
+ {
+  "id": "kunai-desk-stand",
+  "brand": "chotto",
+  "cat": "Desk & Decor",
+  "art": "figure",
+  "price": 650,
+  "compare": 750,
+  "stock": 15,
+  "name": "Naruto Kunai Desk Stand",
+  "short": "A kunai-shaped silhouette of Naruto on a stand.",
+  "tags": "naruto kunai stand desk decor silhouette anime",
+  "variants": [
+   [
+    "Black",
+    "#26262a"
+   ]
+  ],
+  "bn": "নারুটো কুনাই ডেস্ক স্ট্যান্ড — টেবিলে রাখার জন্য কালো সিলুয়েট।",
+  "desc": [
+   "A flat black kunai-and-face silhouette that stands on a base — great for a desk or shelf."
+  ],
+  "feats": [
+   "Stands on its own base",
+   "Black PLA"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Height",
+    "About 20 cm"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "goku-silhouette-stand"
+  ],
+  "images": [
+   "assets/img/gifts/kunai-desk-stand-1.jpg"
+  ]
+ },
+ {
+  "id": "goku-silhouette-stand",
+  "brand": "chotto",
+  "cat": "Desk & Decor",
+  "art": "figure",
+  "price": 750,
+  "compare": 850,
+  "stock": 15,
+  "name": "Goku Silhouette Stand",
+  "short": "Detailed Goku back-view silhouette on a stand.",
+  "tags": "goku dragon ball silhouette stand desk decor anime",
+  "variants": [
+   [
+    "Black",
+    "#26262a"
+   ]
+  ],
+  "bn": "গোকু সিলুয়েট স্ট্যান্ড — ডেস্ক বা শেলফের জন্য।",
+  "desc": [
+   "A detailed black silhouette of Goku seen from behind, on a stand base. Looks great against a light wall."
+  ],
+  "feats": [
+   "Fine-detail silhouette",
+   "Stands on its own base"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Height",
+    "About 20 cm"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "kunai-desk-stand"
+  ],
+  "images": [
+   "assets/img/gifts/goku-silhouette-stand-1.jpg"
+  ]
+ },
+ {
+  "id": "spider-wall-emblem",
+  "brand": "chotto",
+  "cat": "Wall Decor",
+  "art": "hero",
+  "price": 450,
+  "compare": 550,
+  "stock": 15,
+  "name": "Spider Emblem Wall Art",
+  "short": "Big black spider emblem for your wall.",
+  "tags": "spider emblem wall art decor spiderman black",
+  "variants": [
+   [
+    "Black",
+    "#26262a"
+   ],
+   [
+    "Red",
+    "#d62828"
+   ]
+  ],
+  "bn": "স্পাইডার ইমব্লেম ওয়াল আর্ট — দেয়ালের জন্য।",
+  "desc": [
+   "A large spider emblem printed in matte PLA. Sticks on with double-sided tape."
+  ],
+  "feats": [
+   "About 25 cm",
+   "Mounts with tape"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Size",
+    "About 25 cm"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "bat-skyline-wall-art"
+  ],
+  "images": [
+   "assets/img/gifts/spider-wall-emblem-1.jpg"
+  ]
+ },
+ {
+  "id": "bat-skyline-wall-art",
+  "brand": "chotto",
+  "cat": "Wall Decor",
+  "art": "hero",
+  "price": 550,
+  "compare": 650,
+  "stock": 15,
+  "name": "Bat City Skyline Wall Art",
+  "short": "Bat-wing city skyline silhouette for the wall.",
+  "tags": "bat batman skyline wall art gotham city silhouette decor",
+  "variants": [
+   [
+    "Black",
+    "#26262a"
+   ]
+  ],
+  "bn": "ব্যাট সিটি স্কাইলাইন ওয়াল আর্ট।",
+  "desc": [
+   "A long bat-wing silhouette with a city skyline, with two screw holes for hanging."
+  ],
+  "feats": [
+   "About 40 cm wide",
+   "Screw holes included"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Size",
+    "About 40 cm wide"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "spider-wall-emblem"
+  ],
+  "images": [
+   "assets/img/gifts/bat-skyline-wall-art-1.jpg"
+  ]
+ },
+ {
+  "id": "hanging-cat-wall-art",
+  "brand": "chotto",
+  "cat": "Wall Decor",
+  "art": "figure",
+  "price": 550,
+  "compare": 650,
+  "stock": 15,
+  "name": "Hanging Cat Wall Art",
+  "short": "A funny cat hanging from the wall by its claws.",
+  "tags": "cat wall art hanging cat line art funny decor",
+  "variants": [
+   [
+    "Black",
+    "#26262a"
+   ],
+   [
+    "White",
+    "#f4f4f2"
+   ]
+  ],
+  "bn": "ঝুলন্ত বিড়াল ওয়াল আর্ট — মজার লাইন আর্ট।",
+  "desc": [
+   "A playful line-art cat that looks like it's hanging from your wall by its claws."
+  ],
+  "feats": [
+   "About 35 cm tall",
+   "Mounts with tape"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Size",
+    "About 35 cm"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "cats-in-frames-wall-art"
+  ],
+  "images": [
+   "assets/img/gifts/hanging-cat-wall-art-1.jpg"
+  ]
+ },
+ {
+  "id": "hexagon-tree-wall-art",
+  "brand": "chotto",
+  "cat": "Wall Decor",
+  "art": "giftbox",
+  "price": 1200,
+  "compare": 1400,
+  "stock": 15,
+  "name": "Hexagon Tree Wall Art (8 pcs)",
+  "short": "A tree spread across 8 hexagon tiles — arrange them your way.",
+  "tags": "hexagon tree wall art 8 piece tiles nature decor living room",
+  "variants": [
+   [
+    "Black",
+    "#26262a"
+   ],
+   [
+    "White",
+    "#f4f4f2"
+   ],
+   [
+    "Wood brown",
+    "#8a5a3b"
+   ]
+  ],
+  "bn": "হেক্সাগন ট্রি ওয়াল আর্ট (৮ পিস)।",
+  "desc": [
+   "Eight hexagon tiles that join into one tree across your wall. Each tile is about 15 cm wide."
+  ],
+  "feats": [
+   "8 tiles",
+   "About 60 cm overall",
+   "Mounts with tape"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Pieces",
+    "8"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "acacia-tree-wall-art",
+   "floral-line-wall-art"
+  ],
+  "images": [
+   "assets/img/gifts/hexagon-tree-wall-art-1.jpg",
+   "assets/img/gifts/hexagon-tree-wall-art-2.jpg"
+  ]
+ },
+ {
+  "id": "cats-in-frames-wall-art",
+  "brand": "chotto",
+  "cat": "Wall Decor",
+  "art": "figure",
+  "price": 950,
+  "compare": 1100,
+  "stock": 15,
+  "name": "Cats in Frames Wall Art (3 pcs)",
+  "short": "Three playful cats climbing out of frames, plus a butterfly.",
+  "tags": "cats frames wall art 3 piece silhouette butterfly decor",
+  "variants": [
+   [
+    "Black",
+    "#26262a"
+   ]
+  ],
+  "bn": "ফ্রেমে বিড়াল ওয়াল আর্ট (৩ পিস)।",
+  "desc": [
+   "Three framed cat silhouettes and a butterfly — a fun set for a living room or kids' room."
+  ],
+  "feats": [
+   "3 frames + butterfly",
+   "About 25 cm each"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Pieces",
+    "4"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "hanging-cat-wall-art"
+  ],
+  "images": [
+   "assets/img/gifts/cats-in-frames-wall-art-1.jpg"
+  ]
+ },
+ {
+  "id": "floral-line-wall-art",
+  "brand": "chotto",
+  "cat": "Wall Decor",
+  "art": "giftbox",
+  "price": 1200,
+  "compare": 1400,
+  "stock": 15,
+  "name": "Floral Line Art Panels (4 pcs)",
+  "short": "Four framed flower line-art panels.",
+  "tags": "floral flower line art wall panels 4 piece decor minimalist",
+  "variants": [
+   [
+    "Black",
+    "#26262a"
+   ],
+   [
+    "White",
+    "#f4f4f2"
+   ],
+   [
+    "Gold",
+    "#c9a227"
+   ]
+  ],
+  "bn": "ফ্লোরাল লাইন আর্ট প্যানেল (৪ পিস)।",
+  "desc": [
+   "Four slim framed panels with elegant flower line art — about 20 × 30 cm each."
+  ],
+  "feats": [
+   "4 panels",
+   "About 20 × 30 cm each"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Pieces",
+    "4"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "acacia-tree-wall-art"
+  ],
+  "images": [
+   "assets/img/gifts/floral-line-wall-art-1.jpg"
+  ]
+ },
+ {
+  "id": "acacia-tree-wall-art",
+  "brand": "chotto",
+  "cat": "Wall Decor",
+  "art": "giftbox",
+  "price": 1100,
+  "compare": 1300,
+  "stock": 15,
+  "name": "Acacia Tree Wall Art (3 pcs)",
+  "short": "A wide acacia tree across three frames.",
+  "tags": "acacia tree wall art 3 piece triptych frames nature decor",
+  "variants": [
+   [
+    "Black",
+    "#26262a"
+   ],
+   [
+    "White",
+    "#f4f4f2"
+   ]
+  ],
+  "bn": "অ্যাকাশিয়া ট্রি ওয়াল আর্ট (৩ পিস)।",
+  "desc": [
+   "A wide acacia tree split across three frames — about 75 cm wide when hung together."
+  ],
+  "feats": [
+   "3 frames",
+   "About 75 cm wide"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Pieces",
+    "3"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "hexagon-tree-wall-art"
+  ],
+  "images": [
+   "assets/img/gifts/acacia-tree-wall-art-1.jpg",
+   "assets/img/gifts/acacia-tree-wall-art-2.jpg",
+   "assets/img/gifts/acacia-tree-wall-art-3.jpg"
+  ]
+ },
+ {
+  "id": "owl-shadow-lamp",
+  "brand": "chotto",
+  "cat": "Desk & Decor",
+  "art": "giftbox",
+  "price": 950,
+  "compare": 1100,
+  "stock": 15,
+  "name": "Owl Shadow Wall Lamp",
+  "short": "Layered owl that throws a winged shadow when lit.",
+  "tags": "owl shadow lamp wall light night lamp led decor",
+  "variants": [
+   [
+    "White",
+    "#f4f4f2"
+   ]
+  ],
+  "bn": "আউল শ্যাডো ওয়াল ল্যাম্প — আলো জ্বালালে দেয়ালে ডানার ছায়া।",
+  "desc": [
+   "A layered owl that throws a dramatic wing-shaped shadow on the wall when the LED inside is on. LED included."
+  ],
+  "feats": [
+   "LED included",
+   "Dramatic wall shadow"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Light",
+    "LED (included)"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "hexagon-tree-wall-art"
+  ],
+  "images": [
+   "assets/img/gifts/owl-shadow-lamp-1.jpg"
+  ]
+ },
+ {
+  "id": "articulated-figure",
+  "brand": "chotto",
+  "cat": "Toys",
+  "art": "hero",
+  "price": 850,
+  "compare": 1000,
+  "stock": 15,
+  "name": "Articulated Action Figure",
+  "short": "Fully posable 3D-printed figure — trooper or spider hero.",
+  "tags": "articulated action figure posable trooper spiderman 3d printed toy",
+  "variants": [
+   [
+    "Trooper — Gold",
+    "#c9a227"
+   ],
+   [
+    "Trooper — Red",
+    "#d62828"
+   ],
+   [
+    "Trooper — White",
+    "#f4f4f2"
+   ],
+   [
+    "Trooper — Black",
+    "#26262a"
+   ],
+   [
+    "Spider hero",
+    "#d62828"
+   ]
+  ],
+  "bn": "আর্টিকুলেটেড অ্যাকশন ফিগার — সব জয়েন্ট নড়ে।",
+  "desc": [
+   "A posable figure with moving joints, printed in multi-colour PLA. About 15 cm tall."
+  ],
+  "feats": [
+   "Fully posable joints",
+   "About 15 cm tall"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Height",
+    "About 15 cm"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "superhero-keychain",
+   "flynova-spinner"
+  ],
+  "images": [
+   "assets/img/gifts/articulated-figure-1.jpg",
+   "assets/img/gifts/articulated-figure-2.jpg"
+  ]
  }
 ]
