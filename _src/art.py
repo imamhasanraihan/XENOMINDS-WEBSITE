@@ -8,36 +8,45 @@ def svg(body, vb="0 0 200 200", label=""):
 def shadow(cx=100, cy=172, rx=70, ry=8):
     return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#000" opacity=".22"/>'
 
+import json as _json, os as _os
+_L = _json.load(open(_os.path.join(_os.path.dirname(__file__), "..", "assets", "lfr", "lfr.json")))
+_K = 0.92; _T = _L["tex"]
+def _pt(x, y, ox=100, oy=None, k=_K, mirror=True):
+    oy = 100 - (_T["ymax"] - _T["ymin"]) * k / 2 if oy is None else oy
+    return (round(ox - x * k, 1) if mirror else round(ox + x * k, 1), round(oy + (_T["ymax"] - y) * k, 1))
+def _outline(fill, stroke="none", sw=0, **kw):
+    return '<path d="M' + " L".join("%s %s" % _pt(x, y, **kw) for x, y in _L["outline"]) + f'Z" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
+
 def array_art():
-    s = shadow(100, 150, 88, 7)
-    s += '<g transform="rotate(-8 100 100)">'
-    s += '<rect x="6" y="78" width="188" height="44" rx="5" fill="#111113"/><rect x="6" y="78" width="188" height="4" rx="2" fill="#2a2a2e"/>'
-    for i in range(16):
-        x = 12 + i * 11.4
-        s += f'<rect x="{x}" y="104" width="10" height="13" rx="1.5" fill="#050506" stroke="#2c2c30" stroke-width=".6"/>'
-        s += f'<circle cx="{x+2.8}" cy="110.5" r="2.3" fill="#7cc0ff"/><circle cx="{x+2.2}" cy="109.8" r=".8" fill="#fff" opacity=".8"/><circle cx="{x+7.2}" cy="110.5" r="2.3" fill="#0a0a0a" stroke="#333" stroke-width=".4"/>'
-        s += f'<rect x="{x+1.5}" y="91" width="2.2" height="8" rx="1" fill="#d9c39b"/><rect x="{x+6.3}" y="91" width="2.2" height="8" rx="1" fill="#d9c39b"/>'
-    s += '<rect x="78" y="62" width="44" height="18" rx="2" fill="#1d52b8"/><rect x="92" y="66" width="16" height="10" rx="1" fill="#151515"/>'
-    s += '<text x="12" y="88.5" font-family="Space Grotesk,Arial" font-weight="700" font-size="5.6" fill="#ffd400">XENOMINDS · LFR v4 · 16CH</text></g>'
+    """Component side of the v8 board, traced from the real board outline."""
+    s = shadow(100, 176, 86, 6) + _outline("#1b6b2e")
+    for (x, y) in _L["r330"]:
+        cx, cy = _pt(x, y); s += f'<rect x="{cx-3}" y="{cy-1.1}" width="6" height="2.2" rx="1" fill="#d9c39b"/><rect x="{cx-1.6}" y="{cy-1.1}" width=".6" height="2.2" fill="#e8731f"/><rect x="{cx-.6}" y="{cy-1.1}" width=".6" height="2.2" fill="#e8731f"/>'
+    for (x, y) in _L["sensors"]:
+        cx, cy = _pt(x, y); s += f'<rect x="{cx-2.8}" y="{cy-4.8}" width="5.6" height="9.6" rx=".6" fill="#0b0b0c" stroke="#e9e9e9" stroke-width=".35"/><circle cx="{cx}" cy="{cy-2.3}" r="1.7" fill="#6fb6ff"/><circle cx="{cx}" cy="{cy+2.3}" r="1.7" fill="#1e1e22"/>'
+    mx, my = _pt(*_L["module"]); s += f'<rect x="{mx-18.7}" y="{my-8.2}" width="37.4" height="16.4" rx="1" fill="#1d52b8"/><rect x="{mx-4}" y="{my-2.4}" width="8" height="4.8" fill="#151515"/>'
+    qx, qy = _pt(0, 150); s += f'<rect x="{qx-6.5}" y="{qy-6.5}" width="13" height="13" fill="#f2f2f2"/><rect x="{qx-5}" y="{qy-5}" width="3" height="3" fill="#1b6b2e"/><rect x="{qx+2}" y="{qy-5}" width="3" height="3" fill="#1b6b2e"/><rect x="{qx-5}" y="{qy+2}" width="3" height="3" fill="#1b6b2e"/>'
+    tx, ty = _pt(0, 107); s += f'<text x="{tx}" y="{ty}" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="6.5" fill="#fff">XENO MINDS</text>'
+    lx, ly = _pt(*_L["led"]); s += f'<circle cx="{lx}" cy="{ly}" r="2.2" fill="#e0262b"/>'
     return s
 
 def cover_art():
-    s = shadow(100, 150, 88, 7) + '<g transform="rotate(-8 100 100)"><rect x="6" y="74" width="188" height="52" rx="9" fill="#1a1a1d"/><rect x="6" y="74" width="188" height="6" rx="3" fill="#2c2c30"/>'
-    for k in range(3):
-        s += f'<path d="M{18+k*9} 88 l7 12 -7 12 h-4 l7 -12 -7 -12z" fill="#ffcc00"/><path d="M{182-k*9} 88 l-7 12 7 12 h4 l-7 -12 7 -12z" fill="#ffcc00"/>'
-    s += '<text x="100" y="106" text-anchor="middle" font-family="Space Grotesk,Arial Black,Arial" font-weight="700" font-size="19" fill="#ffcc00">XENOMINDS</text>'
-    s += '<text x="100" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="5.5" fill="#aaa">LFR v4 · 16-CHANNEL IR ARRAY</text></g>'
+    s = shadow(100, 176, 86, 6) + _outline("#2c2c31", "#ffc400", 1.2, mirror=False)
+    tx, ty = _pt(0, 197, mirror=False); s += f'<text x="{tx}" y="{ty+4}" text-anchor="middle" font-family="Space Grotesk,Arial Black,Arial" font-weight="700" font-size="15" fill="#ffc400">XENOMINDS</text>'
+    sx, sy = _pt(0, 150, mirror=False); s += f'<text transform="translate({sx+2} {sy}) rotate(-90)" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="5" fill="#ffc400">16-CH IR ARRAY</text>'
     return s
 
 def robot_art():
-    s = shadow(100, 176, 64, 8)
-    s += '<rect x="44" y="40" width="20" height="40" rx="6" fill="#222"/><rect x="136" y="40" width="20" height="40" rx="6" fill="#222"/>'
-    s += '<rect x="48" y="44" width="12" height="32" rx="4" fill="#3a3a3e"/><rect x="140" y="44" width="12" height="32" rx="4" fill="#3a3a3e"/>'
-    s += '<path d="M64 36 h72 l10 30 -4 82 h-84 l-4 -82z" fill="#ffd400"/><path d="M70 46 h60 l6 22 -3 70 h-66 l-3 -70z" fill="#141416"/>'
-    s += '<rect x="22" y="142" width="156" height="18" rx="3" fill="#111"/>'
-    for i in range(16):
-        s += f'<circle cx="{29+i*9.5}" cy="151" r="2.2" fill="{"#7cc0ff" if i%2==0 else "#0a0a0a"}"/>'
-    s += '<rect x="84" y="80" width="32" height="20" rx="2" fill="#1d52b8"/><text x="100" y="124" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="10" fill="#ffd400">XENO</text>'
+    k = .62; oy = 14
+    s = shadow(100, 186, 70, 6) + _outline("#2c2c31", "#ffc400", .9, k=k, oy=oy, mirror=False)
+    by = lambda y: oy + (_T["ymax"] - y) * k
+    s += f'<rect x="{100-51*k*1.0}" y="{by(126)}" width="{102*k}" height="{(126+17)*k}" rx="4" fill="#3a3a40"/>'
+    s += f'<rect x="{100-82*k}" y="{by(80)}" width="{164*k}" height="{97*k}" rx="5" fill="#33333a" stroke="#4a4a52" stroke-width=".8"/>'
+    s += f'<rect x="{100-36*k}" y="{by(20)}" width="{73*k}" height="{35*k}" rx="3" fill="#2b5fd0"/><rect x="{100-13*k}" y="{by(55)}" width="{27*k}" height="{27*k}" rx="2" fill="#0a0a0a"/>'
+    for sx in (-1, 1):
+        s += f'<rect x="{100+sx*92*k-9*k}" y="{by(37.6)}" width="{18*k}" height="{75*k}" rx="4" fill="#0d0d0f" stroke="#5a5a62" stroke-width="1"/>'
+    s += f'<text x="100" y="{by(197)+3}" text-anchor="middle" font-family="Space Grotesk,Arial Black,Arial" font-weight="700" font-size="9" fill="#ffc400">XENOMINDS</text>'
+    s += f'<text x="100" y="{by(72)}" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="6" fill="#ffc400">XENOMINDS</text>'
     return s
 
 def motor_art():

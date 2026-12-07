@@ -34,40 +34,43 @@ COLORS = {"Pink": "#ff7aa8", "Yellow": "#ffd23f", "Mint": "#7fe0c3", "Black": "#
 PRODUCTS = [
   # ---------------- XENO MINDS (robotics) ----------------
   dict(id="lfr-16ch-ir-array", brand="xeno", cat="Sensors", art="array", price=1650, compare=0, stock="pre", new=1,
-       name="XenoMinds 16-Channel IR Sensor Array (LFR v4)",
-       short="Our own 16× TCRT5000L sensor bar with an on-board 16-channel mux: 16 readings over just 5 signal wires.",
-       tags="line follower lfr sensor bar array tcrt5000 tcrt5000l 16 channel ir mux hw-178 cd74hc4067 robot",
-       bn="আমাদের নিজস্ব ডিজাইনের ১৬ চ্যানেল IR সেন্সর অ্যারে — লাইন ফলোয়ার রোবটের জন্য নিখুঁত ও দ্রুত লাইন ডিটেকশন। মাত্র ৫টি সিগন্যাল তারে ১৬টি সেন্সরের রিডিং।",
-       desc=["The XenoMinds LFR v4 is the sensor bar we designed for our own line-follower builds. Sixteen TCRT5000L reflective IR sensors sit in one straight row, so your robot sees the line with far finer resolution than a 5- or 8-sensor bar — smoother PID, tighter corners, and it keeps tracking through sharp turns and junctions.",
-             "Instead of eating 16 analog pins, the array routes every sensor through an on-board HW-178 (CD74HC4067) 16-channel multiplexer. Your microcontroller sets 4 select pins (S0–S3) and reads one analog pin (SIG) — that's it. Works with Arduino Uno/Nano/Mega, ESP32 and STM32.",
-             "Every board is made by us in Bangladesh: a single-layer through-hole design with 330 Ω LED resistors and 10 kΩ pull-ups, easy to repair with an ordinary soldering iron. Add the matching XENOMINDS back cover for a clean, protected finish."],
-       feats=["16 × TCRT5000L IR reflective sensors in one row","On-board HW-178 / CD74HC4067 16-ch analog multiplexer","Only 7 pins to your MCU: VCC, GND, SIG, S0, S1, S2, S3","Analog output for every channel — use weighted-average line position","Through-hole parts (330 Ω + 10 kΩ) — repairable at home","Optional XENOMINDS back cover (black + yellow)"],
-       specs=[("Channels","16"),("Sensor","TCRT5000L reflective IR (950 nm emitter + phototransistor)"),("Multiplexer","HW-178 module (CD74HC4067)"),("Output","1 analog line (SIG) + 4 select lines (S0–S3)"),("Connector","7-pin 2.54 mm male header"),("Supply","5 V (see note for 3.3 V boards)"),("Resistors","330 Ω (IR LED), 10 kΩ (phototransistor pull-up)"),("Board","Single-layer PCB, through-hole assembly"),("Made in","Bangladesh, by Xeno Minds")],
-       faq=[("Can I use it with an ESP32 (3.3 V)?","Yes. Because the pull-ups go to VCC, SIG can swing up to the supply voltage. With a 3.3 V board, power the array from 3.3 V (sensors stay bright enough at short range) or put a small divider on SIG. Ask us and we'll help you wire it."),
-            ("How high should it sit above the track?","TCRT5000L sensors work best a few millimetres above the surface — roughly 2–8 mm. Lower is sharper; test on your actual track."),
+       name="XenoMinds 16-Channel IR Sensor Array v8",
+       short="Our own wing-shaped array of 16 TCRT5000L sensors with an on-board 16-channel mux: 16 readings over 5 signal wires, plus a built-in ball-caster mount.",
+       tags="line follower lfr sensor bar array tcrt5000 tcrt5000l 16 channel ir mux hw-178 cd74hc4067 robot v8 wing",
+       bn="আমাদের নিজস্ব ডিজাইনের ১৬ চ্যানেল IR সেন্সর অ্যারে (v8) — ডানার মতো V-আকৃতি, লাইন ফলোয়ার রোবটের জন্য নিখুঁত ও দ্রুত লাইন ডিটেকশন। মাত্র ৫টি সিগন্যাল তারে ১৬টি সেন্সরের রিডিং।",
+       desc=["The XenoMinds 16-CH IR Array v8 is the sensor board we designed for our own line followers. Its 16 TCRT5000L sensors sweep back in a wing (V) shape across 201.6 mm: the centre sensors see the line first, and the outer ones catch sharp turns and junctions early, for smoother PID and tighter corners.",
+             "Instead of using 16 analog pins, every sensor goes through an on-board HW-178 (CD74HC4067) 16-channel multiplexer. Your microcontroller sets 4 select pins (S0–S3) and reads one analog pin (SIG). The 8-pin J1 header carries SIG, S3, S2, S1, S0, EN, VCC and GND. Works with Arduino Uno/Nano/Mega, ESP32 and STM32.",
+             "Each sensor has its own 330 Ω LED resistor, and the 16 × 10 kΩ pull-ups sit neatly under the mux module. There's a power LED, a ball-caster mount at the nose, four M3 holes that match our printed LFR body, and a QR code to our Facebook page. Made by us in Bangladesh, all through-hole, so it's easy to repair."],
+       feats=["16 × TCRT5000L IR sensors in a wing (V) layout, 201.6 mm wide","On-board HW-178 / CD74HC4067 16-ch analog multiplexer","8-pin J1: SIG, S3, S2, S1, S0, EN, VCC, GND","16 × 330 Ω LED resistors + 16 × 10 kΩ pull-ups (under the module)","Power LED and a ball-caster mount (2 × 3 mm, 14 mm apart)","4 × M3 holes that fit the XenoMinds printed LFR body and cover"],
+       specs=[("Channels","16"),("Sensor","TCRT5000L reflective IR (emitter + phototransistor)"),("Layout","Wing / V shape, 201.6 mm wide"),("Multiplexer","HW-178 module (CD74HC4067)"),("Output","1 analog line (SIG) + 4 select lines (S0–S3)"),("Connector","J1, 8-pin 2.54 mm: SIG S3 S2 S1 S0 EN VCC GND"),("Resistors","16 × 330 Ω (IR LEDs), 16 × 10 kΩ (pull-ups)"),("Mounting","4 × M3 (body + cover), 2 × 3 mm ball-caster holes"),("Height on our body","PCB underside 15 mm above the floor"),("Made in","Bangladesh, by Xeno Minds")],
+       faq=[("Can I use it with an ESP32 (3.3 V)?","Yes. Because the pull-ups go to VCC, SIG can swing up to the supply voltage. With a 3.3 V board, power the array from 3.3 V or put a small divider on SIG. Ask us and we'll help you wire it."),
+            ("How high does it sit above the track?","On our printed LFR body the PCB underside is 15 mm above the floor and the sensor lenses are about 4 mm off the track, held level by the ball caster at the nose."),
+            ("What do I do with the EN pin?","EN enables the multiplexer when it is LOW. Tie it to GND, or drive it from a pin if you want to switch the mux off."),
             ("When will pre-orders ship?","We build in batches. We confirm your delivery date on WhatsApp when you order."),
             ("Do you share example code?","Yes — see our blog post on reading a 16-channel array with Arduino; we also help buyers on WhatsApp.")],
        fbt=["lfr-array-back-cover","25ga-370-motor"], has3d=True),
   dict(id="lfr-array-back-cover", brand="xeno", cat="Kits & Parts", art="cover", price=350, compare=0, stock="pre", new=1,
-       name="XENOMINDS Back Cover for the 16-CH Array",
-       short="Two-colour printed cover (black + yellow) that protects the solder side of the LFR v4 array.",
-       tags="back cover case lfr array 16 channel xenominds printed",
-       bn="১৬ চ্যানেল অ্যারের জন্য XENOMINDS ব্যাক কভার — সোল্ডার সাইড সুরক্ষিত রাখে, দেখতেও দারুণ।",
-       desc=["A protective back cover made for the XenoMinds LFR v4 array. It shields the solder side from shorts and knocks, and mounts on M3 standoffs through the board's four corner holes.",
-             "We print every cover ourselves in two colours — black body with yellow XENOMINDS lettering."],
-       feats=["Fits the XenoMinds LFR v4 16-channel array","Mounts with M3 screws + standoffs","Two-colour print: black + yellow","Protects solder joints from shorts"],
-       specs=[("Fits","XenoMinds LFR v4 16-CH array"),("Colours","Black body, yellow lettering"),("Mounting","4 × M3"),("Made in","Bangladesh, by Xeno Minds")],
+       name="XENOMINDS Cover for the 16-CH Array v8",
+       short="A two-colour printed cover (black + yellow) that follows the v8 wing outline and protects the solder side.",
+       tags="back cover case lfr array 16 channel xenominds printed v8",
+       bn="১৬ চ্যানেল অ্যারে v8-এর জন্য XENOMINDS কভার — সোল্ডার সাইড সুরক্ষিত রাখে, দেখতেও দারুণ।",
+       desc=["A protective cover shaped exactly like the XenoMinds 16-CH array v8. It shields the solder side from shorts and knocks, and on our LFR robot the printed body sits right on top of it.",
+             "Four M3 × 16 screws go through the body, the cover and the PCB (2 ear holes + 2 stem holes), with nuts under the PCB. We print every cover ourselves: black body with yellow XENOMINDS lettering."],
+       feats=["Follows the v8 wing outline","Fits under the XenoMinds printed LFR body","4 × M3 mounting","Two-colour print: black + yellow"],
+       specs=[("Fits","XenoMinds 16-CH IR array v8"),("Colours","Black body, yellow lettering"),("Mounting","4 × M3 × 16 through body, cover and PCB"),("Made in","Bangladesh, by Xeno Minds")],
        faq=[("Are screws included?","Ask us when ordering — we'll confirm the hardware in your pre-order.")], fbt=["lfr-16ch-ir-array"]),
   dict(id="lfr-robot-kit", brand="xeno", cat="Kits & Parts", art="robot", price=5900, compare=0, stock="pre", new=1,
-       name="XenoMinds LFR Robot Kit (16-CH, 25GA-370)",
-       short="Build a competition-ready line follower around our 16-channel array and 25GA-370 500 RPM motors.",
-       tags="line follower robot kit lfr competition 25ga-370 16 channel chassis",
-       bn="আমাদের ১৬ চ্যানেল সেন্সর অ্যারে ও 25GA-370 মোটর দিয়ে তৈরি লাইন ফলোয়ার রোবট কিট — কম্পিটিশনের জন্য প্রস্তুত।",
-       desc=["Our full line-follower build: the XenoMinds 16-channel IR array at the front, two 25GA-370 12 V 500 RPM gear motors, and a printed body designed to hold it all together.",
-             "We build kits in small batches. When you pre-order, we confirm the exact contents (controller, driver and battery options) and the delivery date on WhatsApp."],
-       feats=["XenoMinds 16-CH IR array + back cover","2 × 25GA-370 12 V 500 RPM gear motors","Printed body designed for the array","Controller/driver/battery options confirmed at pre-order"],
-       specs=[("Sensor","XenoMinds LFR v4, 16 channels"),("Motors","2 × 25GA-370, 12 V, 500 RPM"),("Body","Printed by Xeno Minds"),("Status","Pre-order")],
-       faq=[("Is it beginner friendly?","Yes, if you're comfortable with Arduino basics. We help every kit buyer get it running.")], fbt=["lfr-16ch-ir-array","tb6612fng-driver"]),
+       name="XenoMinds LFR Robot Kit (16-CH v8, 25GA-370)",
+       short="Our complete line follower: the v8 array, a one-piece printed body, 25GA-370 500 RPM motors and 75 mm wheels with TPU tyres.",
+       tags="line follower robot kit lfr competition 25ga-370 16 channel chassis body wheels tpu",
+       bn="আমাদের সম্পূর্ণ লাইন ফলোয়ার রোবট কিট — ১৬ চ্যানেল v8 অ্যারে, এক-পিস প্রিন্টেড বডি, 25GA-370 মোটর ও ৭৫ মিমি চাকা।",
+       desc=["The full XenoMinds line follower. The 16-channel v8 array sits at the front under its black + yellow cover; the one-piece printed body bolts on top with four M3 screws, and a ball caster under the nose keeps the sensors level, 15 mm above the floor.",
+             "Two 25GA-370 12 V 500 RPM motors mount on the body's side walls and drive 75 mm printed wheels with 3 mm TPU tyres, 201.6 mm across, the same width as the array. A top deck holds the battery with velcro straps, a 0.96-inch OLED, a 12 mm buzzer and a power switch. Underneath, four posts take a 70 × 50 mm extension board for an Arduino Nano and a TB6612FNG driver.",
+             "We build kits in small batches. When you pre-order, we confirm the exact contents (controller, driver and battery options) and the delivery date on WhatsApp. Explore every part in the 3D exploded view on the array page."],
+       feats=["16-CH IR array v8 + printed cover","One-piece printed body (black + yellow XENOMINDS)","2 × 25GA-370, 12 V, 500 RPM","75 mm wheels with 3 mm TPU tyres","Top deck: battery straps, 0.96-inch OLED, buzzer, switch","Posts for a 70 × 50 mm Nano + TB6612FNG board","Ball caster at the nose"],
+       specs=[("Sensor","XenoMinds 16-CH v8, TCRT5000L × 16"),("Motors","2 × 25GA-370, 12 V, 500 RPM"),("Wheels","75 mm printed rim + 3 mm TPU tyre"),("Width","201.6 mm over the tyres"),("Ground clearance","22 mm under the body"),("Body","One piece, prints without supports on a 220 × 220 bed"),("Status","Pre-order")],
+       faq=[("Is it beginner friendly?","Yes, if you're comfortable with Arduino basics. We help every kit buyer get it running."),("Can I print the parts myself?","Yes — ask us about the print files. They print at 0.2 mm layers with 3–4 walls and 25–30% infill.")],
+       fbt=["lfr-16ch-ir-array","tb6612fng-driver"]),
   dict(id="25ga-370-motor", brand="xeno", cat="Motors", art="motor", price=650, compare=0, stock=12,
        name="25GA-370 12V 500 RPM Gear Motor",
        short="Metal-gear DC motor with a good balance of speed and torque for line followers and small rovers.",
@@ -228,13 +231,13 @@ POSTS = [
        desc="How TCRT5000L sensors and a CD74HC4067 multiplexer let one Arduino read 16 line sensors — with wiring, code and line-position maths.",
        kicker="Xeno Minds · Tutorial", date="2026-12-07", art="array", brand="xeno", related=["lfr-16ch-ir-array","hw-178-mux","arduino-nano"],
        body="""
-<p>A line-follower robot is only as good as its eyes. Most beginner robots use 5 or 8 sensors; our <a href="../products/lfr-16ch-ir-array.html">XenoMinds LFR v4</a> uses <b>16</b>. Here is how it works and how to read it.</p>
+<p>A line-follower robot is only as good as its eyes. Most beginner robots use 5 or 8 sensors; our <a href="../products/lfr-16ch-ir-array.html">XenoMinds 16-CH array v8</a> uses <b>16</b>, swept back in a wing shape. Here is how it works and how to read it.</p>
 <h2>1. One sensor: the TCRT5000L</h2>
 <p>Each TCRT5000L has an infrared LED and a phototransistor looking at the floor. White surfaces reflect a lot of IR, black tape reflects very little. With a 10 kΩ pull-up resistor on the phototransistor, the output voltage is <b>low over white</b> and <b>high over black</b>.</p>
 <h2>2. Sixteen sensors, one analog pin</h2>
 <p>An Arduino Uno has only 6 analog inputs, so the array uses a <b>CD74HC4067</b> 16-channel multiplexer (on the HW-178 module). Four digital pins (S0–S3) choose a channel in binary; the chosen sensor appears on the <code>SIG</code> pin.</p>
 <h2>3. Wiring</h2>
-<ul><li>VCC → 5V, GND → GND</li><li>SIG → A0</li><li>S0 → D4, S1 → D5, S2 → D6, S3 → D7</li></ul>
+<ul><li>VCC → 5V, GND → GND, EN → GND</li><li>SIG → A0</li><li>S0 → D4, S1 → D5, S2 → D6, S3 → D7</li></ul>
 <p>Using an ESP32? Its ADC is 3.3 V, so power the array from 3.3 V or divide SIG down.</p>
 <h2>4. Reading all 16 channels</h2>
 <pre><code>const int SEL[4] = {4, 5, 6, 7};
@@ -264,10 +267,10 @@ void loop() {
   Serial.println(error);
 }</code></pre>
 <h2>5. Why 16 sensors help</h2>
-<p>The weighted average turns 16 readings into one smooth position number. More sensors means finer steps between positions, so your PID controller reacts to small drifts before they become big swings — and the wide bar still sees the line on sharp turns.</p>
+<p>On the v8 board the sensors sit in a wing shape, so use each sensor's real x-position (in mm) instead of 0…15 for the most accurate line position. The weighted average turns 16 readings into one smooth position number. More sensors means finer steps between positions, so your PID controller reacts to small drifts before they become big swings — and the wide bar still sees the line on sharp turns.</p>
 <h2>6. Calibrate first</h2>
 <p>Lighting and surfaces change. Before a run, sweep the bar over the line, store each sensor's minimum and maximum, and map raw readings to 0–1000. Your robot will behave the same on every track.</p>
-<p>Want the board? <a href="../products/lfr-16ch-ir-array.html">Pre-order the XenoMinds 16-CH array</a> — and see it in our interactive 3D exploded view.</p>"""),
+<p>Want the board? <a href="../products/lfr-16ch-ir-array.html">Pre-order the XenoMinds 16-CH array v8</a> — and take our whole robot apart in the interactive 3D exploded view.</p>"""),
   dict(id="esp32-vs-arduino-nano", title="ESP32 vs Arduino Nano: Which Should a Beginner Buy?",
        desc="An honest comparison of ESP32 and Arduino Nano for robotics beginners in Bangladesh — speed, pins, voltage, Wi-Fi and price.",
        kicker="Xeno Minds · Guide", date="2026-12-07", art="esp32", brand="xeno", related=["esp32-devkit","arduino-nano"],

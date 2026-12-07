@@ -19,9 +19,10 @@ This regenerates every page, `sitemap.xml`, `robots.txt` and `assets/js/config.j
 
 Quick-only changes (phone, bKash/Nagad number, delivery charges) can also be made directly in `assets/js/config.js`, but rebuild later so the pages match.
 
-## Use your real PCB in the 3D view
-Export top and bottom renders of your KiCad board (aspect 196 × 70) as
-`assets/img/pcb-bottom.png` (component side) and `assets/img/pcb-top.png` (solder side). The 3D viewer uses them automatically instead of the drawn artwork.
+## The 3D robot view (products/lfr-16ch-ir-array.html)
+- `assets/lfr/*.mesh.json` are your real print files (body + XENOMINDS text, top deck, wheel rim, TPU tyre), converted from the 3MF/STL.
+- `assets/lfr/lfr.json` + `pcb-bottom.png` / `pcb-top.png` are the v8 board: outline, holes and every part position, traced from your board drawing at 14.01 px/mm.
+- To regenerate after a design change, see `_src/lfr_tools/prep.py` (Python 3 + numpy, scipy, scikit-image, Pillow).
 
 ## After going live (SEO)
 - Google Search Console → add the site → submit `sitemap.xml`.
