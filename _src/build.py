@@ -81,7 +81,7 @@ def faq_schema(qs): return {"@context": "https://schema.org", "@type": "FAQPage"
 def faq_html(qs): return '<div class="faq">' + "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in qs) + '</div>'
 
 def header(r, cur):
-    nav = [("xenominds.html", "Robotics"), ("chotto-surprise.html", "Gifts"), ("products/lfr-16ch-ir-array.html", "LFR Array"), ("3d-print-quote.html", "3D Print"), ("community.html", "Community"), ("blog.html", "Blog")]
+    nav = [("xenominds.html", "Robotics"), ("chotto-surprise.html", "Gifts"), ("design-studio.html", "Design Studio"), ("products/lfr-16ch-ir-array.html", "LFR Array"), ("3d-print-quote.html", "3D Print"), ("community.html", "Community"), ("blog.html", "Blog")]
     AC = ' aria-current="page"'
     links = "".join(f'<a href="{r}{u}"{AC if cur == u else ""}>{t}</a>' for u, t in nav)
     return f'''<a class="skip" href="#main">Skip to content</a>
@@ -96,7 +96,7 @@ def footer(r):
     return f'''<footer class="ftr"><div class="wrap"><div class="cols">
 <div><a class="flogos" href="{r}index.html" aria-label="Home"><img src="{r}assets/img/brand/xm-logo-white.png" alt="Xeno Minds logo" width="130" height="110" loading="lazy"><img class="ck" src="{r}assets/img/brand/chotto-surprise-logo-sm.jpg" alt="Chotto Surprise logo" width="110" height="110" loading="lazy"></a><p class="muted" style="margin-top:14px;max-width:40ch">Robotics parts we design and test ourselves, and handmade little gifts — from {C["city"]}.</p>
 <div class="pay"><span>Cash on Delivery</span><span>bKash</span><span>Nagad</span></div></div>
-<div><h4>Shop</h4><ul><li><a href="{r}xenominds.html">Xeno Minds — Robotics</a></li><li><a href="{r}chotto-surprise.html">Chotto Surprise — Gifts</a></li><li><a href="{r}products/lfr-16ch-ir-array.html">16-CH LFR Array</a></li><li><a href="{r}3d-print-quote.html">3D Print Quote</a></li><li><a href="{r}chotto-surprise.html#custom">Custom &amp; bulk orders</a></li></ul></div>
+<div><h4>Shop</h4><ul><li><a href="{r}xenominds.html">Xeno Minds — Robotics</a></li><li><a href="{r}chotto-surprise.html">Chotto Surprise — Gifts</a></li><li><a href="{r}products/lfr-16ch-ir-array.html">16-CH LFR Array</a></li><li><a href="{r}3d-print-quote.html">3D Print Quote</a></li><li><a href="{r}design-studio.html">Design your own keychain</a></li><li><a href="{r}chotto-surprise.html#custom">Custom &amp; bulk orders</a></li></ul></div>
 <div><h4>Help</h4><ul><li><a href="{r}orders.html">My orders</a></li><li><a href="{r}shipping-policy.html">Delivery</a></li><li><a href="{r}return-policy.html">Returns &amp; refunds</a></li><li><a href="{r}contact.html">Contact</a></li><li><a href="{r}index.html#faq">FAQ</a></li></ul></div>
 <div><h4>Contact</h4><ul><li>Call: <a href="tel:+88{C["phone"]}">{C["phoneDisplay"]}</a></li><li><a href="https://wa.me/{C["whatsapp"]}" rel="noopener">WhatsApp us</a></li>{em}<li><a href="{r}community.html">Next Gen Robotics BD</a></li><li><a href="{r}about.html">About us</a></li>{fb}</ul></div>
 </div><div class="bot"><span>© <span data-year>{datetime.date.today().year}</span> Xeno Minds × Chotto Surprise · {C["city"]}</span><span><a href="{r}privacy-policy.html">Privacy</a> · <a href="{r}terms.html">Terms</a></span></div></div></footer>'''
@@ -207,7 +207,7 @@ def shop(brand):
     if ck:
         hero = f'''<section class="phero c"><div class="wrap"><div><p style="margin-bottom:6px;color:#a05a74">Chotto Surprise</p><h1>Tiny gifts with <span style="color:var(--pink)">big</span> feelings</h1>
 <p style="max-width:56ch">Personalised name keychains, couple sets, desk buddies and gift boxes — each one made to order with the name you choose. Custom and bulk orders welcome.</p><p class="bn">প্রিয় মানুষের নাম দিয়ে বানানো ছোট্ট উপহার — কাস্টম ও বাল্ক অর্ডার নেওয়া হয়।</p>
-<div class="cta"><a class="btn pink" href="#shop">Shop gifts</a><a class="btn ghost" style="color:var(--choc);box-shadow:inset 0 0 0 1.5px #e9c5b8" href="#custom">Custom order</a></div></div><div class="art float"><img class="ckround" src="{{R}}assets/img/brand/chotto-surprise-logo.jpg" alt="Chotto Surprise — Keychains, Gifts and More. Small things, big happiness." width="640" height="640"></div></div></section>'''
+<div class="cta"><a class="btn pink" href="{{R}}design-studio.html">✏️ Design your own</a><a class="btn pink" href="#shop" style="--c:#fff;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)">Shop gifts</a><a class="btn ghost" style="color:var(--choc);box-shadow:inset 0 0 0 1.5px #e9c5b8" href="#custom">Custom order</a></div></div><div class="art float"><img class="ckround" src="{{R}}assets/img/brand/chotto-surprise-logo.jpg" alt="Chotto Surprise — Keychains, Gifts and More. Small things, big happiness." width="640" height="640"></div></div></section>'''
         extra = custom_form()
         title, desc = "Chotto Surprise | Custom Name Keychains & Gifts in Bangladesh", "Personalised name keychains, couple keychain sets, desk name plates, mini desk buddies and gift boxes from ৳180. Custom & bulk orders. Cash on Delivery across Bangladesh."
     else:
@@ -242,6 +242,8 @@ def viewer3d():
 
 THREE_HEAD = '''<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">'''
+
+STUDIO_TYPE = {"custom-name-keychain": "keychain", "couple-keychain-set": "couple", "bike-key-tag": "tag", "desk-name-plate": "plate", "bulk-custom-keychains": "logo"}
 
 def product(p):
     r = "{R}"; ck = p["brand"] == "chotto"
@@ -296,7 +298,7 @@ def product(p):
     body = f'''{bc}<div class="wrap" data-product="{p["id"]}"><div class="pp"><div class="gal"><div class="main">{pimg(p, r, eager=True)}</div>{thumbs}</div>
 <div class="pi"><p class="muted" style="margin:0 0 6px"><a href="{r}{SHOP[p["brand"]]}" style="text-decoration:none">{BRANDS[p["brand"]]}</a> · {E(p["cat"])}</p><h1>{E(p["name"])}</h1>
 <p style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">{price_html(p)}<span class="stock {cls}"><i></i>{txt}</span></p><p>{E(p["short"])}</p>
-{f'<p><a class="btn sm ghost" href="#exploded">▶ Explore the 3D exploded view</a></p>' if p.get("has3d") else ""}{opts}{buy}{info}</div></div>
+{f'<p><a class="btn sm ghost" href="#exploded">▶ Explore the 3D exploded view</a></p>' if p.get("has3d") else ""}{f'<p><a class="btn sm pink" href="{r}design-studio.html?type={STUDIO_TYPE[p["id"]]}">✏️ Design it yourself — see it live</a></p>' if p["id"] in STUDIO_TYPE else ""}{opts}{buy}{info}</div></div>
 {sticky}</div>
 {viewer3d() if p.get("has3d") else ""}
 <section class="band" style="padding-top:8px"><div class="wrap">{tabbar}{panes}</div></section>
@@ -390,6 +392,69 @@ def misc():
     page("404.html", "Page not found | Xeno Minds × Chotto Surprise", "This page doesn't exist.",
          '<section class="err404"><div><b>404</b><h1>This page took a wrong turn</h1><p class="muted">Even line followers lose the line sometimes.</p><div class="cta" style="justify-content:center"><a class="btn" href="{R}index.html">Back home</a><button class="btn ghost" data-search>Search products</button></div></div></section>', index=False)
 
+STUDIO_FONTS = ["Pacifico", "Dancing+Script:wght@700", "Lobster", "Great+Vibes", "Satisfy", "Kaushan+Script", "Sacramento", "Allura", "Caveat:wght@700",
+    "Fredoka:wght@600", "Baloo+2:wght@800", "Chewy", "Luckiest+Guy", "Lilita+One", "Titan+One", "Comfortaa:wght@700", "Quicksand:wght@700",
+    "Poppins:wght@800", "Montserrat:wght@800", "Anton", "Bebas+Neue", "Archivo+Black", "Bangers", "Permanent+Marker", "Bungee",
+    "Orbitron:wght@800", "Audiowide", "Russo+One", "Black+Ops+One", "Righteous", "Playfair+Display:wght@800", "Cinzel:wght@700",
+    "Hind+Siliguri:wght@700", "Baloo+Da+2:wght@800", "Galada", "Atma:wght@700", "Tiro+Bangla", "Noto+Serif+Bengali:wght@800"]
+
+def studio_page():
+    fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?' + "&".join("family=" + f for f in STUDIO_FONTS) + '&display=block">'
+    S = C.get("studio", {})
+    sch, bc = crumbs([("Home", "index.html"), ("Chotto Surprise", "chotto-surprise.html"), ("Design studio", "design-studio.html")])
+    body = bc + f'''<section class="band ckband st-hero"><div class="wrap"><h1>Design studio <em>— make it yours</em></h1><p class="muted" style="max-width:62ch">Pick what you're making, type a name, choose a font, shape and up to {S.get("maxColors", 4)} colours, and see it live. Add your logo if you like. When you're happy, send it to us on WhatsApp — the 3D print file comes with it.</p>
+<div class="st-received" id="stReceived" hidden>✅ <b>Design opened from a link.</b> Check it, then download the 3D file below (3MF keeps the colours as separate parts).</div></div></section>
+<section class="band ckband" style="padding-top:0"><div class="wrap studio" id="studio">
+<div class="st-view"><div class="st-stick">
+ <div class="st-stage"><div class="st-tabs" role="tablist"><button type="button" role="tab" data-view="2d" aria-selected="true">Preview</button><button type="button" role="tab" data-view="3d" aria-selected="false">3D — drag to turn</button></div>
+  <canvas id="stCanvas" aria-label="Live preview of your design" role="img"></canvas><div id="st3d" hidden></div><div class="st-busy" id="stBusy" hidden><span></span></div></div>
+ <div class="st-meta"><span id="stDim"></span><span class="st-used" id="stUsed"></span></div>
+ <div class="st-warn" id="stWarn" hidden></div>
+ <div class="st-price"><div><small>Your price</small><b id="stPrice">—</b><small id="stPriceNote"></small></div>
+  <div class="qty st-qty"><button type="button" data-qd="-1" aria-label="Fewer">−</button><input id="stQty" inputmode="numeric" value="1" aria-label="Quantity"><button type="button" data-qd="1" aria-label="More">+</button></div></div>
+ <div class="cta st-cta"><button type="button" class="btn pink" id="stSend">Send design on WhatsApp</button><button type="button" class="btn ghost" id="stBulk">Bulk / company quote</button></div>
+ <details class="st-files"><summary>Download the 3D print files</summary><p class="muted">3MF keeps each colour as its own part for multi-colour printing. STL is one single-colour mesh.</p><div class="cta"><button type="button" class="btn sm ghost" id="dl3mf">Download 3MF</button><button type="button" class="btn sm ghost" id="dlstl">Download STL</button></div></details>
+</div></div>
+<div class="st-ctrl">
+ <div class="st-step"><h2><span>1</span> What are you making?</h2><div class="st-kinds" id="stKinds"></div></div>
+ <div class="st-step"><h2><span>2</span> Text &amp; font</h2><div id="stLines"></div>
+  <div class="chips st-fcats" id="stFontCats"></div><div class="st-fonts" id="stFonts"></div>
+  <div class="st-sliders"><label>Letter height <output id="oSize"></output><input type="range" id="stSize" min="5" max="40" step="0.5"></label>
+  <label>Letter spacing <output id="oSpace"></output><input type="range" id="stSpace" min="-1" max="4" step="0.1"></label>
+  <label>Thicker letters <output id="oBold"></output><input type="range" id="stBold" min="0" max="1" step="0.05"></label></div>
+  <p class="muted st-hint">Thin script fonts print best with “Thicker letters” at 0.3 mm or more.</p></div>
+ <div class="st-step"><h2><span>3</span> Logo <small>(optional)</small></h2>
+  <button type="button" class="btn sm ghost" id="stLogoAdd">+ Add your logo</button>
+  <div id="stLogoBox" hidden><label class="st-up"><input type="file" id="stLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span>Upload PNG, JPG or SVG</span></label>
+  <div id="stLogoCtl" hidden><div class="st-sliders"><label>Logo height <output id="oLogoH"></output><input type="range" id="stLogoH" min="8" max="120" step="1"></label>
+  <label>Detail cut-off<input type="range" id="stLogoCut" min="5" max="95" step="1"></label></div>
+  <div class="st-row"><label>Position <select id="stLogoPos"><option value="top">Above the text</option><option value="left">Left of the text</option><option value="center">Behind / centre</option></select></label><label class="ck"><input type="checkbox" id="stLogoInv"> Swap ink and background</label><button type="button" class="btn sm ghost" id="stLogoDel">Remove logo</button></div></div>
+  <p class="muted st-hint">The logo prints in one colour. Simple, high-contrast logos work best.</p></div></div>
+ <div class="st-step"><h2><span>4</span> Shape</h2><div class="chips" id="stShapes"></div>
+  <div class="st-row"><label class="ck"><input type="checkbox" id="stBorder"> Raised border</label><label><span class="sr-only">Holes</span><select id="stHole"></select></label><label id="stSizeWrap" hidden>Size <select id="stSizeOpt"><option value="S">Small</option><option value="M">Medium</option><option value="L">Large</option></select></label></div></div>
+ <div class="st-step"><h2><span>5</span> Colours <small>(up to {S.get("maxColors", 4)})</small></h2><div id="stParts"></div></div>
+</div></div></section>
+<dialog class="st-dlg" id="dlgSend"><form id="sendForm" novalidate><h2>Send your design</h2><pre id="sendSum"></pre>
+ <div class="row2"><div class="fld"><label for="sdName">Your name</label><input id="sdName" name="name" autocomplete="name" required></div><div class="fld"><label for="sdPhone">Phone</label><input id="sdPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required></div></div>
+ <div class="fld"><label for="sdArea">Delivery</label><select id="sdArea" name="area"><option>Inside Dhaka</option><option>Dhaka suburbs</option><option>Outside Dhaka</option><option>I'll pick it up</option></select></div>
+ <div class="fld"><label for="sdNote">Anything else? <small>optional</small></label><textarea id="sdNote" name="note" rows="2"></textarea></div>
+ <p class="st-err" id="sendErr" hidden>Please add your name and a valid 11-digit phone number.</p>
+ <p class="muted st-hint">We'll reply on WhatsApp to confirm the price and time. Payment by Cash on Delivery, bKash or Nagad.</p>
+ <div class="cta"><button class="btn wa" id="sendGo" type="submit">Continue to WhatsApp</button><button class="btn ghost" type="button" data-close>Close</button></div><p class="st-done" id="sendDone" hidden></p></form></dialog>
+<dialog class="st-dlg" id="dlgBulk"><form id="bulkForm" novalidate><h2>Bulk / company quote</h2><p class="muted">For schools, offices, events and shops. {" · ".join(f'{b["min"]}+ pcs: {b["off"]}% off' for b in S.get("bulk", []))}{f' · {S.get("quoteOver")}+ pcs: special price' if S.get("quoteOver") else ""}</p>
+ <div class="row2"><div class="fld"><label for="bkName">Name / organisation</label><input id="bkName" name="name" required></div><div class="fld"><label for="bkQty">Quantity</label><input id="bkQty" name="qty" type="number" min="1" value="50"></div></div>
+ <div class="fld"><label for="bkDate">Needed by <small>optional</small></label><input id="bkDate" name="date" type="date"></div>
+ <div class="fld"><label for="bkNote">Details <small>optional — names list, packaging…</small></label><textarea id="bkNote" name="note" rows="3"></textarea></div>
+ <p class="st-err" id="bulkErr" hidden>Please add your name or organisation.</p>
+ <div class="cta"><button class="btn wa" id="bulkGo" type="submit">Ask for a quote on WhatsApp</button><button class="btn ghost" type="button" data-close>Close</button></div><p class="st-done" id="bulkDone" hidden></p></form></dialog>
+<button type="button" class="st-bot-btn" id="botBtn" aria-controls="bot">✨ Design helper</button>
+<div class="st-bot" id="bot" hidden role="dialog" aria-label="Design helper"><header><b>✨ Design helper</b><button type="button" id="botX" aria-label="Close">×</button></header><div class="msgs" id="botMsgs" aria-live="polite"></div>
+<div class="chips sugg" id="botSugg"><button type="button" class="chip">Which colours are in stock?</button><button type="button" class="chip">Pink heart keychain with "Nusrat" in cursive</button><button type="button" class="chip">Black and gold welcome sign</button><button type="button" class="chip">Gift ideas</button></div>
+<form id="botForm"><input id="botIn" placeholder="Tell me what you want…" autocomplete="off" aria-label="Message"><button class="btn sm pink" type="submit">Send</button></form></div>'''
+    page("design-studio.html", "Design Studio — custom name keychains, logo keychains & signs | Chotto Surprise",
+         "Design your own 3D-printed name keychain, logo keychain, couple set, bike tag, desk name plate or home welcome sign. Choose fonts, shapes and colours and see it live.",
+         body, [sch], cur="design-studio.html", head=THREE_HEAD + fonts, scripts=("studio-geo.js", "studio.js"))
+
 # ---------------------------------------------------------------- DATA FILES
 def data_files():
     cfg = dict(C, districts=DISTRICTS)
@@ -416,7 +481,7 @@ if __name__ == "__main__":
     for f in glob.glob(os.path.join(OUT, "products", "*.html")): os.remove(f)   # deleted products disappear
     home(); shop("xeno"); shop("chotto")
     for p in PRODUCTS: product(p)
-    misc(); data_files()
+    misc(); studio_page(); data_files()
     # rasterise product images, OG image and icons (needs node + sharp; skipped silently if missing)
     try: subprocess.run(["node", os.path.join(os.path.dirname(__file__), "raster.mjs")], check=True)
     except Exception as e: print("raster step skipped:", e)

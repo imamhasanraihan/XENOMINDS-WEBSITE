@@ -22,6 +22,28 @@ Products live in `_src/products.json`, settings in `_src/config.json`, blog post
 - `assets/lfr/lfr.json` + `pcb-bottom.png` / `pcb-top.png` are the v8 board: outline, holes and every part position, traced from your board drawing at 14.01 px/mm.
 - To regenerate after a design change, see `_src/lfr_tools/prep.py` (Python 3 + numpy, scipy, scikit-image, Pillow).
 
+## Design studio (design-studio.html)
+
+Customers design name keychains, logo keychains, couple sets, bike/car tags, desk name plates and home welcome signs, with a live preview and a 3D view.
+
+- **Fonts:** 38 Google Fonts, including 6 Bangla fonts.
+- **Shapes:** 9 shapes, plus a raised border.
+- **Logo:** customers can upload a logo. It prints in one colour.
+- **Colours:** up to the colour limit (4 by default), chosen only from colours that are in stock.
+
+**When a customer presses "Send design on WhatsApp":**
+- **On a phone:** the 3MF print file is shared straight into WhatsApp. The customer picks your chat.
+- **On a computer:** the 3MF downloads and WhatsApp opens with the order details. The customer attaches the file.
+- **Design link:** every message includes a link that reopens the exact design in the studio. Open it and use "Download the 3D print files" to get the 3MF (each colour is its own part) or STL.
+
+**Your settings:** Admin → Shop settings → Design studio.
+- Tick or untick the colours that are in stock.
+- Change the colour limit, prices, logo fee and bulk discounts.
+
+**Optional:**
+- **Fully automatic file delivery:** create a free Cloudinary account and an *unsigned* upload preset that allows "raw" files. Enter the cloud name and preset name in the admin. Each 3MF is then uploaded automatically and its link goes in the WhatsApp message.
+- **Real AI helper:** the built-in helper already understands names, fonts, shapes, colours, stock and prices. For free-form chat, deploy `_src/ai-helper-worker.js` (free Cloudflare Worker + Gemini key; steps are in the file) and paste its address into the admin.
+
 ## After going live (SEO)
 - Google Search Console → add the site → submit `sitemap.xml`.
 - Google Business Profile for both brands.

@@ -171,6 +171,7 @@ function renderSettings() {
   $("#editor").innerHTML = `<div class="sec"><h2>Contact &amp; payments</h2><div class="g2">${f("phone", "Phone", "01XXXXXXXXX")}${f("phoneDisplay", "Phone as shown", "e.g. 01612-215356")}${f("whatsapp", "WhatsApp number", "with 880, no +")}${f("email", "Email", "blank = hidden", "email")}${f("bkash", "bKash number (Send Money)")}${f("nagad", "Nagad number (Send Money)")}</div></div>
   <div class="sec"><h2>Delivery charges (৳)</h2><div class="g2"><div class="fld"><label for="d_inside">Inside Dhaka city</label><input id="d_inside" data-dk="inside" type="number" min="0" value="${esc(d.inside)}"></div><div class="fld"><label for="d_sub">Dhaka suburbs</label><input id="d_sub" data-dk="sub" type="number" min="0" value="${esc(d.sub)}"></div><div class="fld"><label for="d_outside">Outside Dhaka</label><input id="d_outside" data-dk="outside" type="number" min="0" value="${esc(d.outside)}"></div>${f("freeShipOver", "Free delivery over (৳)", "0 = off", "number")}</div></div>
   <div class="sec"><h2>Coupons</h2><div class="rows" id="coupons">${cp.map(([code, v], i) => `<div class="rowE c" data-i="${i}"><input data-f="code" value="${esc(code)}" placeholder="CODE" aria-label="Code"><select data-f="type" aria-label="Type"><option value="pct"${v.type === "pct" ? " selected" : ""}>% off</option><option value="flat"${v.type !== "pct" ? " selected" : ""}>৳ off</option></select><input data-f="v" type="number" min="0" value="${esc(v.v)}" aria-label="Amount"><input data-f="min" type="number" min="0" value="${esc(v.min || 0)}" aria-label="Minimum order" title="Minimum order (৳)"><input data-f="label" value="${esc(v.label || "")}" placeholder="Shown to customer" aria-label="Label"><button type="button" class="x" data-del aria-label="Remove coupon">×</button></div>`).join("")}</div><p class="muted" style="font-size:13px">Columns: code · type · amount · minimum order (৳) · text shown to the customer.</p><button type="button" class="btn sm ghost" id="addCp">+ Add coupon</button></div>
+  ${studioSettings()}
   <div class="sec"><h2>Links &amp; tracking</h2><div class="g2">${f("facebook_xeno", "Xeno Minds Facebook URL", "", "url")}${f("facebook_chotto", "Chotto Surprise Facebook URL", "", "url")}${f("community_url", "Next Gen Robotics BD group link", "", "url")}${f("youtube", "YouTube URL", "", "url")}${f("ga4", "Google Analytics 4 ID", "G-XXXXXXX")}${f("pixel", "Meta Pixel ID")}${f("formspree", "Formspree URL", "optional: orders by email", "url")}${f("base_url", "Site address", "change only with a custom domain", "url")}</div></div>`;
   $$("[data-ck]").forEach(el => el.addEventListener("input", () => { S.config[el.dataset.ck] = el.type === "number" ? Math.max(0, +el.value || 0) : el.value.trim(); markDirty(true); }));
   $$("[data-dk]").forEach(el => el.addEventListener("input", () => { (S.config.delivery ||= {})[el.dataset.dk] = Math.max(0, +el.value || 0); markDirty(true); }));
@@ -178,6 +179,31 @@ function renderSettings() {
   $("#coupons").addEventListener("input", syncCp); $("#coupons").addEventListener("change", syncCp);
   $("#coupons").addEventListener("click", e => { if (e.target.closest("[data-del]")) { e.target.closest(".rowE").remove(); syncCp(); } });
   $("#addCp").addEventListener("click", () => { S.config.coupons = { ...(S.config.coupons || {}), ["NEWCODE" + (Object.keys(S.config.coupons || {}).length + 1)]: { type: "pct", v: 5, min: 0, label: "5% off" } }; markDirty(true); renderSettings(); });
+  bindStudioSettings();
+}
+/* ---------- design studio settings (colours in stock, prices) ---------- */
+function studioSettings() {
+  const st = S.config.studio ||= { maxColors: 4, filaments: [], products: {}, extraColor: 30, logoFee: 60, bulk: [], quoteOver: 100 };
+  const P = st.products || {}, fil = st.filaments || [];
+  const num = (k, label, hint = "") => `<div class="fld"><label for="st_${k}">${label}${hint ? ` <small>${hint}</small>` : ""}</label><input id="st_${k}" data-sk="${k}" type="number" min="0" value="${esc(st[k] ?? "")}"></div>`;
+  const txt = (k, label, hint = "") => `<div class="fld"><label for="st_${k}">${label}${hint ? ` <small>${hint}</small>` : ""}</label><input id="st_${k}" data-sk="${k}" value="${esc(st[k] ?? "")}"></div>`;
+  return `<div class="sec" id="studioSec"><h2>Design studio — colours in stock</h2><p class="muted" style="font-size:13px;margin-top:-6px">Untick a colour when the filament runs out; customers will see it crossed out and can't pick it. Changes go live after you press Save &amp; publish.</p>
+  <div class="rows" id="fils">${fil.map((f, i) => `<div class="rowE f" data-i="${i}"><input type="color" data-ff="hex" value="${esc(f.hex)}" aria-label="Colour"><input data-ff="name" value="${esc(f.name)}" aria-label="Colour name"><label class="ck"><input type="checkbox" data-ff="stock"${f.stock !== false ? " checked" : ""}> In stock</label><button type="button" class="x" data-delf aria-label="Remove colour">×</button></div>`).join("")}</div>
+  <button type="button" class="btn sm ghost" id="addFil">+ Add colour</button>
+  <div class="g2" style="margin-top:14px">${num("maxColors", "Max colours per design")}${num("extraColor", "Extra per colour above 2 (৳)")}${num("logoFee", "Logo fee (৳)")}${num("quoteOver", "Ask for a quote from (pcs)")}</div>
+  <h3 style="margin:16px 0 8px;font-size:15px">Starting prices (৳)</h3><div class="g2">${Object.entries(P).map(([k, v]) => `<div class="fld"><label for="sp_${k}">${esc(v.label || k)}</label><input id="sp_${k}" data-sp="${k}" type="number" min="0" value="${esc(v.price)}"></div>`).join("")}</div>
+  <div class="fld" style="margin-top:10px"><label for="st_bulk">Bulk discounts <small>pieces:percent, e.g. 10:10, 50:20</small></label><input id="st_bulk" value="${esc((st.bulk || []).map(b => b.min + ":" + b.off).join(", "))}"></div>
+  <h3 style="margin:16px 0 8px;font-size:15px">Optional connections</h3><div class="g2">${txt("aiEndpoint", "AI helper address", "blank = built-in helper")}${txt("cloudinaryCloud", "Cloudinary cloud name", "auto-upload 3D files")}${txt("cloudinaryPreset", "Cloudinary unsigned preset")}</div></div>`;
+}
+function bindStudioSettings() {
+  const st = S.config.studio; if (!st || !$("#studioSec")) return;
+  const syncF = () => { st.filaments = $$("#fils .rowE").map(r => ({ name: $("[data-ff=name]", r).value.trim(), hex: $("[data-ff=hex]", r).value, stock: $("[data-ff=stock]", r).checked })).filter(f => f.name); markDirty(true); };
+  $("#fils").addEventListener("input", syncF); $("#fils").addEventListener("change", syncF);
+  $("#fils").addEventListener("click", e => { if (e.target.closest("[data-delf]")) { e.target.closest(".rowE").remove(); syncF(); } });
+  $("#addFil").addEventListener("click", () => { st.filaments = [...(st.filaments || []), { name: "New colour", hex: "#888888", stock: true }]; markDirty(true); renderSettings(); });
+  $$("[data-sk]").forEach(el => el.addEventListener("input", () => { st[el.dataset.sk] = el.type === "number" ? Math.max(0, +el.value || 0) : el.value.trim(); markDirty(true); }));
+  $$("[data-sp]").forEach(el => el.addEventListener("input", () => { (st.products[el.dataset.sp] ||= {}).price = Math.max(0, +el.value || 0); markDirty(true); }));
+  $("#st_bulk").addEventListener("input", e => { st.bulk = e.target.value.split(",").map(x => x.split(":").map(n => +n.trim())).filter(([a, b]) => a > 0 && b >= 0 && b < 100).map(([min, off]) => ({ min, off })); markDirty(true); });
 }
 $$(".tabsA button").forEach(b => b.addEventListener("click", () => { S.tab = b.dataset.tab; $$(".tabsA button").forEach(x => x.setAttribute("aria-selected", x === b)); $(".side").style.display = S.tab === "settings" ? "none" : ""; $("#app").style.gridTemplateColumns = S.tab === "settings" ? "1fr" : ""; renderEditor(); }));
 
