@@ -402,3 +402,5 @@ input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none}
 .acct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .acct-box{border:1px solid var(--line);border-radius:16px;padding:16px 18px}.acct-box h3{margin:0 0 10px;font-size:16px}
 .lnk{background:none;border:0;padding:8px 0 0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;opacity:.8}
+.nav a{white-space:nowrap}
+@media (min-width:901px) and (max-width:1180px){.nav{gap:0}.nav a{padding:8px 8px;font-size:13.5px}}
