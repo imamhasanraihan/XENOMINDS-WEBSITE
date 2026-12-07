@@ -325,7 +325,11 @@
    "hw-178-mux"
   ],
   "variants": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/tcrt5000l-sensor-mxdv2el80.jpg",
+   "assets/img/uploads/tcrt5000l-sensor-mxdv2elu1.jpg",
+   "assets/img/uploads/tcrt5000l-sensor-mxdv2em82.jpg"
+  ]
  },
  {
   "id": "hw-178-mux",
