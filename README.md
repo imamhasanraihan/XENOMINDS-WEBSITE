@@ -4,20 +4,18 @@ A static store site (no server needed) for **Xeno Minds** (robotics) and **Chott
 
 ## Put it online (GitHub Pages, free)
 1. Open https://github.com/imamhasanraihan/XENOMINDS-WEBSITE → **Add file → Upload files**.
-2. Drag in **everything inside this folder** (the files, plus the `assets`, `products`, `blog` and `_src` folders). Commit to `main`.
-   *(This replaces the old `index.html`; the old 3D-print estimator now lives at `3d-print-quote.html`.)*
-3. **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save.**
-4. After 1–2 minutes the site is live at **https://imamhasanraihan.github.io/XENOMINDS-WEBSITE/**
+2. Drag in **everything inside this folder**, including the hidden `.github` folder (on a Mac press Cmd+Shift+. to show it). Commit to `main`.
+   If the `.github` folder won't upload, create the file on GitHub instead: **Add file → Create new file**, name it `.github/workflows/build-and-deploy.yml` and paste the contents of that file.
+3. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+4. Open the **Actions** tab and wait for “Build and deploy site” to turn green (1–2 minutes). The site is live at **https://imamhasanraihan.github.io/XENOMINDS-WEBSITE/**
 
-## Change prices, products, phone numbers
-Everything lives in **`_src/site_data.py`**. Edit it, then run:
-```
-python3 _src/build.py        # needs Python 3.12+
-```
-This regenerates every page, `sitemap.xml`, `robots.txt` and `assets/js/config.js`.
-(Optional: `npm i sharp` lets the build re-create the PNG product/OG images.)
+## Add, edit or delete products (admin page)
+Open **https://imamhasanraihan.github.io/XENOMINDS-WEBSITE/admin.html**, sign in with a GitHub token (instructions are on the page), edit, then press **Save & publish**. Each save is one commit; the Action rebuilds the whole site (product pages, search, sitemap, Google data) in 1–2 minutes.
+- Photos you upload are resized in the browser and stored in `assets/img/uploads/`. Use your own photos only.
+- Shop settings (phone, bKash/Nagad, delivery charges, coupons, Facebook links, analytics) are on the **Shop settings** tab.
+- Without a token you can open the admin in demo mode to look around; nothing is saved.
 
-Quick-only changes (phone, bKash/Nagad number, delivery charges) can also be made directly in `assets/js/config.js`, but rebuild later so the pages match.
+Products live in `_src/products.json`, settings in `_src/config.json`, blog posts in `_src/site_data.py`. To build locally: `python3 _src/build.py` (Python 3.12+).
 
 ## The 3D robot view (products/lfr-16ch-ir-array.html)
 - `assets/lfr/*.mesh.json` are your real print files (body + XENOMINDS text, top deck, wheel rim, TPU tyre), converted from the 3MF/STL.

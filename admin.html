@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store admin | Xeno Minds × Chotto Surprise</title>
+<meta name="claude:search" content="Private store admin for the Xeno Minds and Chotto Surprise shop: list, search, add, edit, duplicate and delete products, upload product photos, and change prices, stock, delivery charges and payment numbers. Saves to the site's GitHub repository. Dark dashboard with a product list on the left and an edit form on the right.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+body{min-height:100vh}
+.ah{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px);background:#0e0e10;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ah h1{font-size:18px;margin:0;display:flex;align-items:center;gap:10px}.ah h1 img{width:34px}
+.ah .sp{flex:1}
+.pill{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--bg3);color:var(--muted);white-space:nowrap}
+.pill.ok{background:rgba(61,220,132,.12);color:var(--ok)}.pill.warn{background:rgba(255,176,32,.12);color:var(--warn)}
+.tabsA{display:flex;gap:4px}.tabsA button{min-height:38px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--muted);font:600 14px var(--fb);cursor:pointer}
+.tabsA button[aria-selected=true]{background:var(--bg3);color:var(--ink)}
+.lay{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);min-height:calc(100vh - 60px)}
+.side{border-right:1px solid var(--line);display:flex;flex-direction:column;max-height:calc(100vh - 60px);position:sticky;top:60px}
+.side .tools{padding:12px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.side .tools .r{display:flex;gap:8px}.side select,.side input{min-height:40px;padding:8px 10px;font-size:15px}
+.plist{overflow:auto;flex:1}
+.pi{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:3px solid transparent;width:100%;text-align:left;color:var(--ink);font:inherit}
+.pi:hover{background:var(--bg2)}.pi[aria-current=true]{background:var(--bg3);border-left-color:var(--y)}
+.pi .th{width:44px;height:44px;border-radius:8px;background:var(--bg3);overflow:hidden}.pi .th svg,.pi .th img{width:100%;height:100%;object-fit:cover}
+.pi .n{font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pi .m{font-size:12px;color:var(--muted)}.pi .pr{font:600 13px var(--fb);color:var(--y);white-space:nowrap}
+.pi .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warn);margin-left:4px;vertical-align:middle}
+.main{padding:20px max(3vw,16px) 120px;min-width:0}
+.sec{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.sec h2{font-size:17px;margin:0 0 14px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+.fld small{color:var(--muted);font-size:12.5px;font-weight:400}
+textarea{resize:vertical;line-height:1.5}
+.rows{display:grid;gap:8px}.rowE{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px}
+.rowE.v{grid-template-columns:minmax(0,1fr) 64px auto}.rowE.c{grid-template-columns:110px 110px 80px 90px minmax(0,1fr) auto}
+@media(max-width:700px){.rowE,.rowE.c{grid-template-columns:1fr}}
+.rowE input[type=color]{padding:2px;min-height:46px}
+.x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;font-size:18px}
+.x:hover{color:var(--bad);border-color:var(--bad)}
+.photos{display:flex;flex-wrap:wrap;gap:10px}
+.ph{position:relative;width:110px;height:110px;border-radius:12px;overflow:hidden;background:var(--bg3);border:1px solid var(--line)}
+.ph img,.ph svg{width:100%;height:100%;object-fit:cover}.ph .b{position:absolute;bottom:4px;left:4px;right:4px;display:flex;justify-content:space-between}
+.ph .b button{width:30px;height:30px;border-radius:8px;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
+.ph .tag{position:absolute;top:4px;left:4px;font:700 10px var(--fb);background:var(--y);color:#000;padding:2px 6px;border-radius:6px}
+.ph.add{display:grid;place-items:center;cursor:pointer;border-style:dashed;color:var(--muted);font-size:13px;text-align:center}
+.bar2{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;align-items:center;padding:12px max(3vw,14px);background:rgba(14,14,16,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);flex-wrap:wrap}
+.bar2 .msg{flex:1;font-size:14px;color:var(--muted);min-width:200px}
+.login{max-width:640px;margin:6vh auto;padding:0 16px}
+.login ol{padding-left:1.2em;color:#cfcac0}.login li{margin-bottom:6px}
+.login code{background:var(--bg3);padding:2px 6px;border-radius:6px}
+.danger{--c:var(--bad);color:#fff}
+.empty2{padding:60px 20px;text-align:center;color:var(--muted)}
+@media(max-width:860px){.lay{grid-template-columns:1fr}.side{position:static;max-height:none;border-right:0}.plist{max-height:46vh}}
+</style>
+</head>
+<body data-root="">
+<header class="ah"><h1><img src="assets/img/brand/xm-mark-white.png" alt="">Store admin</h1>
+<nav class="tabsA" role="tablist"><button role="tab" aria-selected="true" data-tab="products">Products</button><button role="tab" aria-selected="false" data-tab="settings">Shop settings</button></nav>
+<span class="sp"></span><span class="pill" id="mode">Not connected</span><a class="btn sm ghost" href="index.html" target="_blank" rel="noopener">View site</a><button class="btn sm ghost" id="logout" hidden>Log out</button></header>
+
+<section class="login" id="login">
+<h2>Sign in to edit your store</h2>
+<p class="muted">Changes are saved straight to your GitHub repository, then the site rebuilds itself in 1–2 minutes. Only someone with your GitHub token can save.</p>
+<form id="loginForm" class="sec" autocomplete="off">
+<div class="g2"><div class="fld"><label for="gOwner">GitHub username</label><input id="gOwner" value="imamhasanraihan" required></div>
+<div class="fld"><label for="gRepo">Repository</label><input id="gRepo" value="XENOMINDS-WEBSITE" required></div></div>
+<div class="g2"><div class="fld"><label for="gBranch">Branch</label><input id="gBranch" value="main" required></div>
+<div class="fld"><label for="gToken">GitHub token <small>(fine-grained, Contents: read &amp; write)</small></label><input id="gToken" type="password" required autocomplete="off"></div></div>
+<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0 14px"><input type="checkbox" id="gRemember" style="width:18px;min-height:0;height:18px"> Remember on this device (only on your own phone or computer)</label>
+<p class="err" id="loginErr" role="alert"></p>
+<div class="cta"><button class="btn" type="submit">Connect</button><button class="btn ghost" type="button" id="demoBtn">Look around without saving (demo)</button></div>
+</form>
+<details class="sec"><summary style="cursor:pointer;font-weight:600">How do I get a GitHub token? (one time, 2 minutes)</summary>
+<ol style="margin-top:12px"><li>On GitHub open <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+<li>Name it “Store admin”, pick an expiry (for example 1 year).</li><li>Repository access: <b>Only select repositories → XENOMINDS-WEBSITE</b>.</li>
+<li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Nothing else.</li><li>Generate, copy the token and paste it above. Never share it or put it in your website files.</li></ol></details>
+</section>
+
+<div class="lay" id="app" hidden>
+<aside class="side"><div class="tools">
+<input id="q" type="search" placeholder="Search products…" aria-label="Search products">
+<div class="r"><select id="fBrand" aria-label="Brand"><option value="">All brands</option><option value="xeno">Xeno Minds</option><option value="chotto">Chotto Surprise</option></select>
+<select id="fCat" aria-label="Category"><option value="">All categories</option></select></div>
+<div class="r"><button class="btn sm" id="newBtn" style="flex:1">+ New product</button><span class="pill" id="count"></span></div></div>
+<div class="plist" id="plist"></div></aside>
+<main class="main" id="editor"></main>
+</div>
+
+<div class="bar2" id="saveBar" hidden><span class="msg" id="saveMsg">No unsaved changes.</span><button class="btn ghost sm" id="discardBtn">Discard changes</button><button class="btn" id="saveBtn">Save &amp; publish</button></div>
+<div class="toast" role="status" id="toastA"></div>
+<script src="assets/js/products.js" defer></script><script src="assets/js/admin.js" defer></script>
+</body>
+</html>

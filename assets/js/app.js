@@ -4,6 +4,7 @@ const S = window.SITE, P = window.PRODUCTS || [];
 const ROOT = document.body.dataset.root || "";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+P.forEach(p => { p.art = String(p.art).replace(/__ROOT__/g, ROOT); });
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const tk = n => "৳" + Math.round(n).toLocaleString("en-IN");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -137,8 +138,8 @@ if (pp) {
   track("view_item", { currency: "BDT", value: p.price, items: [{ item_id: p.id, item_name: p.name }] });
   const main = $(".gal .main"), thumbs = $$(".gal .thumbs button");
   thumbs.forEach(t => t.addEventListener("click", () => { main.innerHTML = t.innerHTML; thumbs.forEach(x => x.setAttribute("aria-pressed", x === t)); }));
-  main?.addEventListener("mousemove", e => { const s = $("svg", main); if (!s) return; const r = main.getBoundingClientRect(); s.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; s.style.transform = "scale(1.8)"; });
-  main?.addEventListener("mouseleave", () => { const s = $("svg", main); if (s) s.style.transform = ""; });
+  main?.addEventListener("mousemove", e => { const s = $("svg, img", main); if (!s) return; const r = main.getBoundingClientRect(); s.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; s.style.transform = "scale(1.8)"; });
+  main?.addEventListener("mouseleave", () => { const s = $("svg, img", main); if (s) s.style.transform = ""; });
   $$(".opt", pp).forEach(o => o.addEventListener("click", () => { $$(".opt", pp).forEach(x => x.setAttribute("aria-pressed", x === o)); v = o.dataset.v; $("#vsel").textContent = v; }));
   const qi = $(".qty input", pp);
   $$(".qty button", pp).forEach(b => b.addEventListener("click", () => { q = Math.max(1, Math.min(99, (+qi.value || 1) + +b.dataset.d)); qi.value = q; }));

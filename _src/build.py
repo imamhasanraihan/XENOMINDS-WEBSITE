@@ -27,8 +27,15 @@ def ico(name):
          "arrow": '<path d="M7 17 17 7M9 7h8v8"/>', "orders": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'}[name]
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 
+def pimg(p, r, v=None, eager=False):
+    """Real photo if the shop uploaded one, otherwise the drawn illustration."""
+    if p.get("images"):
+        return f'<img src="{r}{E(p["images"][0])}" alt="{E(p["name"])}" {"" if eager else 'loading="lazy" '}decoding="async">'
+    return product_art(p, v)
+
 def stock_info(p):
     s = p["stock"]
+    if s == "order": return ("", "Available on order", "BackOrder")
     if s == "pre": return ("pre", "Pre-order — ships in the next batch", "PreOrder")
     if s == "svc": return ("", "Made to order", "InStock")
     if s == 0: return ("no", "Sold out", "OutOfStock")
@@ -54,7 +61,7 @@ def card(p, r):
     else: btn = f'<button class="btn sm{" pink" if p["brand"] == "chotto" else ""} add" data-add="{p["id"]}">Add</button>'
     st = 0 if p["stock"] == 0 else 1
     return (f'<article class="card rv" data-cat="{E(p["cat"])}" data-price="{p["price"]}" data-stock="{st}" data-pop="{p["pop"]}" data-new="{p.get("new", 0)}">{tag}'
-            f'<div class="im">{product_art(p)}</div><div class="bd"><span class="br">{BRANDS[p["brand"]]} · {E(p["cat"])}</span>'
+            f'<div class="im">{pimg(p, r)}</div><div class="bd"><span class="br">{BRANDS[p["brand"]]} · {E(p["cat"])}</span>'
             f'<h3><a href="{r}{p["url"]}">{E(p["name"])}</a></h3><span class="stock {cls}"><i></i>{txt}</span>'
             f'<div class="ft">{price_html(p)}{btn}</div></div></article>')
 
@@ -138,7 +145,14 @@ def page(path, title, desc, body, schema=(), cur="", head="", scripts=(), og=Non
 def home():
     xeno = [p for p in PRODUCTS if p["brand"] == "xeno" and p["id"] != "lfr-16ch-ir-array"][:8]
     ck = [p for p in PRODUCTS if p["brand"] == "chotto"][:4]
-    lfr = P["lfr-16ch-ir-array"]
+    lfr = P.get("lfr-16ch-ir-array")
+    spot = f'''<section class="band"><div class="wrap spot">
+<div class="vis rv"><svg viewBox="0 0 200 200" role="img" aria-label="Animated XenoMinds 16-channel sensor array scanning a line"><g class="float">{ART["array"]()}</g><g class="scan"><rect x="96" y="150" width="9" height="40" rx="2" fill="#f4f2ec" opacity=".9"/></g></svg></div>
+<div class="rv d1"><p class="muted" style="margin-bottom:8px">Designed &amp; made by Xeno Minds</p><h2>Our 16-channel line-follower sensor array</h2>
+<p>{E(lfr["short"])} Explore every part in an interactive, realistic 3D exploded view — then pre-order the next batch.</p>
+<ul>{"".join(f"<li>{E(f)}</li>" for f in lfr["feats"][:4])}</ul>
+<div class="cta"><a class="btn" href="{{R}}{lfr["url"]}#exploded">Open 3D exploded view</a><button class="btn ghost" data-add="{lfr["id"]}">Pre-order · {tk(lfr["price"])}</button></div></div>
+</div></section>''' if lfr else ""
     mq = " ✦ ".join(["Cash on Delivery all over Bangladesh", "bKash & Nagad accepted", "Our own 16-channel LFR sensor array", "Custom & bulk gift orders", "Rare components? Ask us", "Free delivery over " + tk(C["freeShipOver"])])
     body = f'''
 <section class="hero"><canvas id="trace" aria-hidden="true"></canvas><div class="wrap">
@@ -152,13 +166,7 @@ def home():
 </div></div></section>
 <div class="mq" aria-hidden="true"><div class="tr"><span>{mq}</span><span>{mq}</span></div></div>
 
-<section class="band"><div class="wrap spot">
-<div class="vis rv"><svg viewBox="0 0 200 200" role="img" aria-label="Animated XenoMinds 16-channel sensor array scanning a line"><g class="float">{ART["array"]()}</g><g class="scan"><rect x="96" y="150" width="9" height="40" rx="2" fill="#f4f2ec" opacity=".9"/></g></svg></div>
-<div class="rv d1"><p class="muted" style="margin-bottom:8px">Designed &amp; made by Xeno Minds</p><h2>Our 16-channel line-follower sensor array</h2>
-<p>{E(lfr["short"])} Explore every part in an interactive, realistic 3D exploded view — then pre-order the next batch.</p>
-<ul>{"".join(f"<li>{E(f)}</li>" for f in lfr["feats"][:4])}</ul>
-<div class="cta"><a class="btn" href="{{R}}{lfr["url"]}#exploded">Open 3D exploded view</a><button class="btn ghost" data-add="{lfr["id"]}">Pre-order · {tk(lfr["price"])}</button></div></div>
-</div></section>
+{spot}
 
 <section class="band" style="padding-top:0"><div class="wrap" data-shop><div class="sh"><div><h2>Xeno Minds — robotics</h2><p>Parts we use in our own line followers and rovers. Need something rare? We'll find it.</p></div><a class="btn ghost" href="{{R}}xenominds.html">All robotics →</a></div>
 <div class="grid">{"".join(card(p, "{R}") for p in xeno)}</div></div></section>
@@ -240,7 +248,9 @@ def product(p):
     cls, txt, avail = stock_info(p)
     variants = p["variants"]
     thumbs = ""
-    if variants and p["art"] in ("keychain", "couple", "plate", "buddy", "keytag"):
+    if len(p.get("images") or []) > 1:
+        thumbs = '<div class="thumbs">' + "".join(f'<button aria-pressed="{str(i == 0).lower()}" aria-label="Photo {i + 1}"><img src="{r}{E(im)}" alt="" loading="lazy"></button>' for i, im in enumerate(p["images"])) + '</div>'
+    elif variants and p["art"] in ("keychain", "couple", "plate", "buddy", "keytag") and not p.get("images"):
         thumbs = '<div class="thumbs">' + "".join(f'<button aria-pressed="{str(i == 0).lower()}" aria-label="{E(v[0])}">{product_art(p, v)}</button>' for i, v in enumerate(variants)) + '</div>'
     opts = ""
     if variants:
@@ -266,12 +276,12 @@ def product(p):
     others = [P[i] for i in p.get("fbt", []) if i in P and P[i]["stock"] not in (0, "svc") and not P[i]["variants"]]
     if others and p["stock"] not in (0, "svc") and not variants:
         grp = [p] + others; tot = sum(x["price"] for x in grp)
-        fbt = f'''<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:26px">Frequently bought together</h2><div class="fbt">{'<span class="plus">+</span>'.join(f'<a class="it" href="{r}{x["url"]}" style="text-decoration:none"><span class="th">{product_art(x)}</span><span style="font-size:14px">{E(x["name"])}<br><b class="price" style="font-size:15px">{tk(x["price"])}</b></span></a>' for x in grp)}
+        fbt = f'''<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:26px">Frequently bought together</h2><div class="fbt">{'<span class="plus">+</span>'.join(f'<a class="it" href="{r}{x["url"]}" style="text-decoration:none"><span class="th">{pimg(x, r)}</span><span style="font-size:14px">{E(x["name"])}<br><b class="price" style="font-size:15px">{tk(x["price"])}</b></span></a>' for x in grp)}
 <span style="margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span>Total <b class="price">{tk(tot)}</b></span><button class="btn" data-fbt="{",".join(x["id"] for x in grp)}">Add all {len(grp)}</button></span></div></div></section>'''
     rel = [x for x in PRODUCTS if x["brand"] == p["brand"] and x["id"] != p["id"]]
     rel.sort(key=lambda x: (x["cat"] != p["cat"], x["pop"])); rel = rel[:4]
     sch, bc = crumbs([("Home", "index.html"), (BRANDS[p["brand"]], SHOP[p["brand"]]), (p["name"], p["url"])])
-    img = BASE + f"assets/img/p/{p['id']}.png"
+    img = BASE + (p["images"][0] if p.get("images") else f"assets/img/p/{p['id']}.png")
     prod = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "image": [img], "description": " ".join(p["desc"]), "sku": p["id"], "brand": {"@type": "Brand", "name": BRANDS[p["brand"]]},
             "category": p["cat"], "offers": {"@type": "Offer", "url": BASE + p["url"], "priceCurrency": "BDT", "price": p["price"], "availability": "https://schema.org/" + avail, "itemCondition": "https://schema.org/NewCondition",
                                              "seller": {"@type": "Organization", "name": BRANDS[p["brand"]]},
@@ -283,7 +293,7 @@ def product(p):
     tabbar = '<div class="tabs" role="tablist">' + "".join(f'<button role="tab" aria-selected="{str(i == 0).lower()}" aria-controls="{t}">{n}</button>' for i, (t, n, _) in enumerate(tabs)) + '</div>'
     panes = "".join(f'<div class="tp prose" id="{t}" role="tabpanel"{" hidden" if i else ""}>{c}</div>' for i, (t, _, c) in enumerate(tabs))
     sticky = "" if (p.get("quote") or p.get("custom") or p["stock"] == 0) else f'<div class="sticky-buy"><span class="nm">{E(p["name"])}<br>{price_html(p)}</span><button class="btn sm{btncls}" data-addp>{"Pre-order" if p["stock"] == "pre" else "Add to cart"}</button></div>'
-    body = f'''{bc}<div class="wrap" data-product="{p["id"]}"><div class="pp"><div class="gal"><div class="main">{product_art(p)}</div>{thumbs}</div>
+    body = f'''{bc}<div class="wrap" data-product="{p["id"]}"><div class="pp"><div class="gal"><div class="main">{pimg(p, r, eager=True)}</div>{thumbs}</div>
 <div class="pi"><p class="muted" style="margin:0 0 6px"><a href="{r}{SHOP[p["brand"]]}" style="text-decoration:none">{BRANDS[p["brand"]]}</a> · {E(p["cat"])}</p><h1>{E(p["name"])}</h1>
 <p style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">{price_html(p)}<span class="stock {cls}"><i></i>{txt}</span></p><p>{E(p["short"])}</p>
 {f'<p><a class="btn sm ghost" href="#exploded">▶ Explore the 3D exploded view</a></p>' if p.get("has3d") else ""}{opts}{buy}{info}</div></div>
@@ -341,7 +351,7 @@ def blog():
         art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": b["title"], "description": b["desc"], "datePublished": b["date"], "dateModified": b["date"], "inLanguage": "en",
                "author": {"@type": "Organization", "name": BRANDS[b["brand"]]}, "publisher": {"@type": "Organization", "name": C["name"], "logo": {"@type": "ImageObject", "url": BASE + "assets/img/logo.png"}},
                "mainEntityOfPage": BASE + f"blog/{b['id']}.html", "image": BASE + "assets/img/og.png"}
-        rel = '<div class="grid">' + "".join(card(P[i], "{R}") for i in b["related"]) + "</div>"
+        rel = '<div class="grid">' + "".join(card(P[i], "{R}") for i in b["related"] if i in P) + "</div>"
         body = f'''{bc}<article class="band" style="padding-top:24px"><div class="wrap" style="max-width:820px"><p class="muted">{E(b["kicker"])} · <time datetime="{b["date"]}">{datetime.date.fromisoformat(b["date"]).strftime("%-d %B %Y")}</time></p><h1>{E(b["title"])}</h1><div class="prose">{b["body"]}</div></div></article>
 <section class="band{" ckband" if b["brand"] == "chotto" else ""}" style="padding-top:{"48px" if b["brand"] == "chotto" else "0"}"><div class="wrap"><h2 style="font-size:26px">Products in this post</h2>{rel}</div></section>'''
         page(f"blog/{b['id']}.html", b["title"] + " | " + BRANDS[b["brand"]], b["desc"], body, [art, sch], cur="blog.html", ogtype="article")
@@ -384,12 +394,15 @@ def misc():
 def data_files():
     cfg = dict(C, districts=DISTRICTS)
     open(os.path.join(OUT, "assets/js/config.js"), "w", encoding="utf-8").write("/* generated by _src/build.py from _src/site_data.py */\nwindow.SITE=" + json.dumps(cfg, ensure_ascii=False) + ";\n")
-    prods = [{"id": p["id"], "name": p["name"], "brandName": BRANDS[p["brand"]], "cat": p["cat"], "price": p["price"], "stock": p["stock"], "tags": p["tags"], "url": p["url"], "variants": [{"name": n, "color": c} for n, c in p["variants"]], "art": product_art(p)} for p in PRODUCTS]
+    prods = [{"id": p["id"], "name": p["name"], "brandName": BRANDS[p["brand"]], "cat": p["cat"], "price": p["price"], "stock": p["stock"], "tags": p["tags"], "url": p["url"], "variants": [{"name": n, "color": c} for n, c in p["variants"]], "art": pimg(p, "__ROOT__")} for p in PRODUCTS]
     open(os.path.join(OUT, "assets/js/products.js"), "w", encoding="utf-8").write("/* generated */\nwindow.PRODUCTS=" + json.dumps(prods, ensure_ascii=False) + ";\n")
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f'  <url><loc>{BASE + ("" if u == "index.html" else u)}</loc><lastmod>{TODAY}</lastmod><priority>{"1.0" if u == "index.html" else "0.8" if u.startswith("products/") or u in SHOP.values() else "0.6"}</priority></url>\n' for u in PAGES) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
-    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /orders.html\n\nSitemap: {BASE}sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /orders.html\nDisallow: /admin.html\n\nSitemap: {BASE}sitemap.xml\n")
+    os.makedirs(os.path.join(OUT, "assets/data"), exist_ok=True)   # public copies for the admin demo mode
+    import shutil
+    for f in ("products.json", "config.json"): shutil.copy(os.path.join(OUT, "_src", f), os.path.join(OUT, "assets/data", f))
     man = {"name": C["name"], "short_name": "Xeno × Chotto", "start_url": "./index.html", "display": "standalone", "background_color": "#0b0b0c", "theme_color": "#0b0b0c",
            "icons": [{"src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
     open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps(man, indent=1))
@@ -399,6 +412,8 @@ def data_files():
     # og.png, favicon.png and app icons come from the brand logos: see _src/brand.py
 
 if __name__ == "__main__":
+    import glob
+    for f in glob.glob(os.path.join(OUT, "products", "*.html")): os.remove(f)   # deleted products disappear
     home(); shop("xeno"); shop("chotto")
     for p in PRODUCTS: product(p)
     misc(); data_files()

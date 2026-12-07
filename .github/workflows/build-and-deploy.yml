@@ -1,0 +1,46 @@
+# Rebuilds every page from _src/ (products.json, config.json, ...) and publishes the site to GitHub Pages.
+# Runs on every push to main — including each "Save & publish" from /admin.html.
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install image tool (product preview images)
+        run: npm install --prefix _src --no-save --no-audit --no-fund sharp
+        continue-on-error: true
+      - name: Build pages
+        run: python3 _src/build.py
+      - name: Remove build-only files
+        run: rm -rf _src/node_modules
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

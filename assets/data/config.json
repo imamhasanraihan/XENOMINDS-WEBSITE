@@ -1,0 +1,51 @@
+{
+ "name": "Xeno Minds × Chotto Surprise",
+ "base_url": "https://imamhasanraihan.github.io/XENOMINDS-WEBSITE/",
+ "phone": "01612215356",
+ "phoneDisplay": "01612-215356",
+ "whatsapp": "8801612215356",
+ "email": "",
+ "bkash": "01612215356",
+ "nagad": "01612215356",
+ "facebook_xeno": "",
+ "facebook_chotto": "",
+ "community_url": "",
+ "youtube": "",
+ "city": "Dhaka, Bangladesh",
+ "delivery": {
+  "inside": 70,
+  "sub": 100,
+  "outside": 130
+ },
+ "freeShipOver": 3000,
+ "coupons": {
+  "WELCOME10": {
+   "type": "pct",
+   "v": 10,
+   "min": 500,
+   "label": "10% off your first order"
+  }
+ },
+ "ga4": "",
+ "pixel": "",
+ "formspree": "",
+ "print": {
+  "materials": {
+   "PLA": {
+    "density": 1.24,
+    "perGram": 4
+   },
+   "PETG": {
+    "density": 1.27,
+    "perGram": 5
+   },
+   "TPU": {
+    "density": 1.21,
+    "perGram": 8
+   }
+  },
+  "setup": 60,
+  "minPrice": 150,
+  "maxSize": 220
+ }
+}

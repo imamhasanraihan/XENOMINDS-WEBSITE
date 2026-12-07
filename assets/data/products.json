@@ -1,0 +1,4138 @@
+[
+ {
+  "id": "lfr-16ch-ir-array",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "array",
+  "price": 1650,
+  "compare": 0,
+  "stock": "pre",
+  "new": 1,
+  "name": "XenoMinds 16-Channel IR Sensor Array v8",
+  "short": "Our own wing-shaped array of 16 TCRT5000L sensors with an on-board 16-channel mux: 16 readings over 5 signal wires, plus a built-in ball-caster mount.",
+  "tags": "line follower lfr sensor bar array tcrt5000 tcrt5000l 16 channel ir mux hw-178 cd74hc4067 robot v8 wing",
+  "bn": "আমাদের নিজস্ব ডিজাইনের ১৬ চ্যানেল IR সেন্সর অ্যারে (v8) — ডানার মতো V-আকৃতি, লাইন ফলোয়ার রোবটের জন্য নিখুঁত ও দ্রুত লাইন ডিটেকশন। মাত্র ৫টি সিগন্যাল তারে ১৬টি সেন্সরের রিডিং।",
+  "desc": [
+   "The XenoMinds 16-CH IR Array v8 is the sensor board we designed for our own line followers. Its 16 TCRT5000L sensors sweep back in a wing (V) shape across 201.6 mm: the centre sensors see the line first, and the outer ones catch sharp turns and junctions early, for smoother PID and tighter corners.",
+   "Instead of using 16 analog pins, every sensor goes through an on-board HW-178 (CD74HC4067) 16-channel multiplexer. Your microcontroller sets 4 select pins (S0–S3) and reads one analog pin (SIG). The 8-pin J1 header carries SIG, S3, S2, S1, S0, EN, VCC and GND. Works with Arduino Uno/Nano/Mega, ESP32 and STM32.",
+   "Each sensor has its own 330 Ω LED resistor, and the 16 × 10 kΩ pull-ups sit neatly under the mux module. There's a power LED, a ball-caster mount at the nose, four M3 holes that match our printed LFR body, and a QR code to our Facebook page. Made by us in Bangladesh, all through-hole, so it's easy to repair."
+  ],
+  "feats": [
+   "16 × TCRT5000L IR sensors in a wing (V) layout, 201.6 mm wide",
+   "On-board HW-178 / CD74HC4067 16-ch analog multiplexer",
+   "8-pin J1: SIG, S3, S2, S1, S0, EN, VCC, GND",
+   "16 × 330 Ω LED resistors + 16 × 10 kΩ pull-ups (under the module)",
+   "Power LED and a ball-caster mount (2 × 3 mm, 14 mm apart)",
+   "4 × M3 holes that fit the XenoMinds printed LFR body and cover"
+  ],
+  "specs": [
+   [
+    "Channels",
+    "16"
+   ],
+   [
+    "Sensor",
+    "TCRT5000L reflective IR (emitter + phototransistor)"
+   ],
+   [
+    "Layout",
+    "Wing / V shape, 201.6 mm wide"
+   ],
+   [
+    "Multiplexer",
+    "HW-178 module (CD74HC4067)"
+   ],
+   [
+    "Output",
+    "1 analog line (SIG) + 4 select lines (S0–S3)"
+   ],
+   [
+    "Connector",
+    "J1, 8-pin 2.54 mm: SIG S3 S2 S1 S0 EN VCC GND"
+   ],
+   [
+    "Resistors",
+    "16 × 330 Ω (IR LEDs), 16 × 10 kΩ (pull-ups)"
+   ],
+   [
+    "Mounting",
+    "4 × M3 (body + cover), 2 × 3 mm ball-caster holes"
+   ],
+   [
+    "Height on our body",
+    "PCB underside 15 mm above the floor"
+   ],
+   [
+    "Made in",
+    "Bangladesh, by Xeno Minds"
+   ]
+  ],
+  "faq": [
+   [
+    "Can I use it with an ESP32 (3.3 V)?",
+    "Yes. Because the pull-ups go to VCC, SIG can swing up to the supply voltage. With a 3.3 V board, power the array from 3.3 V or put a small divider on SIG. Ask us and we'll help you wire it."
+   ],
+   [
+    "How high does it sit above the track?",
+    "On our printed LFR body the PCB underside is 15 mm above the floor and the sensor lenses are about 4 mm off the track, held level by the ball caster at the nose."
+   ],
+   [
+    "What do I do with the EN pin?",
+    "EN enables the multiplexer when it is LOW. Tie it to GND, or drive it from a pin if you want to switch the mux off."
+   ],
+   [
+    "When will pre-orders ship?",
+    "We build in batches. We confirm your delivery date on WhatsApp when you order."
+   ],
+   [
+    "Do you share example code?",
+    "Yes — see our blog post on reading a 16-channel array with Arduino; we also help buyers on WhatsApp."
+   ]
+  ],
+  "fbt": [
+   "lfr-array-back-cover",
+   "25ga-370-motor"
+  ],
+  "has3d": true,
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "lfr-array-back-cover",
+  "brand": "xeno",
+  "cat": "Kits & Parts",
+  "art": "cover",
+  "price": 350,
+  "compare": 0,
+  "stock": "pre",
+  "new": 1,
+  "name": "XENOMINDS Cover for the 16-CH Array v8",
+  "short": "A two-colour printed cover (black + yellow) that follows the v8 wing outline and protects the solder side.",
+  "tags": "back cover case lfr array 16 channel xenominds printed v8",
+  "bn": "১৬ চ্যানেল অ্যারে v8-এর জন্য XENOMINDS কভার — সোল্ডার সাইড সুরক্ষিত রাখে, দেখতেও দারুণ।",
+  "desc": [
+   "A protective cover shaped exactly like the XenoMinds 16-CH array v8. It shields the solder side from shorts and knocks, and on our LFR robot the printed body sits right on top of it.",
+   "Four M3 × 16 screws go through the body, the cover and the PCB (2 ear holes + 2 stem holes), with nuts under the PCB. We print every cover ourselves: black body with yellow XENOMINDS lettering."
+  ],
+  "feats": [
+   "Follows the v8 wing outline",
+   "Fits under the XenoMinds printed LFR body",
+   "4 × M3 mounting",
+   "Two-colour print: black + yellow"
+  ],
+  "specs": [
+   [
+    "Fits",
+    "XenoMinds 16-CH IR array v8"
+   ],
+   [
+    "Colours",
+    "Black body, yellow lettering"
+   ],
+   [
+    "Mounting",
+    "4 × M3 × 16 through body, cover and PCB"
+   ],
+   [
+    "Made in",
+    "Bangladesh, by Xeno Minds"
+   ]
+  ],
+  "faq": [
+   [
+    "Are screws included?",
+    "Ask us when ordering — we'll confirm the hardware in your pre-order."
+   ]
+  ],
+  "fbt": [
+   "lfr-16ch-ir-array"
+  ],
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "lfr-robot-kit",
+  "brand": "xeno",
+  "cat": "Kits & Parts",
+  "art": "robot",
+  "price": 5900,
+  "compare": 0,
+  "stock": "pre",
+  "new": 1,
+  "name": "XenoMinds LFR Robot Kit (16-CH v8, 25GA-370)",
+  "short": "Our complete line follower: the v8 array, a one-piece printed body, 25GA-370 500 RPM motors and 75 mm wheels with TPU tyres.",
+  "tags": "line follower robot kit lfr competition 25ga-370 16 channel chassis body wheels tpu",
+  "bn": "আমাদের সম্পূর্ণ লাইন ফলোয়ার রোবট কিট — ১৬ চ্যানেল v8 অ্যারে, এক-পিস প্রিন্টেড বডি, 25GA-370 মোটর ও ৭৫ মিমি চাকা।",
+  "desc": [
+   "The full XenoMinds line follower. The 16-channel v8 array sits at the front under its black + yellow cover; the one-piece printed body bolts on top with four M3 screws, and a ball caster under the nose keeps the sensors level, 15 mm above the floor.",
+   "Two 25GA-370 12 V 500 RPM motors mount on the body's side walls and drive 75 mm printed wheels with 3 mm TPU tyres, 201.6 mm across, the same width as the array. A top deck holds the battery with velcro straps, a 0.96-inch OLED, a 12 mm buzzer and a power switch. Underneath, four posts take a 70 × 50 mm extension board for an Arduino Nano and a TB6612FNG driver.",
+   "We build kits in small batches. When you pre-order, we confirm the exact contents (controller, driver and battery options) and the delivery date on WhatsApp. Explore every part in the 3D exploded view on the array page."
+  ],
+  "feats": [
+   "16-CH IR array v8 + printed cover",
+   "One-piece printed body (black + yellow XENOMINDS)",
+   "2 × 25GA-370, 12 V, 500 RPM",
+   "75 mm wheels with 3 mm TPU tyres",
+   "Top deck: battery straps, 0.96-inch OLED, buzzer, switch",
+   "Posts for a 70 × 50 mm Nano + TB6612FNG board",
+   "Ball caster at the nose"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "XenoMinds 16-CH v8, TCRT5000L × 16"
+   ],
+   [
+    "Motors",
+    "2 × 25GA-370, 12 V, 500 RPM"
+   ],
+   [
+    "Wheels",
+    "75 mm printed rim + 3 mm TPU tyre"
+   ],
+   [
+    "Width",
+    "201.6 mm over the tyres"
+   ],
+   [
+    "Ground clearance",
+    "22 mm under the body"
+   ],
+   [
+    "Body",
+    "One piece, prints without supports on a 220 × 220 bed"
+   ],
+   [
+    "Status",
+    "Pre-order"
+   ]
+  ],
+  "faq": [
+   [
+    "Is it beginner friendly?",
+    "Yes, if you're comfortable with Arduino basics. We help every kit buyer get it running."
+   ],
+   [
+    "Can I print the parts myself?",
+    "Yes — ask us about the print files. They print at 0.2 mm layers with 3–4 walls and 25–30% infill."
+   ]
+  ],
+  "fbt": [
+   "lfr-16ch-ir-array",
+   "tb6612fng-driver"
+  ],
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "25ga-370-motor",
+  "brand": "xeno",
+  "cat": "Motors",
+  "art": "motor",
+  "price": 650,
+  "compare": 0,
+  "stock": 12,
+  "name": "25GA-370 12V 500 RPM Gear Motor",
+  "short": "Metal-gear DC motor with a good balance of speed and torque for line followers and small rovers.",
+  "tags": "motor gear motor 25ga 370 12v 500rpm dc robot",
+  "bn": "25GA-370 ১২ ভোল্ট ৫০০ RPM গিয়ার মোটর — লাইন ফলোয়ার ও ছোট রোভারের জন্য উপযুক্ত।",
+  "desc": [
+   "A 25 mm metal gearbox DC motor rated 500 RPM at 12 V. It's the motor we use in our own line-follower — fast enough for competitions with enough torque to accelerate cleanly out of corners."
+  ],
+  "feats": [
+   "12 V DC, 500 RPM (rated)",
+   "25 mm metal gearbox",
+   "D-shaft output"
+  ],
+  "specs": [
+   [
+    "Voltage",
+    "12 V DC"
+   ],
+   [
+    "Speed",
+    "500 RPM (rated, no load)"
+   ],
+   [
+    "Gearbox",
+    "25 mm, metal gears"
+   ],
+   [
+    "Shaft",
+    "D-type"
+   ]
+  ],
+  "faq": [
+   [
+    "Which driver should I use?",
+    "A TB6612FNG works well for two of these at moderate current; for heavy loads use a higher-current driver."
+   ]
+  ],
+  "fbt": [
+   "tb6612fng-driver"
+  ],
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "tcrt5000l-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "tcrt",
+  "price": 120,
+  "compare": 0,
+  "stock": 40,
+  "name": "TCRT5000L IR Reflective Sensor (pack of 5)",
+  "short": "The same long-lead reflective sensor we use in our arrays — for line followers, encoders and edge detection.",
+  "tags": "tcrt5000 tcrt5000l ir sensor reflective optical line",
+  "bn": "TCRT5000L IR রিফ্লেক্টিভ সেন্সর (৫টি) — লাইন ফলোয়ার, এনকোডার ও এজ ডিটেকশনের জন্য।",
+  "desc": [
+   "TCRT5000L is a reflective optical sensor: an infrared LED and a phototransistor side by side in one housing, with a daylight-blocking filter. The \"L\" version has long leads, handy for mounting at the right height."
+  ],
+  "feats": [
+   "IR emitter + phototransistor in one package",
+   "Daylight-blocking filter",
+   "Long leads (L version)"
+  ],
+  "specs": [
+   [
+    "Type",
+    "Reflective optical sensor"
+   ],
+   [
+    "Emitter",
+    "IR LED, 950 nm"
+   ],
+   [
+    "Pack",
+    "5 pieces"
+   ]
+  ],
+  "faq": [
+   [
+    "What resistors do I need?",
+    "Typically ~220–330 Ω for the LED at 5 V and ~10 kΩ pull-up on the phototransistor."
+   ]
+  ],
+  "fbt": [
+   "hw-178-mux"
+  ],
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "hw-178-mux",
+  "brand": "xeno",
+  "cat": "Modules",
+  "art": "mux",
+  "price": 180,
+  "compare": 0,
+  "stock": 15,
+  "name": "HW-178 CD74HC4067 16-Channel Analog Mux Module",
+  "short": "Read 16 analog sensors with one ADC pin and 4 digital pins.",
+  "tags": "mux multiplexer cd74hc4067 hw-178 16 channel analog module",
+  "bn": "HW-178 (CD74HC4067) ১৬ চ্যানেল অ্যানালগ মাক্স — একটি ADC পিনে ১৬টি সেন্সর পড়ুন।",
+  "desc": [
+   "A breakout for the CD74HC4067 16-channel analog multiplexer. Select a channel with S0–S3 and read it on SIG — perfect for sensor arrays, keypads and many potentiometers."
+  ],
+  "feats": [
+   "16 channels → 1 signal pin",
+   "4 select pins (S0–S3) + EN",
+   "Bidirectional analog/digital"
+  ],
+  "specs": [
+   [
+    "IC",
+    "CD74HC4067"
+   ],
+   [
+    "Channels",
+    "16"
+   ],
+   [
+    "Control",
+    "S0–S3, EN (active low)"
+   ],
+   [
+    "Supply",
+    "2–6 V"
+   ]
+  ],
+  "faq": [
+   [
+    "Do I need to tie EN?",
+    "Yes — pull EN low (GND) to enable the outputs."
+   ]
+  ],
+  "fbt": [
+   "tcrt5000l-sensor"
+  ],
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "esp32-devkit",
+  "brand": "xeno",
+  "cat": "Boards",
+  "art": "esp32",
+  "price": 520,
+  "compare": 0,
+  "stock": 20,
+  "name": "ESP32 DevKit V1 (30-pin)",
+  "short": "Wi-Fi + Bluetooth dual-core board — great for robot dashboards and IoT projects.",
+  "tags": "esp32 devkit wifi bluetooth board 30 pin microcontroller iot",
+  "bn": "ESP32 DevKit V1 (৩০ পিন) — Wi-Fi ও ব্লুটুথ সহ, রোবট ড্যাশবোর্ড ও IoT প্রজেক্টের জন্য।",
+  "desc": [
+   "The 30-pin ESP32 DevKit V1: dual-core, Wi-Fi and Bluetooth, programmable from the Arduino IDE. We use it for web-dashboard rovers and IoT controllers."
+  ],
+  "feats": [
+   "Dual-core, Wi-Fi + Bluetooth",
+   "30-pin layout, breadboard friendly",
+   "Arduino IDE / ESP-IDF / MicroPython"
+  ],
+  "specs": [
+   [
+    "Pins",
+    "30"
+   ],
+   [
+    "Wireless",
+    "Wi-Fi 2.4 GHz + Bluetooth"
+   ],
+   [
+    "Logic level",
+    "3.3 V"
+   ],
+   [
+    "USB",
+    "Micro-USB"
+   ]
+  ],
+  "faq": [
+   [
+    "Is it 5 V tolerant?",
+    "No — ESP32 GPIOs are 3.3 V. Use dividers or level shifters for 5 V signals."
+   ]
+  ],
+  "fbt": [
+   "jumper-wire-set"
+  ],
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "arduino-nano",
+  "brand": "xeno",
+  "cat": "Boards",
+  "art": "nano",
+  "price": 380,
+  "compare": 0,
+  "stock": 25,
+  "name": "Arduino Nano Compatible Board (CH340)",
+  "short": "Small ATmega328P board — the classic brain for line followers and beginner robots.",
+  "tags": "arduino nano atmega328p ch340 board microcontroller",
+  "bn": "Arduino Nano কম্প্যাটিবল বোর্ড — লাইন ফলোয়ার ও নতুনদের রোবটের জন্য জনপ্রিয়।",
+  "desc": [
+   "An ATmega328P Nano-compatible board with a CH340 USB chip. Small enough for compact robots, with 8 analog inputs."
+  ],
+  "feats": [
+   "ATmega328P, 16 MHz, 5 V",
+   "8 analog inputs",
+   "CH340 USB-serial"
+  ],
+  "specs": [
+   [
+    "MCU",
+    "ATmega328P"
+   ],
+   [
+    "Logic level",
+    "5 V"
+   ],
+   [
+    "Analog inputs",
+    "8"
+   ],
+   [
+    "USB chip",
+    "CH340"
+   ]
+  ],
+  "faq": [
+   [
+    "Do I need a driver?",
+    "Some computers need the CH340 driver installed once."
+   ]
+  ],
+  "fbt": [
+   "tb6612fng-driver",
+   "lfr-16ch-ir-array"
+  ],
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "tb6612fng-driver",
+  "brand": "xeno",
+  "cat": "Motor Drivers",
+  "art": "driver",
+  "price": 260,
+  "compare": 0,
+  "stock": 10,
+  "name": "TB6612FNG Dual Motor Driver",
+  "short": "Efficient MOSFET dual H-bridge — runs cooler than an L298N for small robots.",
+  "tags": "motor driver tb6612fng h-bridge dual",
+  "bn": "TB6612FNG ডুয়াল মোটর ড্রাইভার — ছোট রোবটের জন্য L298N-এর চেয়ে দক্ষ।",
+  "desc": [
+   "A compact dual H-bridge for two DC motors with PWM speed control. MOSFET outputs waste far less power than the old L298N."
+  ],
+  "feats": [
+   "2 DC motors, PWM speed control",
+   "MOSFET H-bridges",
+   "Standby pin"
+  ],
+  "specs": [
+   [
+    "Channels",
+    "2"
+   ],
+   [
+    "Motor voltage",
+    "up to 15 V"
+   ],
+   [
+    "Logic",
+    "2.7–5.5 V"
+   ]
+  ],
+  "faq": [
+   [
+    "Can it drive 25GA-370 motors?",
+    "Yes for typical line-follower loads; avoid long stalls."
+   ]
+  ],
+  "fbt": [
+   "25ga-370-motor"
+  ],
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "hc-sr04",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "ultra",
+  "price": 110,
+  "compare": 0,
+  "stock": 30,
+  "name": "HC-SR04 Ultrasonic Distance Sensor",
+  "short": "Measure distance from about 2 cm to 4 m — classic obstacle-avoidance sensor.",
+  "tags": "ultrasonic hc-sr04 distance sensor obstacle",
+  "bn": "HC-SR04 আল্ট্রাসনিক সেন্সর — বাধা শনাক্ত ও দূরত্ব মাপার জন্য।",
+  "desc": [
+   "The classic ultrasonic ranger for obstacle avoidance and distance measurement."
+  ],
+  "feats": [
+   "About 2 cm – 4 m range",
+   "Trigger/Echo interface",
+   "5 V"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "5 V"
+   ],
+   [
+    "Range",
+    "~2 cm – 4 m"
+   ],
+   [
+    "Interface",
+    "Trig / Echo"
+   ]
+  ],
+  "faq": [
+   [
+    "Works with ESP32?",
+    "Yes, but divide the 5 V Echo signal down to 3.3 V."
+   ]
+  ],
+  "fbt": [
+   "esp32-devkit"
+  ],
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "jumper-wire-set",
+  "brand": "xeno",
+  "cat": "Tools & Accessories",
+  "art": "wires",
+  "price": 150,
+  "compare": 0,
+  "stock": 50,
+  "name": "Jumper Wires 40-pin Ribbon (20 cm)",
+  "short": "Peel-apart Dupont jumpers in your choice of ends.",
+  "tags": "jumper wire dupont cable breadboard male female",
+  "variants": [
+   [
+    "M-M",
+    ""
+   ],
+   [
+    "M-F",
+    ""
+   ],
+   [
+    "F-F",
+    ""
+   ]
+  ],
+  "bn": "৪০ পিন জাম্পার ওয়্যার (২০ সেমি) — M-M, M-F অথবা F-F।",
+  "desc": [
+   "40 colour-coded Dupont jumpers on a peel-apart ribbon. Pick male-male, male-female or female-female."
+  ],
+  "feats": [
+   "40 wires, 20 cm",
+   "Peel-apart ribbon",
+   "2.54 mm Dupont ends"
+  ],
+  "specs": [
+   [
+    "Count",
+    "40"
+   ],
+   [
+    "Length",
+    "20 cm"
+   ],
+   [
+    "Ends",
+    "M-M / M-F / F-F"
+   ]
+  ],
+  "faq": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "custom-3d-printing",
+  "brand": "xeno",
+  "cat": "Services",
+  "art": "printer",
+  "price": 150,
+  "compare": 0,
+  "stock": "svc",
+  "name": "Custom 3D Printing Service (PLA / PETG / TPU)",
+  "short": "Upload your STL for an instant estimate — robot parts, enclosures, brackets and more.",
+  "tags": "3d printing service print stl pla petg tpu custom parts enclosure",
+  "bn": "কাস্টম ৩ডি প্রিন্টিং সার্ভিস — STL আপলোড করে সাথে সাথে খরচের ধারণা নিন।",
+  "desc": [
+   "We print robot chassis, enclosures, brackets and prototypes. Use our online estimator for an instant ballpark, then send the file on WhatsApp for a confirmed price."
+  ],
+  "feats": [
+   "PLA, PETG and TPU",
+   "Instant online estimate",
+   "Help with fixing STL files"
+  ],
+  "specs": [
+   [
+    "Materials",
+    "PLA, PETG, TPU"
+   ],
+   [
+    "Starting price",
+    "৳150"
+   ]
+  ],
+  "faq": [],
+  "fbt": [],
+  "quote": true,
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "arduino-uno-r3",
+  "brand": "xeno",
+  "cat": "Boards",
+  "art": "board:uno",
+  "price": 850,
+  "compare": 0,
+  "stock": "order",
+  "name": "Arduino Uno R3 Compatible (CH340)",
+  "short": "The classic first board: ATmega328P, 14 digital pins, 6 analog inputs, USB-B.",
+  "tags": "arduino uno r3 atmega328p ch340 board beginner",
+  "bn": "Arduino Uno R3 Compatible (CH340) — রোবট, IoT ও স্কুল-কলেজের প্রজেক্টের জন্য জনপ্রিয় মাইক্রোকন্ট্রোলার বোর্ড।",
+  "desc": [
+   "The Uno is the board most tutorials are written for, which makes it the easiest way to start with electronics and robotics. It runs at 5 V, plugs straight into a computer over USB and works with every common shield.",
+   "This compatible version uses the CH340 USB chip. Program it from the Arduino IDE by choosing “Arduino Uno” as the board."
+  ],
+  "feats": [
+   "ATmega328P at 16 MHz, 5 V logic",
+   "14 digital I/O (6 PWM) and 6 analog inputs",
+   "USB-B for programming and power; DC jack 7–12 V",
+   "Shield-compatible header layout"
+  ],
+  "specs": [
+   [
+    "MCU",
+    "ATmega328P"
+   ],
+   [
+    "Logic level",
+    "5 V"
+   ],
+   [
+    "Digital I/O",
+    "14 (6 PWM)"
+   ],
+   [
+    "Analog inputs",
+    "6"
+   ],
+   [
+    "USB chip",
+    "CH340"
+   ],
+   [
+    "Power in",
+    "USB or 7–12 V DC jack"
+   ]
+  ],
+  "faq": [
+   [
+    "Do I need a driver?",
+    "Some computers need the free CH340 driver installed once."
+   ]
+  ],
+  "variants": [],
+  "fbt": [
+   "usb-cable-a-b",
+   "breadboard-830"
+  ],
+  "images": []
+ },
+ {
+  "id": "arduino-mega-2560",
+  "brand": "xeno",
+  "cat": "Boards",
+  "art": "board:mega",
+  "price": 1650,
+  "compare": 0,
+  "stock": "order",
+  "name": "Arduino Mega 2560 Compatible",
+  "short": "A big brother to the Uno: 54 digital pins, 16 analog inputs and 4 serial ports.",
+  "tags": "arduino mega 2560 board many pins",
+  "bn": "Arduino Mega 2560 Compatible — রোবট, IoT ও স্কুল-কলেজের প্রজেক্টের জন্য জনপ্রিয় মাইক্রোকন্ট্রোলার বোর্ড।",
+  "desc": [
+   "For projects that run out of pins on an Uno — robots with many sensors, 3D printers, big LED displays. Same 5 V logic and Arduino IDE support, with far more I/O and memory."
+  ],
+  "feats": [
+   "ATmega2560 at 16 MHz",
+   "54 digital I/O (15 PWM), 16 analog inputs",
+   "4 hardware serial ports",
+   "256 KB flash"
+  ],
+  "specs": [
+   [
+    "MCU",
+    "ATmega2560"
+   ],
+   [
+    "Logic level",
+    "5 V"
+   ],
+   [
+    "Digital I/O",
+    "54 (15 PWM)"
+   ],
+   [
+    "Analog inputs",
+    "16"
+   ],
+   [
+    "Serial ports",
+    "4"
+   ],
+   [
+    "Flash",
+    "256 KB"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [
+   "usb-cable-a-b"
+  ],
+  "images": []
+ },
+ {
+  "id": "arduino-pro-mini",
+  "brand": "xeno",
+  "cat": "Boards",
+  "art": "board:promini",
+  "price": 380,
+  "compare": 0,
+  "stock": "order",
+  "name": "Arduino Pro Mini (5V 16MHz)",
+  "short": "A tiny ATmega328P board for finished projects where space matters.",
+  "tags": "arduino pro mini small atmega328p",
+  "bn": "Arduino Pro Mini (5V 16MHz) — রোবট, IoT ও স্কুল-কলেজের প্রজেক্টের জন্য জনপ্রিয় মাইক্রোকন্ট্রোলার বোর্ড।",
+  "desc": [
+   "All the power of an Uno in a board the size of a stamp. It has no USB on board, so you program it with a USB-to-TTL adapter such as the CP2102 module."
+  ],
+  "feats": [
+   "ATmega328P, 5 V, 16 MHz",
+   "Tiny 33 × 18 mm footprint",
+   "Program with a USB-to-TTL adapter"
+  ],
+  "specs": [
+   [
+    "MCU",
+    "ATmega328P"
+   ],
+   [
+    "Logic level",
+    "5 V"
+   ],
+   [
+    "Clock",
+    "16 MHz"
+   ],
+   [
+    "Programming",
+    "Via USB-to-TTL (FTDI/CP2102)"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [
+   "cp2102-usb-ttl",
+   "header-pins"
+  ],
+  "images": []
+ },
+ {
+  "id": "nodemcu-esp8266",
+  "brand": "xeno",
+  "cat": "Boards",
+  "art": "board:nodemcu",
+  "price": 480,
+  "compare": 0,
+  "stock": "order",
+  "name": "NodeMCU ESP8266 (CH340)",
+  "short": "Low-cost Wi-Fi board for IoT projects, home automation and web dashboards.",
+  "tags": "nodemcu esp8266 wifi iot board",
+  "bn": "NodeMCU ESP8266 (CH340) — রোবট, IoT ও স্কুল-কলেজের প্রজেক্টের জন্য জনপ্রিয় মাইক্রোকন্ট্রোলার বোর্ড।",
+  "desc": [
+   "The NodeMCU puts an ESP8266 Wi-Fi chip on a breadboard-friendly board with USB. Program it from the Arduino IDE to read sensors and control relays from your phone."
+  ],
+  "feats": [
+   "ESP8266 with built-in Wi-Fi",
+   "Micro-USB, breadboard friendly",
+   "Arduino IDE and MicroPython support"
+  ],
+  "specs": [
+   [
+    "Chip",
+    "ESP8266 (ESP-12E/F)"
+   ],
+   [
+    "Wireless",
+    "Wi-Fi 2.4 GHz"
+   ],
+   [
+    "Logic level",
+    "3.3 V"
+   ],
+   [
+    "Analog inputs",
+    "1"
+   ],
+   [
+    "USB",
+    "Micro-USB"
+   ]
+  ],
+  "faq": [
+   [
+    "Is it 5 V tolerant?",
+    "No — use 3.3 V signals on the GPIO pins."
+   ]
+  ],
+  "variants": [],
+  "fbt": [
+   "relay-module-1ch"
+  ],
+  "images": []
+ },
+ {
+  "id": "esp32-cam",
+  "brand": "xeno",
+  "cat": "Boards",
+  "art": "board:esp32cam",
+  "price": 850,
+  "compare": 0,
+  "stock": "order",
+  "name": "ESP32-CAM with OV2640 Camera",
+  "short": "Wi-Fi camera board for live video streaming, robots and security projects.",
+  "tags": "esp32 cam camera wifi stream video rover",
+  "bn": "ESP32-CAM with OV2640 Camera — রোবট, IoT ও স্কুল-কলেজের প্রজেক্টের জন্য জনপ্রিয় মাইক্রোকন্ট্রোলার বোর্ড।",
+  "desc": [
+   "An ESP32 with a 2 MP OV2640 camera and a microSD slot. Stream live video over Wi-Fi to a phone browser — the same board we use on our rovers."
+  ],
+  "feats": [
+   "ESP32 + OV2640 2 MP camera",
+   "Wi-Fi video streaming",
+   "microSD slot and flash LED",
+   "Program with a USB-to-TTL adapter"
+  ],
+  "specs": [
+   [
+    "Chip",
+    "ESP32-S"
+   ],
+   [
+    "Camera",
+    "OV2640, 2 MP"
+   ],
+   [
+    "Storage",
+    "microSD slot"
+   ],
+   [
+    "Power",
+    "5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [
+   "cp2102-usb-ttl"
+  ],
+  "images": []
+ },
+ {
+  "id": "raspberry-pi-pico",
+  "brand": "xeno",
+  "cat": "Boards",
+  "art": "board:pico",
+  "price": 650,
+  "compare": 0,
+  "stock": "order",
+  "name": "Raspberry Pi Pico (RP2040)",
+  "short": "Fast dual-core board for MicroPython and C — great value for learning.",
+  "tags": "raspberry pi pico rp2040 micropython board",
+  "bn": "Raspberry Pi Pico (RP2040) — রোবট, IoT ও স্কুল-কলেজের প্রজেক্টের জন্য জনপ্রিয় মাইক্রোকন্ট্রোলার বোর্ড।",
+  "desc": [
+   "The Pico runs MicroPython out of the box: drag and drop to program. Its programmable I/O makes it great for robots, LED effects and custom protocols."
+  ],
+  "feats": [
+   "RP2040 dual-core Arm Cortex-M0+ at 133 MHz",
+   "26 GPIO, 3 analog inputs",
+   "MicroPython, CircuitPython and C/C++"
+  ],
+  "specs": [
+   [
+    "Chip",
+    "RP2040"
+   ],
+   [
+    "Logic level",
+    "3.3 V"
+   ],
+   [
+    "GPIO",
+    "26"
+   ],
+   [
+    "Analog inputs",
+    "3"
+   ],
+   [
+    "USB",
+    "Micro-USB"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "usb-cable-a-b",
+  "brand": "xeno",
+  "cat": "Cables & Programmers",
+  "art": "cable:ab",
+  "price": 90,
+  "compare": 0,
+  "stock": "order",
+  "name": "USB A-to-B Cable for Arduino Uno / Mega",
+  "short": "The printer-style cable that programs and powers an Arduino Uno or Mega.",
+  "tags": "usb cable arduino uno mega a to b",
+  "bn": "USB A-to-B Cable for Arduino Uno / Mega — বোর্ড প্রোগ্রাম ও পাওয়ার দেওয়ার জন্য দরকারি অ্যাক্সেসরি।",
+  "desc": [
+   "A data-capable USB A-to-B cable — the one you need for an Arduino Uno, Mega and many shields. Keeps a firm connection on the workbench."
+  ],
+  "feats": [
+   "Data + power (not charge-only)",
+   "Fits Arduino Uno and Mega"
+  ],
+  "specs": [
+   [
+    "Connectors",
+    "USB-A to USB-B"
+   ],
+   [
+    "Length",
+    "About 30–50 cm"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "usb-cable-mini",
+  "brand": "xeno",
+  "cat": "Cables & Programmers",
+  "art": "cable:mini",
+  "price": 70,
+  "compare": 0,
+  "stock": "order",
+  "name": "Mini-USB Cable for Arduino Nano",
+  "short": "Data cable for Arduino Nano boards with a Mini-USB socket.",
+  "tags": "usb mini cable arduino nano",
+  "bn": "Mini-USB Cable for Arduino Nano — বোর্ড প্রোগ্রাম ও পাওয়ার দেওয়ার জন্য দরকারি অ্যাক্সেসরি।",
+  "desc": [
+   "A data-capable USB-A to Mini-USB cable for Arduino Nano compatible boards. A charge-only cable won't program a board — this one will."
+  ],
+  "feats": [
+   "Data + power",
+   "Fits Arduino Nano (Mini-USB)"
+  ],
+  "specs": [
+   [
+    "Connectors",
+    "USB-A to Mini-USB"
+   ],
+   [
+    "Length",
+    "About 30–50 cm"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "cp2102-usb-ttl",
+  "brand": "xeno",
+  "cat": "Cables & Programmers",
+  "art": "board:cp2102",
+  "price": 240,
+  "compare": 0,
+  "stock": "order",
+  "name": "CP2102 USB-to-TTL Serial Converter",
+  "short": "Program a Pro Mini or ESP32-CAM, and talk to any serial device from your PC.",
+  "tags": "cp2102 usb ttl serial converter uart programmer",
+  "bn": "CP2102 USB-to-TTL Serial Converter — বোর্ড প্রোগ্রাম ও পাওয়ার দেওয়ার জন্য দরকারি অ্যাক্সেসরি।",
+  "desc": [
+   "A USB-to-serial adapter based on the CP2102. Use it to upload code to boards without USB, read GPS or Bluetooth modules, or debug over serial."
+  ],
+  "feats": [
+   "CP2102 USB-UART chip",
+   "3.3 V and 5 V outputs",
+   "TX/RX LEDs"
+  ],
+  "specs": [
+   [
+    "Chip",
+    "CP2102"
+   ],
+   [
+    "Interface",
+    "USB-A"
+   ],
+   [
+    "Pins",
+    "DTR, RX, TX, GND, 3V3, 5V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "oled-096-i2c",
+  "brand": "xeno",
+  "cat": "Displays",
+  "art": "screen:oled096",
+  "price": 320,
+  "compare": 0,
+  "stock": "order",
+  "name": "0.96\" OLED Display 128×64 (I2C, SSD1306)",
+  "short": "Sharp, bright little screen that needs only 4 wires — perfect for robots.",
+  "tags": "oled 0.96 inch display i2c ssd1306 128x64",
+  "bn": "0.96\" OLED Display 128×64 (I2C, SSD1306) — প্রজেক্টে লেখা, সংখ্যা ও গ্রাফিক্স দেখানোর জন্য ডিসপ্লে।",
+  "desc": [
+   "A 0.96-inch OLED with 128 × 64 pixels and the SSD1306 driver. It talks over I2C, so it needs only VCC, GND, SDA and SCL. Use the Adafruit SSD1306 or U8g2 library."
+  ],
+  "feats": [
+   "128 × 64 pixels, high contrast",
+   "I2C interface, 4 pins",
+   "Works at 3.3 V and 5 V"
+  ],
+  "specs": [
+   [
+    "Size",
+    "0.96 inch"
+   ],
+   [
+    "Resolution",
+    "128 × 64"
+   ],
+   [
+    "Driver",
+    "SSD1306"
+   ],
+   [
+    "Interface",
+    "I2C (address 0x3C)"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [
+   [
+    "White",
+    ""
+   ],
+   [
+    "Blue",
+    ""
+   ],
+   [
+    "Yellow + Blue",
+    ""
+   ]
+  ],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "oled-13-i2c",
+  "brand": "xeno",
+  "cat": "Displays",
+  "art": "screen:oled13",
+  "price": 480,
+  "compare": 0,
+  "stock": "order",
+  "name": "1.3\" OLED Display 128×64 (I2C, SH1106)",
+  "short": "A bigger OLED that's easier to read on a robot or handheld remote.",
+  "tags": "oled 1.3 inch display i2c sh1106",
+  "bn": "1.3\" OLED Display 128×64 (I2C, SH1106) — প্রজেক্টে লেখা, সংখ্যা ও গ্রাফিক্স দেখানোর জন্য ডিসপ্লে।",
+  "desc": [
+   "The 1.3-inch OLED has the same 128 × 64 resolution with bigger pixels. It uses the SH1106 driver — choose SH1106 in the U8g2 library."
+  ],
+  "feats": [
+   "1.3-inch, 128 × 64 pixels",
+   "I2C interface",
+   "SH1106 driver"
+  ],
+  "specs": [
+   [
+    "Size",
+    "1.3 inch"
+   ],
+   [
+    "Resolution",
+    "128 × 64"
+   ],
+   [
+    "Driver",
+    "SH1106"
+   ],
+   [
+    "Interface",
+    "I2C"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [
+   [
+    "Why does my 0.96\" code show garbage?",
+    "The 1.3\" uses the SH1106 driver, not SSD1306. Pick the SH1106 constructor in U8g2."
+   ]
+  ],
+  "variants": [
+   [
+    "White",
+    ""
+   ],
+   [
+    "Blue",
+    ""
+   ]
+  ],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "oled-091-i2c",
+  "brand": "xeno",
+  "cat": "Displays",
+  "art": "screen:oled091",
+  "price": 260,
+  "compare": 0,
+  "stock": "order",
+  "name": "0.91\" OLED Display 128×32 (I2C)",
+  "short": "A slim bar display for status lines and small gadgets.",
+  "tags": "oled 0.91 inch 128x32 display",
+  "bn": "0.91\" OLED Display 128×32 (I2C) — প্রজেক্টে লেখা, সংখ্যা ও গ্রাফিক্স দেখানোর জন্য ডিসপ্লে।",
+  "desc": [
+   "A 0.91-inch, 128 × 32 OLED with the SSD1306 driver over I2C. Great for showing a battery level, mode or sensor value in a tight space."
+  ],
+  "feats": [
+   "128 × 32 pixels",
+   "I2C, 4 pins",
+   "Very thin"
+  ],
+  "specs": [
+   [
+    "Size",
+    "0.91 inch"
+   ],
+   [
+    "Resolution",
+    "128 × 32"
+   ],
+   [
+    "Driver",
+    "SSD1306"
+   ],
+   [
+    "Interface",
+    "I2C"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "lcd-1602-i2c",
+  "brand": "xeno",
+  "cat": "Displays",
+  "art": "screen:lcd1602",
+  "price": 380,
+  "compare": 0,
+  "stock": "order",
+  "name": "16×2 LCD with I2C Adapter",
+  "short": "Classic character display, pre-fitted with an I2C backpack so it needs only 4 wires.",
+  "tags": "lcd 16x2 1602 i2c display",
+  "bn": "16×2 LCD with I2C Adapter — প্রজেক্টে লেখা, সংখ্যা ও গ্রাফিক্স দেখানোর জন্য ডিসপ্লে।",
+  "desc": [
+   "A 16-character, 2-line LCD with a soldered I2C adapter. Adjust the contrast with the blue knob on the back and use the LiquidCrystal_I2C library."
+  ],
+  "feats": [
+   "16 × 2 characters, backlit",
+   "I2C backpack pre-soldered",
+   "Contrast adjustment"
+  ],
+  "specs": [
+   [
+    "Characters",
+    "16 × 2"
+   ],
+   [
+    "Interface",
+    "I2C (usually 0x27 or 0x3F)"
+   ],
+   [
+    "Supply",
+    "5 V"
+   ]
+  ],
+  "faq": [
+   [
+    "My screen is blank — why?",
+    "Turn the contrast knob on the I2C board, and check the I2C address (0x27 or 0x3F)."
+   ]
+  ],
+  "variants": [
+   [
+    "Green",
+    ""
+   ],
+   [
+    "Blue",
+    ""
+   ]
+  ],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "lcd-2004-i2c",
+  "brand": "xeno",
+  "cat": "Displays",
+  "art": "screen:lcd2004",
+  "price": 650,
+  "compare": 0,
+  "stock": "order",
+  "name": "20×4 LCD with I2C Adapter",
+  "short": "Four lines of 20 characters for menus, dashboards and data loggers.",
+  "tags": "lcd 20x4 2004 i2c display",
+  "bn": "20×4 LCD with I2C Adapter — প্রজেক্টে লেখা, সংখ্যা ও গ্রাফিক্স দেখানোর জন্য ডিসপ্লে।",
+  "desc": [
+   "Twice the lines of a 16×2: ideal for showing several sensor values at once. Comes with an I2C adapter, so it needs only 4 wires."
+  ],
+  "feats": [
+   "20 × 4 characters, backlit",
+   "I2C backpack",
+   "Contrast adjustment"
+  ],
+  "specs": [
+   [
+    "Characters",
+    "20 × 4"
+   ],
+   [
+    "Interface",
+    "I2C"
+   ],
+   [
+    "Supply",
+    "5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "tft-18-st7735",
+  "brand": "xeno",
+  "cat": "Displays",
+  "art": "screen:tft18",
+  "price": 480,
+  "compare": 0,
+  "stock": "order",
+  "name": "1.8\" Color TFT Display 128×160 (ST7735, SPI)",
+  "short": "A small colour screen for graphics, gauges and mini games.",
+  "tags": "tft 1.8 inch color display st7735 spi",
+  "bn": "1.8\" Color TFT Display 128×160 (ST7735, SPI) — প্রজেক্টে লেখা, সংখ্যা ও গ্রাফিক্স দেখানোর জন্য ডিসপ্লে।",
+  "desc": [
+   "A 1.8-inch colour TFT with 128 × 160 pixels and an SPI interface. Use the Adafruit ST7735 or TFT_eSPI library; many versions include a microSD slot."
+  ],
+  "feats": [
+   "65K colours, 128 × 160",
+   "SPI interface",
+   "Works with Arduino and ESP32"
+  ],
+  "specs": [
+   [
+    "Size",
+    "1.8 inch"
+   ],
+   [
+    "Resolution",
+    "128 × 160"
+   ],
+   [
+    "Driver",
+    "ST7735"
+   ],
+   [
+    "Interface",
+    "SPI"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "tm1637-display",
+  "brand": "xeno",
+  "cat": "Displays",
+  "art": "screen:tm1637",
+  "price": 140,
+  "compare": 0,
+  "stock": "order",
+  "name": "TM1637 4-Digit 7-Segment Display",
+  "short": "Big, bright digits for clocks, timers and counters — only 2 data wires.",
+  "tags": "tm1637 7 segment display clock",
+  "bn": "TM1637 4-Digit 7-Segment Display — প্রজেক্টে লেখা, সংখ্যা ও গ্রাফিক্স দেখানোর জন্য ডিসপ্লে।",
+  "desc": [
+   "A 4-digit red 7-segment display with a centre colon, driven by the TM1637 chip. Needs just CLK and DIO plus power."
+  ],
+  "feats": [
+   "4 digits with colon",
+   "2 data wires (CLK, DIO)",
+   "Adjustable brightness"
+  ],
+  "specs": [
+   [
+    "Digits",
+    "4"
+   ],
+   [
+    "Driver",
+    "TM1637"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "max7219-matrix",
+  "brand": "xeno",
+  "cat": "Displays",
+  "art": "screen:max7219",
+  "price": 240,
+  "compare": 0,
+  "stock": "order",
+  "name": "MAX7219 8×8 LED Dot Matrix Module",
+  "short": "Scrolling text and icons; chain several for a long display.",
+  "tags": "max7219 led dot matrix 8x8",
+  "bn": "MAX7219 8×8 LED Dot Matrix Module — প্রজেক্টে লেখা, সংখ্যা ও গ্রাফিক্স দেখানোর জন্য ডিসপ্লে।",
+  "desc": [
+   "An 8 × 8 red LED matrix driven by the MAX7219. Chain modules together for scrolling text signs. Uses 3 data pins via SPI."
+  ],
+  "feats": [
+   "64 red LEDs",
+   "Chainable",
+   "3 data pins"
+  ],
+  "specs": [
+   [
+    "LEDs",
+    "8 × 8, red"
+   ],
+   [
+    "Driver",
+    "MAX7219"
+   ],
+   [
+    "Supply",
+    "5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "ir-obstacle-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:irobstacle",
+  "price": 70,
+  "compare": 0,
+  "stock": "order",
+  "name": "IR Obstacle Avoidance Sensor (FC-51)",
+  "short": "Detects objects a few centimetres away — the simplest robot bumper.",
+  "tags": "ir obstacle sensor fc-51 avoidance",
+  "bn": "IR Obstacle Avoidance Sensor (FC-51) — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "An IR LED and receiver with an LM393 comparator give a clean digital output when something is in front. Set the detection distance with the knob."
+  ],
+  "feats": [
+   "Digital output",
+   "Adjustable range (about 2–30 cm)",
+   "Indicator LED"
+  ],
+  "specs": [
+   [
+    "Output",
+    "Digital"
+   ],
+   [
+    "Range",
+    "About 2–30 cm (surface dependent)"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "dht11-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:dht11",
+  "price": 130,
+  "compare": 0,
+  "stock": "order",
+  "name": "DHT11 Temperature & Humidity Sensor",
+  "short": "Basic temperature and humidity readings on a single data pin.",
+  "tags": "dht11 temperature humidity sensor",
+  "bn": "DHT11 Temperature & Humidity Sensor — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "The DHT11 reports temperature and relative humidity over one data wire. Ideal for weather stations, agriculture rovers and room monitors. Use the DHT library."
+  ],
+  "feats": [
+   "Temperature and humidity",
+   "Single-wire digital output",
+   "Low cost"
+  ],
+  "specs": [
+   [
+    "Temperature",
+    "0–50 °C (±2 °C)"
+   ],
+   [
+    "Humidity",
+    "20–90 % RH (±5 %)"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [
+   [
+    "Sensor only",
+    ""
+   ],
+   [
+    "Module (3-pin)",
+    ""
+   ]
+  ],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "dht22-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:dht22",
+  "price": 390,
+  "compare": 0,
+  "stock": "order",
+  "name": "DHT22 (AM2302) Temperature & Humidity Sensor",
+  "short": "The more accurate upgrade to the DHT11, with a wider range.",
+  "tags": "dht22 am2302 temperature humidity sensor",
+  "bn": "DHT22 (AM2302) Temperature & Humidity Sensor — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "The DHT22 gives more accurate readings and a wider range than the DHT11, with the same simple one-wire interface and library."
+  ],
+  "feats": [
+   "±0.5 °C, ±2 % RH typical",
+   "−40 to 80 °C",
+   "Same DHT library"
+  ],
+  "specs": [
+   [
+    "Temperature",
+    "−40–80 °C (±0.5 °C)"
+   ],
+   [
+    "Humidity",
+    "0–100 % RH (±2 %)"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "mpu6050-gy521",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:mpu6050",
+  "price": 230,
+  "compare": 0,
+  "stock": "order",
+  "name": "MPU6050 Gyroscope + Accelerometer (GY-521)",
+  "short": "6-axis motion sensor for self-balancing robots, drones and gesture control.",
+  "tags": "mpu6050 gy-521 gyroscope accelerometer imu",
+  "bn": "MPU6050 Gyroscope + Accelerometer (GY-521) — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "Combines a 3-axis gyroscope and a 3-axis accelerometer on one I2C board. The go-to sensor for balancing robots and measuring tilt."
+  ],
+  "feats": [
+   "3-axis gyro + 3-axis accelerometer",
+   "I2C interface",
+   "On-board regulator"
+  ],
+  "specs": [
+   [
+    "Axes",
+    "6 (gyro + accel)"
+   ],
+   [
+    "Interface",
+    "I2C"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "soil-moisture-capacitive",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:soil",
+  "price": 140,
+  "compare": 0,
+  "stock": "order",
+  "name": "Capacitive Soil Moisture Sensor v1.2",
+  "short": "Corrosion-resistant soil sensor that lasts much longer than the fork type.",
+  "tags": "soil moisture sensor capacitive agriculture",
+  "bn": "Capacitive Soil Moisture Sensor v1.2 — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "Measures soil moisture by capacitance, so there's no exposed metal to corrode. Gives an analog output — perfect for plant watering systems and agri robots."
+  ],
+  "feats": [
+   "Analog output",
+   "No exposed electrodes, resists corrosion",
+   "3.3–5.5 V"
+  ],
+  "specs": [
+   [
+    "Output",
+    "Analog"
+   ],
+   [
+    "Supply",
+    "3.3–5.5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "water-level-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:waterlevel",
+  "price": 60,
+  "compare": 0,
+  "stock": "order",
+  "name": "Water Level / Rain Drop Depth Sensor",
+  "short": "Simple analog sensor for water level and leak detection.",
+  "tags": "water level sensor tank",
+  "bn": "Water Level / Rain Drop Depth Sensor — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "Exposed traces read higher the more they're covered in water. Great for learning and simple tank or leak alarms."
+  ],
+  "feats": [
+   "Analog output",
+   "Low cost"
+  ],
+  "specs": [
+   [
+    "Output",
+    "Analog"
+   ],
+   [
+    "Supply",
+    "3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "pir-hc-sr501",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:pir",
+  "price": 140,
+  "compare": 0,
+  "stock": "order",
+  "name": "PIR Motion Sensor (HC-SR501)",
+  "short": "Detects people moving up to about 7 m away — for alarms and automatic lights.",
+  "tags": "pir motion sensor hc-sr501",
+  "bn": "PIR Motion Sensor (HC-SR501) — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "A passive infrared sensor with adjustable sensitivity and hold time. The output goes HIGH when it sees motion."
+  ],
+  "feats": [
+   "Digital output",
+   "Adjustable range and delay",
+   "Wide-angle lens"
+  ],
+  "specs": [
+   [
+    "Range",
+    "Up to about 7 m"
+   ],
+   [
+    "Output",
+    "Digital (3.3 V high)"
+   ],
+   [
+    "Supply",
+    "5–20 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "ldr-light-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:ldr",
+  "price": 60,
+  "compare": 0,
+  "stock": "order",
+  "name": "LDR Light Sensor Module",
+  "short": "Measures light level; digital and analog outputs.",
+  "tags": "ldr light sensor photoresistor",
+  "bn": "LDR Light Sensor Module — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "A light-dependent resistor with a comparator. Use the analog output to read brightness or the digital output for a simple dark/light switch."
+  ],
+  "feats": [
+   "Analog + digital outputs",
+   "Adjustable threshold"
+  ],
+  "specs": [
+   [
+    "Outputs",
+    "AO + DO"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "mq2-gas-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:mq2",
+  "price": 160,
+  "compare": 0,
+  "stock": "order",
+  "name": "MQ-2 Gas & Smoke Sensor",
+  "short": "Detects LPG, smoke and other combustible gases.",
+  "tags": "mq2 gas smoke sensor lpg",
+  "bn": "MQ-2 Gas & Smoke Sensor — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "The MQ-2 senses flammable gas and smoke. It needs a short warm-up after power-on; use the analog output for levels or the digital output for an alarm."
+  ],
+  "feats": [
+   "Analog + digital outputs",
+   "Adjustable alarm threshold"
+  ],
+  "specs": [
+   [
+    "Detects",
+    "LPG, smoke, propane, hydrogen"
+   ],
+   [
+    "Supply",
+    "5 V"
+   ],
+   [
+    "Warm-up",
+    "About 20 s+"
+   ]
+  ],
+  "faq": [
+   [
+    "Is it a certified gas alarm?",
+    "No — it's for learning and projects, not a certified safety device."
+   ]
+  ],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "rain-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:rain",
+  "price": 100,
+  "compare": 0,
+  "stock": "order",
+  "name": "Rain Sensor Module",
+  "short": "Rain plate + control board for weather stations and automatic covers.",
+  "tags": "rain sensor module weather",
+  "bn": "Rain Sensor Module — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "Water drops on the plate change its resistance; the control board gives analog and digital outputs with an adjustable threshold."
+  ],
+  "feats": [
+   "Analog + digital outputs",
+   "Separate rain plate"
+  ],
+  "specs": [
+   [
+    "Outputs",
+    "AO + DO"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "sound-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:sound",
+  "price": 90,
+  "compare": 0,
+  "stock": "order",
+  "name": "Sound Sensor Module (Microphone)",
+  "short": "Detects claps and noise levels.",
+  "tags": "sound sensor microphone clap",
+  "bn": "Sound Sensor Module (Microphone) — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "An electret microphone with an amplifier and comparator. Use it for clap switches or to react to loud sounds."
+  ],
+  "feats": [
+   "Analog + digital outputs",
+   "Adjustable sensitivity"
+  ],
+  "specs": [
+   [
+    "Outputs",
+    "AO + DO"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "flame-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:flame",
+  "price": 70,
+  "compare": 0,
+  "stock": "order",
+  "name": "Flame Sensor Module (IR)",
+  "short": "Detects the infrared light from a flame — for fire-fighting robots.",
+  "tags": "flame sensor fire fighting robot",
+  "bn": "Flame Sensor Module (IR) — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "An IR receiver tuned to flame light. Popular in fire-fighting robot competitions."
+  ],
+  "feats": [
+   "Analog + digital outputs",
+   "Adjustable sensitivity"
+  ],
+  "specs": [
+   [
+    "Outputs",
+    "AO + DO"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "ds18b20-waterproof",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:ds18b20",
+  "price": 170,
+  "compare": 0,
+  "stock": "order",
+  "name": "DS18B20 Waterproof Temperature Probe",
+  "short": "Accurate digital temperature in water, soil or outdoors.",
+  "tags": "ds18b20 waterproof temperature probe",
+  "bn": "DS18B20 Waterproof Temperature Probe — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "A sealed stainless-steel probe on a 1 m cable. Several sensors can share one data pin. Needs a 4.7 kΩ pull-up resistor."
+  ],
+  "feats": [
+   "−55 to 125 °C",
+   "Waterproof steel probe",
+   "1-Wire bus"
+  ],
+  "specs": [
+   [
+    "Range",
+    "−55–125 °C"
+   ],
+   [
+    "Accuracy",
+    "±0.5 °C (−10 to 85 °C)"
+   ],
+   [
+    "Cable",
+    "About 1 m"
+   ],
+   [
+    "Supply",
+    "3–5.5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "jsn-sr04t-waterproof",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:jsn",
+  "price": 650,
+  "compare": 0,
+  "stock": "order",
+  "name": "JSN-SR04T Waterproof Ultrasonic Sensor",
+  "short": "Weather-proof distance sensor for outdoor robots and tanks.",
+  "tags": "jsn-sr04t waterproof ultrasonic sensor",
+  "bn": "JSN-SR04T Waterproof Ultrasonic Sensor — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "A sealed ultrasonic transducer on a cable with a separate control board. Works like the HC-SR04, but outdoors."
+  ],
+  "feats": [
+   "Waterproof probe",
+   "Trig/Echo interface",
+   "About 25–450 cm"
+  ],
+  "specs": [
+   [
+    "Range",
+    "About 25–450 cm"
+   ],
+   [
+    "Interface",
+    "Trig / Echo"
+   ],
+   [
+    "Supply",
+    "5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "vl53l0x-tof",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:vl53",
+  "price": 450,
+  "compare": 0,
+  "stock": "order",
+  "name": "VL53L0X Laser Distance Sensor (ToF)",
+  "short": "Precise laser distance up to about 2 m on I2C.",
+  "tags": "vl53l0x tof laser distance sensor",
+  "bn": "VL53L0X Laser Distance Sensor (ToF) — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "Measures distance by timing a laser pulse. Much narrower beam than ultrasonic — great for maze robots and mini sumo."
+  ],
+  "feats": [
+   "Time-of-flight laser",
+   "I2C",
+   "Up to about 2 m"
+  ],
+  "specs": [
+   [
+    "Range",
+    "Up to about 2 m"
+   ],
+   [
+    "Interface",
+    "I2C"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "bmp280-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:bmp280",
+  "price": 190,
+  "compare": 0,
+  "stock": "order",
+  "name": "BMP280 Pressure & Temperature Sensor",
+  "short": "Barometric pressure and altitude for weather stations and drones.",
+  "tags": "bmp280 pressure altitude sensor",
+  "bn": "BMP280 Pressure & Temperature Sensor — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "Measures air pressure and temperature; calculate altitude from the pressure. I2C or SPI."
+  ],
+  "feats": [
+   "Pressure + temperature",
+   "I2C / SPI"
+  ],
+  "specs": [
+   [
+    "Pressure",
+    "300–1100 hPa"
+   ],
+   [
+    "Interface",
+    "I2C / SPI"
+   ],
+   [
+    "Supply",
+    "3.3 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "tcs3200-color-sensor",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:tcs3200",
+  "price": 380,
+  "compare": 0,
+  "stock": "order",
+  "name": "TCS3200 Color Sensor Module",
+  "short": "Recognise colours for sorting machines and colour-following robots.",
+  "tags": "tcs3200 color sensor rgb",
+  "bn": "TCS3200 Color Sensor Module — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "Measures red, green and blue light with four white LEDs for even lighting. Outputs a frequency proportional to colour intensity."
+  ],
+  "feats": [
+   "RGB detection",
+   "4 white LEDs",
+   "Frequency output"
+  ],
+  "specs": [
+   [
+    "Output",
+    "Frequency"
+   ],
+   [
+    "Supply",
+    "3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "hx711-load-cell",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:hx711",
+  "price": 420,
+  "compare": 0,
+  "stock": "order",
+  "name": "Load Cell 5 kg + HX711 Amplifier",
+  "short": "Build a digital scale or measure force.",
+  "tags": "load cell hx711 weight scale",
+  "bn": "Load Cell 5 kg + HX711 Amplifier — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "A 5 kg bar load cell with the HX711 24-bit amplifier board. Calibrate once with a known weight and read grams with the HX711 library."
+  ],
+  "feats": [
+   "5 kg load cell",
+   "24-bit HX711 ADC",
+   "Library support"
+  ],
+  "specs": [
+   [
+    "Capacity",
+    "5 kg"
+   ],
+   [
+    "ADC",
+    "HX711, 24-bit"
+   ],
+   [
+    "Supply",
+    "2.7–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [
+   [
+    "5 kg",
+    ""
+   ],
+   [
+    "10 kg",
+    ""
+   ],
+   [
+    "20 kg",
+    ""
+   ]
+  ],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "hall-sensor-module",
+  "brand": "xeno",
+  "cat": "Sensors",
+  "art": "sensor:hall",
+  "price": 70,
+  "compare": 0,
+  "stock": "order",
+  "name": "Hall Effect Magnetic Sensor Module",
+  "short": "Detects a magnet — for wheel speed, door switches and counters.",
+  "tags": "hall sensor magnetic module",
+  "bn": "Hall Effect Magnetic Sensor Module — রোবট ও IoT প্রজেক্টের জন্য নির্ভরযোগ্য সেন্সর।",
+  "desc": [
+   "A Hall effect sensor with a comparator; the output switches when a magnet comes close."
+  ],
+  "feats": [
+   "Digital output",
+   "Indicator LED"
+  ],
+  "specs": [
+   [
+    "Output",
+    "Digital"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "n20-gear-motor",
+  "brand": "xeno",
+  "cat": "Motors",
+  "art": "motor2:n20",
+  "price": 450,
+  "compare": 0,
+  "stock": "order",
+  "name": "N20 Micro Metal Gear Motor (6V)",
+  "short": "Tiny, strong metal gear motor for mini robots and line followers.",
+  "tags": "n20 micro metal gear motor mini robot",
+  "bn": "N20 Micro Metal Gear Motor (6V) — রোবট, গাড়ি ও মেকানিজম চালানোর জন্য মোটর।",
+  "desc": [
+   "A 12 mm N20 motor with an all-metal gearbox. Pick the speed: high RPM for fast line followers, low RPM for more torque."
+  ],
+  "feats": [
+   "Metal gearbox",
+   "3 mm D-shaft",
+   "Choice of speeds"
+  ],
+  "specs": [
+   [
+    "Voltage",
+    "6 V (works 3–6 V)"
+   ],
+   [
+    "Shaft",
+    "3 mm D"
+   ],
+   [
+    "Size",
+    "12 × 10 × 24 mm (+ shaft)"
+   ]
+  ],
+  "faq": [],
+  "variants": [
+   [
+    "100 RPM",
+    ""
+   ],
+   [
+    "300 RPM",
+    ""
+   ],
+   [
+    "600 RPM",
+    ""
+   ],
+   [
+    "1000 RPM",
+    ""
+   ]
+  ],
+  "fbt": [
+   "n20-wheel"
+  ],
+  "images": []
+ },
+ {
+  "id": "n20-encoder-motor",
+  "brand": "xeno",
+  "cat": "Motors",
+  "art": "motor2:n20enc",
+  "price": 750,
+  "compare": 0,
+  "stock": "order",
+  "name": "N20 Gear Motor with Hall Encoder (6V)",
+  "short": "Know exactly how far each wheel has turned — for precise robots.",
+  "tags": "n20 encoder motor hall pid",
+  "bn": "N20 Gear Motor with Hall Encoder (6V) — রোবট, গাড়ি ও মেকানিজম চালানোর জন্য মোটর।",
+  "desc": [
+   "An N20 metal gear motor with a magnetic Hall encoder on the back. Count pulses to measure speed and distance for PID control."
+  ],
+  "feats": [
+   "Hall encoder, 2 channels",
+   "Metal gearbox",
+   "6-pin connector"
+  ],
+  "specs": [
+   [
+    "Voltage",
+    "6 V"
+   ],
+   [
+    "Encoder",
+    "Hall, A/B channels"
+   ]
+  ],
+  "faq": [],
+  "variants": [
+   [
+    "300 RPM",
+    ""
+   ],
+   [
+    "600 RPM",
+    ""
+   ]
+  ],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "tt-gear-motor",
+  "brand": "xeno",
+  "cat": "Motors",
+  "art": "motor2:tt",
+  "price": 80,
+  "compare": 0,
+  "stock": "order",
+  "name": "TT Gear Motor (Yellow, 3–6V, Dual Shaft)",
+  "short": "The classic yellow motor for 2WD/4WD robot cars.",
+  "tags": "tt gear motor yellow bo motor robot car",
+  "bn": "TT Gear Motor (Yellow, 3–6V, Dual Shaft) — রোবট, গাড়ি ও মেকানিজম চালানোর জন্য মোটর।",
+  "desc": [
+   "A plastic gearbox motor with shafts on both sides, used in most beginner robot car kits. Pairs with the 65 mm wheel."
+  ],
+  "feats": [
+   "3–6 V, about 1:48 gearbox",
+   "Dual shaft",
+   "Fits 65 mm wheels"
+  ],
+  "specs": [
+   [
+    "Voltage",
+    "3–6 V"
+   ],
+   [
+    "Gear ratio",
+    "About 1:48"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [
+   "wheel-65mm"
+  ],
+  "images": []
+ },
+ {
+  "id": "sg90-servo",
+  "brand": "xeno",
+  "cat": "Motors",
+  "art": "motor2:sg90",
+  "price": 170,
+  "compare": 0,
+  "stock": "order",
+  "name": "SG90 Micro Servo (9g)",
+  "short": "Small servo for arms, pan-tilt and steering.",
+  "tags": "sg90 micro servo 9g",
+  "bn": "SG90 Micro Servo (9g) — রোবট, গাড়ি ও মেকানিজম চালানোর জন্য মোটর।",
+  "desc": [
+   "A 9 g plastic-gear servo that turns about 180°. Control it with one PWM pin and the Servo library."
+  ],
+  "feats": [
+   "About 180° rotation",
+   "1.8 kg·cm at 4.8 V",
+   "Horns and screws included"
+  ],
+  "specs": [
+   [
+    "Torque",
+    "About 1.8 kg·cm"
+   ],
+   [
+    "Voltage",
+    "4.8–6 V"
+   ],
+   [
+    "Weight",
+    "9 g"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "mg996r-servo",
+  "brand": "xeno",
+  "cat": "Motors",
+  "art": "motor2:mg996r",
+  "price": 480,
+  "compare": 0,
+  "stock": "order",
+  "name": "MG996R Metal Gear Servo",
+  "short": "High-torque metal gear servo for robot arms and legs.",
+  "tags": "mg996r metal gear servo high torque",
+  "bn": "MG996R Metal Gear Servo — রোবট, গাড়ি ও মেকানিজম চালানোর জন্য মোটর।",
+  "desc": [
+   "A standard-size servo with metal gears and much more torque than an SG90. Power it from a separate 5–6 V supply, not the Arduino's 5 V pin."
+  ],
+  "feats": [
+   "Metal gears",
+   "About 9–11 kg·cm",
+   "Standard size"
+  ],
+  "specs": [
+   [
+    "Torque",
+    "About 9.4 kg·cm (4.8 V)"
+   ],
+   [
+    "Voltage",
+    "4.8–6.6 V"
+   ],
+   [
+    "Rotation",
+    "About 180°"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "stepper-28byj48-uln2003",
+  "brand": "xeno",
+  "cat": "Motors",
+  "art": "motor2:28byj",
+  "price": 260,
+  "compare": 0,
+  "stock": "order",
+  "name": "28BYJ-48 Stepper Motor + ULN2003 Driver",
+  "short": "Cheap, precise stepper motor kit for learning and small mechanisms.",
+  "tags": "28byj-48 stepper motor uln2003",
+  "bn": "28BYJ-48 Stepper Motor + ULN2003 Driver — রোবট, গাড়ি ও মেকানিজম চালানোর জন্য মোটর।",
+  "desc": [
+   "A 5 V geared stepper motor with its ULN2003 driver board. Accurate positioning without feedback — clocks, blinds, small turntables."
+  ],
+  "feats": [
+   "5 V geared stepper",
+   "ULN2003 driver with LEDs",
+   "Works with the Stepper library"
+  ],
+  "specs": [
+   [
+    "Voltage",
+    "5 V"
+   ],
+   [
+    "Steps",
+    "About 2048 per revolution (full-step)"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "nema17-stepper",
+  "brand": "xeno",
+  "cat": "Motors",
+  "art": "motor2:nema17",
+  "price": 1150,
+  "compare": 0,
+  "stock": "order",
+  "name": "NEMA 17 Stepper Motor",
+  "short": "The standard stepper for 3D printers, CNC and camera sliders.",
+  "tags": "nema 17 stepper motor 3d printer cnc",
+  "bn": "NEMA 17 Stepper Motor — রোবট, গাড়ি ও মেকানিজম চালানোর জন্য মোটর।",
+  "desc": [
+   "A 1.8° bipolar stepper motor. Drive it with an A4988 or DRV8825 driver."
+  ],
+  "feats": [
+   "1.8° step (200 steps/rev)",
+   "Bipolar, 4 wires",
+   "5 mm shaft"
+  ],
+  "specs": [
+   [
+    "Step angle",
+    "1.8°"
+   ],
+   [
+    "Frame",
+    "42 × 42 mm"
+   ],
+   [
+    "Shaft",
+    "5 mm"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [
+   "a4988-driver"
+  ],
+  "images": []
+ },
+ {
+  "id": "dc-motor-130",
+  "brand": "xeno",
+  "cat": "Motors",
+  "art": "motor2:m130",
+  "price": 50,
+  "compare": 0,
+  "stock": "order",
+  "name": "130 DC Motor (3–6V)",
+  "short": "Small hobby motor for fans, boats and science projects.",
+  "tags": "130 dc motor hobby",
+  "bn": "130 DC Motor (3–6V) — রোবট, গাড়ি ও মেকানিজম চালানোর জন্য মোটর।",
+  "desc": [
+   "A simple brushed DC motor that spins fast with no gearbox. Great for fans and science projects."
+  ],
+  "feats": [
+   "3–6 V",
+   "High speed, no gearbox"
+  ],
+  "specs": [
+   [
+    "Voltage",
+    "3–6 V"
+   ],
+   [
+    "Shaft",
+    "2 mm"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "l298n-driver",
+  "brand": "xeno",
+  "cat": "Motor Drivers",
+  "art": "driver:l298n",
+  "price": 220,
+  "compare": 0,
+  "stock": "order",
+  "name": "L298N Dual Motor Driver Module",
+  "short": "Robust driver for two DC motors or one stepper, with a big heatsink.",
+  "tags": "l298n motor driver dual h bridge",
+  "bn": "L298N Dual Motor Driver Module — মাইক্রোকন্ট্রোলার দিয়ে মোটর নিয়ন্ত্রণের জন্য ড্রাইভার।",
+  "desc": [
+   "The classic dual H-bridge for robot cars. Handles up to about 2 A per channel and has an on-board 5 V regulator. It drops about 2 V, so for small robots a TB6612FNG is more efficient."
+  ],
+  "feats": [
+   "2 DC motors or 1 stepper",
+   "Up to 2 A per channel",
+   "On-board 5 V regulator"
+  ],
+  "specs": [
+   [
+    "Motor voltage",
+    "5–35 V"
+   ],
+   [
+    "Current",
+    "Up to 2 A per channel"
+   ],
+   [
+    "Logic",
+    "5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "l293d-motor-shield",
+  "brand": "xeno",
+  "cat": "Motor Drivers",
+  "art": "driver:l293d",
+  "price": 320,
+  "compare": 0,
+  "stock": "order",
+  "name": "L293D Motor Driver Shield for Arduino Uno",
+  "short": "Plug-on shield for 4 DC motors, 2 steppers and 2 servos.",
+  "tags": "l293d motor shield arduino uno",
+  "bn": "L293D Motor Driver Shield for Arduino Uno — মাইক্রোকন্ট্রোলার দিয়ে মোটর নিয়ন্ত্রণের জন্য ড্রাইভার।",
+  "desc": [
+   "Stacks on an Arduino Uno and drives up to 4 small DC motors. Use the AFMotor library."
+  ],
+  "feats": [
+   "4 DC motors or 2 steppers",
+   "2 servo headers",
+   "Stacks on Uno/Mega"
+  ],
+  "specs": [
+   [
+    "Driver ICs",
+    "2 × L293D + 74HC595"
+   ],
+   [
+    "Current",
+    "About 0.6 A per channel"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "drv8833-driver",
+  "brand": "xeno",
+  "cat": "Motor Drivers",
+  "art": "driver:drv8833",
+  "price": 130,
+  "compare": 0,
+  "stock": "order",
+  "name": "DRV8833 Dual Motor Driver",
+  "short": "Tiny, efficient driver for N20 and TT motors on 3–10 V.",
+  "tags": "drv8833 motor driver",
+  "bn": "DRV8833 Dual Motor Driver — মাইক্রোকন্ট্রোলার দিয়ে মোটর নিয়ন্ত্রণের জন্য ড্রাইভার।",
+  "desc": [
+   "A small MOSFET dual H-bridge that wastes very little power. Great for battery robots with N20 motors."
+  ],
+  "feats": [
+   "2 DC motors",
+   "2.7–10.8 V",
+   "Low voltage drop"
+  ],
+  "specs": [
+   [
+    "Motor voltage",
+    "2.7–10.8 V"
+   ],
+   [
+    "Current",
+    "About 1.2 A per channel"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "a4988-driver",
+  "brand": "xeno",
+  "cat": "Motor Drivers",
+  "art": "driver:a4988",
+  "price": 160,
+  "compare": 0,
+  "stock": "order",
+  "name": "A4988 Stepper Motor Driver",
+  "short": "Microstepping driver for NEMA 17 steppers.",
+  "tags": "a4988 stepper driver",
+  "bn": "A4988 Stepper Motor Driver — মাইক্রোকন্ট্রোলার দিয়ে মোটর নিয়ন্ত্রণের জন্য ড্রাইভার।",
+  "desc": [
+   "Drives one bipolar stepper with up to 1/16 microstepping. Set the current with the trimpot; add a heatsink for higher currents."
+  ],
+  "feats": [
+   "Up to 1/16 microstepping",
+   "Adjustable current limit",
+   "STEP/DIR control"
+  ],
+  "specs": [
+   [
+    "Motor voltage",
+    "8–35 V"
+   ],
+   [
+    "Current",
+    "Up to about 1 A (2 A with cooling)"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "drv8825-driver",
+  "brand": "xeno",
+  "cat": "Motor Drivers",
+  "art": "driver:drv8825",
+  "price": 260,
+  "compare": 0,
+  "stock": "order",
+  "name": "DRV8825 Stepper Motor Driver",
+  "short": "Higher-current stepper driver with 1/32 microstepping.",
+  "tags": "drv8825 stepper driver",
+  "bn": "DRV8825 Stepper Motor Driver — মাইক্রোকন্ট্রোলার দিয়ে মোটর নিয়ন্ত্রণের জন্য ড্রাইভার।",
+  "desc": [
+   "A drop-in upgrade for the A4988 with higher current and finer microstepping."
+  ],
+  "feats": [
+   "Up to 1/32 microstepping",
+   "Adjustable current",
+   "STEP/DIR control"
+  ],
+  "specs": [
+   [
+    "Motor voltage",
+    "8.2–45 V"
+   ],
+   [
+    "Current",
+    "Up to about 1.5 A (2.2 A with cooling)"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "bts7960-driver",
+  "brand": "xeno",
+  "cat": "Motor Drivers",
+  "art": "driver:bts7960",
+  "price": 680,
+  "compare": 0,
+  "stock": "order",
+  "name": "BTS7960 43A High-Power Motor Driver",
+  "short": "For big motors: robot lawnmowers, power wheels and heavy rovers.",
+  "tags": "bts7960 43a high power motor driver",
+  "bn": "BTS7960 43A High-Power Motor Driver — মাইক্রোকন্ট্রোলার দিয়ে মোটর নিয়ন্ত্রণের জন্য ড্রাইভার।",
+  "desc": [
+   "A single-channel H-bridge that handles high currents with a large heatsink. Use two for a two-motor robot."
+  ],
+  "feats": [
+   "High current H-bridge",
+   "Large heatsink",
+   "PWM speed control"
+  ],
+  "specs": [
+   [
+    "Motor voltage",
+    "6–27 V"
+   ],
+   [
+    "Current",
+    "Up to 43 A peak"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "mx1508-driver",
+  "brand": "xeno",
+  "cat": "Motor Drivers",
+  "art": "driver:mx1508",
+  "price": 100,
+  "compare": 0,
+  "stock": "order",
+  "name": "MX1508 Mini Dual Motor Driver",
+  "short": "The smallest, cheapest way to drive two small DC motors.",
+  "tags": "mx1508 mini motor driver",
+  "bn": "MX1508 Mini Dual Motor Driver — মাইক্রোকন্ট্রোলার দিয়ে মোটর নিয়ন্ত্রণের জন্য ড্রাইভার।",
+  "desc": [
+   "A tiny dual H-bridge for small toy motors and TT motors on 2–10 V."
+  ],
+  "feats": [
+   "2 DC motors",
+   "2–10 V",
+   "Very small"
+  ],
+  "specs": [
+   [
+    "Motor voltage",
+    "2–10 V"
+   ],
+   [
+    "Current",
+    "About 1.5 A per channel"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "relay-module-1ch",
+  "brand": "xeno",
+  "cat": "Modules",
+  "art": "module:relay1",
+  "price": 100,
+  "compare": 0,
+  "stock": "order",
+  "name": "1-Channel 5V Relay Module",
+  "short": "Switch a lamp or fan safely from an Arduino or ESP.",
+  "tags": "relay module 1 channel 5v",
+  "bn": "1-Channel 5V Relay Module — প্রজেক্টে নতুন ফিচার যোগ করার জন্য রেডি মডিউল।",
+  "desc": [
+   "A 5 V relay with a driver transistor and LED. Contacts are rated for mains loads — wire them only if you know how, and keep them insulated."
+  ],
+  "feats": [
+   "5 V coil, 3.3/5 V input",
+   "NO and NC contacts",
+   "Status LED"
+  ],
+  "specs": [
+   [
+    "Coil",
+    "5 V"
+   ],
+   [
+    "Contacts",
+    "10 A 250 V AC / 30 V DC (rating)"
+   ]
+  ],
+  "faq": [
+   [
+    "Is it safe for 220 V?",
+    "The contacts are rated for it, but mains wiring is dangerous. Insulate everything and ask an electrician if unsure."
+   ]
+  ],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "relay-module-4ch",
+  "brand": "xeno",
+  "cat": "Modules",
+  "art": "module:relay4",
+  "price": 320,
+  "compare": 0,
+  "stock": "order",
+  "name": "4-Channel 5V Relay Module (Optocoupled)",
+  "short": "Control four appliances — the heart of home automation projects.",
+  "tags": "relay module 4 channel home automation",
+  "bn": "4-Channel 5V Relay Module (Optocoupled) — প্রজেক্টে নতুন ফিচার যোগ করার জন্য রেডি মডিউল।",
+  "desc": [
+   "Four optocoupler-isolated relays on one board. Ideal with an ESP8266/ESP32 for Wi-Fi switches."
+  ],
+  "feats": [
+   "4 relays with optocouplers",
+   "LED per channel"
+  ],
+  "specs": [
+   [
+    "Coil",
+    "5 V"
+   ],
+   [
+    "Contacts",
+    "10 A 250 V AC (rating)"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "hc05-bluetooth",
+  "brand": "xeno",
+  "cat": "Modules",
+  "art": "module:hc05",
+  "price": 390,
+  "compare": 0,
+  "stock": "order",
+  "name": "HC-05 Bluetooth Module",
+  "short": "Control your robot from an Android phone over Bluetooth.",
+  "tags": "hc-05 bluetooth module android robot",
+  "bn": "HC-05 Bluetooth Module — প্রজেক্টে নতুন ফিচার যোগ করার জন্য রেডি মডিউল।",
+  "desc": [
+   "A classic Bluetooth serial module. Pair with your phone and send commands to an Arduino over RX/TX."
+  ],
+  "feats": [
+   "Bluetooth 2.0 serial",
+   "Master/slave modes",
+   "5 V tolerant power"
+  ],
+  "specs": [
+   [
+    "Interface",
+    "UART"
+   ],
+   [
+    "Supply",
+    "3.6–6 V"
+   ],
+   [
+    "Logic",
+    "3.3 V (use a divider on RX)"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "nrf24l01",
+  "brand": "xeno",
+  "cat": "Modules",
+  "art": "module:nrf24",
+  "price": 190,
+  "compare": 0,
+  "stock": "order",
+  "name": "nRF24L01 2.4GHz Wireless Module",
+  "short": "Long-range radio link between two Arduinos — for remotes and telemetry.",
+  "tags": "nrf24l01 wireless radio 2.4ghz",
+  "bn": "nRF24L01 2.4GHz Wireless Module — প্রজেক্টে নতুন ফিচার যোগ করার জন্য রেডি মডিউল।",
+  "desc": [
+   "A low-power 2.4 GHz transceiver on SPI. Use the RF24 library to send data between boards."
+  ],
+  "feats": [
+   "2.4 GHz, SPI",
+   "Up to 2 Mbps",
+   "Low power"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "1.9–3.6 V (not 5 V!)"
+   ],
+   [
+    "Interface",
+    "SPI"
+   ]
+  ],
+  "faq": [
+   [
+    "Why is it unreliable?",
+    "Add a 10–100 µF capacitor across VCC and GND, and power it from a clean 3.3 V supply."
+   ]
+  ],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "rfid-rc522",
+  "brand": "xeno",
+  "cat": "Modules",
+  "art": "module:rc522",
+  "price": 270,
+  "compare": 0,
+  "stock": "order",
+  "name": "RFID RC522 Reader Kit (13.56 MHz)",
+  "short": "Read cards and key tags for attendance and door locks.",
+  "tags": "rfid rc522 reader card attendance",
+  "bn": "RFID RC522 Reader Kit (13.56 MHz) — প্রজেক্টে নতুন ফিচার যোগ করার জন্য রেডি মডিউল।",
+  "desc": [
+   "Reads 13.56 MHz MIFARE cards and tags over SPI. Comes with a card and a key fob."
+  ],
+  "feats": [
+   "13.56 MHz MIFARE",
+   "SPI interface",
+   "Card + key tag included"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "3.3 V"
+   ],
+   [
+    "Interface",
+    "SPI"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "rtc-ds3231",
+  "brand": "xeno",
+  "cat": "Modules",
+  "art": "module:rtc",
+  "price": 230,
+  "compare": 0,
+  "stock": "order",
+  "name": "DS3231 Real-Time Clock Module",
+  "short": "Keeps accurate time even when the power is off.",
+  "tags": "ds3231 rtc real time clock",
+  "bn": "DS3231 Real-Time Clock Module — প্রজেক্টে নতুন ফিচার যোগ করার জন্য রেডি মডিউল।",
+  "desc": [
+   "A temperature-compensated RTC on I2C with a coin-cell holder. Much more accurate than the DS1307."
+  ],
+  "feats": [
+   "High accuracy (TCXO)",
+   "I2C",
+   "Battery backup"
+  ],
+  "specs": [
+   [
+    "Interface",
+    "I2C"
+   ],
+   [
+    "Supply",
+    "3.3–5 V"
+   ],
+   [
+    "Battery",
+    "CR2032 / LIR2032 (not always included)"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "microsd-module",
+  "brand": "xeno",
+  "cat": "Modules",
+  "art": "module:sd",
+  "price": 100,
+  "compare": 0,
+  "stock": "order",
+  "name": "MicroSD Card Module (SPI)",
+  "short": "Log sensor data to a microSD card.",
+  "tags": "micro sd card module data logger",
+  "bn": "MicroSD Card Module (SPI) — প্রজেক্টে নতুন ফিচার যোগ করার জন্য রেডি মডিউল।",
+  "desc": [
+   "A microSD socket with a level shifter and regulator, so it works with 5 V Arduinos. Use the SD library."
+  ],
+  "feats": [
+   "SPI interface",
+   "5 V compatible"
+  ],
+  "specs": [
+   [
+    "Interface",
+    "SPI"
+   ],
+   [
+    "Supply",
+    "4.5–5.5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "pca9685-servo-driver",
+  "brand": "xeno",
+  "cat": "Modules",
+  "art": "module:pca9685",
+  "price": 390,
+  "compare": 0,
+  "stock": "order",
+  "name": "PCA9685 16-Channel Servo Driver",
+  "short": "Drive 16 servos from two I2C pins — for robot arms and hexapods.",
+  "tags": "pca9685 16 channel servo driver i2c",
+  "bn": "PCA9685 16-Channel Servo Driver — প্রজেক্টে নতুন ফিচার যোগ করার জন্য রেডি মডিউল।",
+  "desc": [
+   "A 12-bit PWM driver for up to 16 servos or LEDs. Power the servos from the separate terminal."
+  ],
+  "feats": [
+   "16 PWM channels",
+   "I2C, chainable",
+   "Separate servo power input"
+  ],
+  "specs": [
+   [
+    "Channels",
+    "16"
+   ],
+   [
+    "Interface",
+    "I2C"
+   ],
+   [
+    "Resolution",
+    "12-bit"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "buzzer-module",
+  "brand": "xeno",
+  "cat": "Modules",
+  "art": "module:buzzer",
+  "price": 50,
+  "compare": 0,
+  "stock": "order",
+  "name": "Active Buzzer Module (5V)",
+  "short": "Beeps for alarms and feedback — just switch it on.",
+  "tags": "buzzer module active beep",
+  "bn": "Active Buzzer Module (5V) — প্রজেক্টে নতুন ফিচার যোগ করার জন্য রেডি মডিউল।",
+  "desc": [
+   "An active buzzer makes a tone when powered; drive it from any digital pin."
+  ],
+  "feats": [
+   "Active buzzer",
+   "3-pin module"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "3.3–5 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "lm2596-buck",
+  "brand": "xeno",
+  "cat": "Power",
+  "art": "module:lm2596",
+  "price": 130,
+  "compare": 0,
+  "stock": "order",
+  "name": "LM2596 DC-DC Buck Converter (Adjustable)",
+  "short": "Step a battery voltage down to a steady 5 V or any level you set.",
+  "tags": "lm2596 buck converter step down",
+  "bn": "LM2596 DC-DC Buck Converter (Adjustable) — রোবট ও প্রজেক্টে নিরাপদ পাওয়ার সাপ্লাইয়ের জন্য।",
+  "desc": [
+   "An adjustable step-down converter. Turn the trimpot while measuring the output with a multimeter, then connect your load."
+  ],
+  "feats": [
+   "Input 4–40 V",
+   "Output 1.25–37 V adjustable",
+   "Up to about 2 A continuous"
+  ],
+  "specs": [
+   [
+    "Input",
+    "4–40 V"
+   ],
+   [
+    "Output",
+    "1.25–37 V"
+   ],
+   [
+    "Current",
+    "About 2 A continuous (3 A peak)"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "mt3608-boost",
+  "brand": "xeno",
+  "cat": "Power",
+  "art": "module:mt3608",
+  "price": 80,
+  "compare": 0,
+  "stock": "order",
+  "name": "MT3608 DC-DC Boost Converter",
+  "short": "Step 3.7 V up to 5 V, 9 V or 12 V.",
+  "tags": "mt3608 boost converter step up",
+  "bn": "MT3608 DC-DC Boost Converter — রোবট ও প্রজেক্টে নিরাপদ পাওয়ার সাপ্লাইয়ের জন্য।",
+  "desc": [
+   "A tiny adjustable step-up converter — power a 5 V board from a single Li-ion cell."
+  ],
+  "feats": [
+   "Input 2–24 V",
+   "Output up to 28 V",
+   "Small"
+  ],
+  "specs": [
+   [
+    "Input",
+    "2–24 V"
+   ],
+   [
+    "Output",
+    "Up to 28 V (adjustable)"
+   ],
+   [
+    "Current",
+    "About 1 A"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "tp4056-charger",
+  "brand": "xeno",
+  "cat": "Power",
+  "art": "module:tp4056",
+  "price": 50,
+  "compare": 0,
+  "stock": "order",
+  "name": "TP4056 Li-ion Charger Module (with protection)",
+  "short": "Charge 18650 and Li-ion cells safely from USB.",
+  "tags": "tp4056 lithium charger 18650 usb",
+  "bn": "TP4056 Li-ion Charger Module (with protection) — রোবট ও প্রজেক্টে নিরাপদ পাওয়ার সাপ্লাইয়ের জন্য।",
+  "desc": [
+   "Charges a single 3.7 V Li-ion cell at up to 1 A, with over-discharge and short-circuit protection."
+  ],
+  "feats": [
+   "1 A charging",
+   "Battery protection",
+   "Charge/done LEDs"
+  ],
+  "specs": [
+   [
+    "Input",
+    "5 V USB"
+   ],
+   [
+    "Charge current",
+    "1 A"
+   ]
+  ],
+  "faq": [],
+  "variants": [
+   [
+    "USB-C",
+    ""
+   ],
+   [
+    "Micro-USB",
+    ""
+   ]
+  ],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "li-ion-18650",
+  "brand": "xeno",
+  "cat": "Power",
+  "art": "power:18650",
+  "price": 290,
+  "compare": 0,
+  "stock": "order",
+  "name": "18650 Li-ion Rechargeable Cell (3.7V)",
+  "short": "The standard rechargeable cell for robots and power banks.",
+  "tags": "18650 li-ion battery cell 3.7v",
+  "bn": "18650 Li-ion Rechargeable Cell (3.7V) — রোবট ও প্রজেক্টে নিরাপদ পাওয়ার সাপ্লাইয়ের জন্য।",
+  "desc": [
+   "A 3.7 V lithium-ion cell. Use two or three in series for 7.4 V or 11.1 V robots, with a protection board."
+  ],
+  "feats": [
+   "3.7 V nominal",
+   "Rechargeable"
+  ],
+  "specs": [
+   [
+    "Voltage",
+    "3.7 V nominal, 4.2 V full"
+   ],
+   [
+    "Format",
+    "18650"
+   ]
+  ],
+  "faq": [
+   [
+    "Can I charge it with a phone charger?",
+    "Use a Li-ion charger or a TP4056 module — never connect it directly."
+   ]
+  ],
+  "variants": [],
+  "fbt": [
+   "battery-holder-2x18650",
+   "tp4056-charger"
+  ],
+  "images": []
+ },
+ {
+  "id": "battery-holder-2x18650",
+  "brand": "xeno",
+  "cat": "Power",
+  "art": "power:holder",
+  "price": 70,
+  "compare": 0,
+  "stock": "order",
+  "name": "2 × 18650 Battery Holder",
+  "short": "Holds two cells in series for a 7.4 V robot supply.",
+  "tags": "18650 battery holder 2 cell",
+  "bn": "2 × 18650 Battery Holder — রোবট ও প্রজেক্টে নিরাপদ পাওয়ার সাপ্লাইয়ের জন্য।",
+  "desc": [
+   "A sturdy holder with wire leads for two 18650 cells in series."
+  ],
+  "feats": [
+   "2 cells in series (7.4 V)",
+   "Wire leads"
+  ],
+  "specs": [
+   [
+    "Cells",
+    "2 × 18650"
+   ],
+   [
+    "Output",
+    "7.4 V nominal"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "lipo-3s-1300",
+  "brand": "xeno",
+  "cat": "Power",
+  "art": "power:lipo",
+  "price": 1750,
+  "compare": 0,
+  "stock": "order",
+  "name": "3S LiPo Battery 11.1V 1300mAh",
+  "short": "Light, high-current pack for fast robots and line followers.",
+  "tags": "lipo 3s 11.1v 1300mah battery",
+  "bn": "3S LiPo Battery 11.1V 1300mAh — রোবট ও প্রজেক্টে নিরাপদ পাওয়ার সাপ্লাইয়ের জন্য।",
+  "desc": [
+   "A 3-cell lithium-polymer pack with an XT60 connector and balance lead. Charge only with a LiPo balance charger and never over-discharge."
+  ],
+  "feats": [
+   "11.1 V, 1300 mAh",
+   "High discharge rate",
+   "XT60 + balance lead"
+  ],
+  "specs": [
+   [
+    "Voltage",
+    "11.1 V (3S)"
+   ],
+   [
+    "Capacity",
+    "1300 mAh"
+   ],
+   [
+    "Connector",
+    "XT60"
+   ]
+  ],
+  "faq": [
+   [
+    "How do I charge it?",
+    "Only with a LiPo balance charger. Store at about 3.8 V per cell."
+   ]
+  ],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "xt60-connector",
+  "brand": "xeno",
+  "cat": "Power",
+  "art": "power:xt60",
+  "price": 80,
+  "compare": 0,
+  "stock": "order",
+  "name": "XT60 Connector Pair (Male + Female)",
+  "short": "The standard high-current battery connector.",
+  "tags": "xt60 connector battery",
+  "bn": "XT60 Connector Pair (Male + Female) — রোবট ও প্রজেক্টে নিরাপদ পাওয়ার সাপ্লাইয়ের জন্য।",
+  "desc": [
+   "A male and female XT60 pair for batteries and power leads."
+  ],
+  "feats": [
+   "Rated about 60 A",
+   "Gold-plated"
+  ],
+  "specs": [
+   [
+    "Rating",
+    "About 60 A"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "rocker-switch",
+  "brand": "xeno",
+  "cat": "Power",
+  "art": "power:switch",
+  "price": 30,
+  "compare": 0,
+  "stock": "order",
+  "name": "Rocker Power Switch (2-pin)",
+  "short": "Simple on/off switch for robot power.",
+  "tags": "rocker switch power on off",
+  "bn": "Rocker Power Switch (2-pin) — রোবট ও প্রজেক্টে নিরাপদ পাওয়ার সাপ্লাইয়ের জন্য।",
+  "desc": [
+   "A small panel-mount rocker switch for your battery line."
+  ],
+  "feats": [
+   "On/off, 2 pins"
+  ],
+  "specs": [
+   [
+    "Rating",
+    "About 3 A 250 V AC"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "wheel-65mm",
+  "brand": "xeno",
+  "cat": "Wheels & Chassis",
+  "art": "misc:wheel65",
+  "price": 70,
+  "compare": 0,
+  "stock": "order",
+  "name": "65 mm Wheel for TT Gear Motor",
+  "short": "Rubber tyre and plastic hub that press-fit onto TT motors.",
+  "tags": "wheel 65mm tt motor robot car",
+  "bn": "65 mm Wheel for TT Gear Motor — রোবট গাড়ি বানানোর জন্য চাকা ও চেসিস।",
+  "desc": [
+   "A grippy 65 mm wheel for TT gear motors. Sold individually."
+  ],
+  "feats": [
+   "Fits TT motor shaft",
+   "Rubber tyre"
+  ],
+  "specs": [
+   [
+    "Diameter",
+    "65 mm"
+   ],
+   [
+    "Fits",
+    "TT gear motor"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "n20-wheel",
+  "brand": "xeno",
+  "cat": "Wheels & Chassis",
+  "art": "misc:n20wheel",
+  "price": 80,
+  "compare": 0,
+  "stock": "order",
+  "name": "34 mm Wheel for N20 Motor",
+  "short": "Small rubber wheel for N20 motors (3 mm D-shaft).",
+  "tags": "n20 wheel 34mm",
+  "bn": "34 mm Wheel for N20 Motor — রোবট গাড়ি বানানোর জন্য চাকা ও চেসিস।",
+  "desc": [
+   "A compact wheel for mini line followers and sumo robots."
+  ],
+  "feats": [
+   "Fits 3 mm D-shaft"
+  ],
+  "specs": [
+   [
+    "Diameter",
+    "About 34 mm"
+   ],
+   [
+    "Fits",
+    "N20 motor"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "ball-caster",
+  "brand": "xeno",
+  "cat": "Wheels & Chassis",
+  "art": "misc:caster",
+  "price": 130,
+  "compare": 0,
+  "stock": "order",
+  "name": "Metal Ball Caster",
+  "short": "Smooth third wheel for two-wheel robots.",
+  "tags": "ball caster metal robot",
+  "bn": "Metal Ball Caster — রোবট গাড়ি বানানোর জন্য চাকা ও চেসিস।",
+  "desc": [
+   "A steel ball in a plastic housing, with mounting holes."
+  ],
+  "feats": [
+   "Steel ball",
+   "Low friction"
+  ],
+  "specs": [
+   [
+    "Ball",
+    "Steel"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "chassis-2wd-kit",
+  "brand": "xeno",
+  "cat": "Wheels & Chassis",
+  "art": "misc:chassis",
+  "price": 750,
+  "compare": 0,
+  "stock": "order",
+  "name": "2WD Smart Robot Car Chassis Kit",
+  "short": "Acrylic chassis, 2 TT motors, 2 wheels, caster and battery box.",
+  "tags": "2wd robot car chassis kit",
+  "bn": "2WD Smart Robot Car Chassis Kit — রোবট গাড়ি বানানোর জন্য চাকা ও চেসিস।",
+  "desc": [
+   "Everything you need to build the frame of your first robot car — add an Arduino, a motor driver and sensors."
+  ],
+  "feats": [
+   "Acrylic chassis plate",
+   "2 × TT motors + 65 mm wheels",
+   "Ball caster and battery box"
+  ],
+  "specs": [
+   [
+    "Motors",
+    "2 × TT gear motor"
+   ],
+   [
+    "Wheels",
+    "2 × 65 mm + caster"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [
+   "l298n-driver",
+   "arduino-uno-r3"
+  ],
+  "images": []
+ },
+ {
+  "id": "breadboard-830",
+  "brand": "xeno",
+  "cat": "Tools & Accessories",
+  "art": "misc:breadboard",
+  "price": 170,
+  "compare": 0,
+  "stock": "order",
+  "name": "Breadboard 830 Points",
+  "short": "Build circuits without soldering.",
+  "tags": "breadboard 830 solderless",
+  "bn": "Breadboard 830 Points — প্রতিটি মেকারের ওয়ার্কবেঞ্চে থাকা দরকার।",
+  "desc": [
+   "A full-size solderless breadboard with power rails on both sides."
+  ],
+  "feats": [
+   "830 tie points",
+   "Power rails",
+   "Self-adhesive back"
+  ],
+  "specs": [
+   [
+    "Tie points",
+    "830"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "header-pins",
+  "brand": "xeno",
+  "cat": "Tools & Accessories",
+  "art": "misc:headers",
+  "price": 25,
+  "compare": 0,
+  "stock": "order",
+  "name": "Male Header Pins 40-pin (2.54 mm)",
+  "short": "Snap-off pin strips for modules and custom boards.",
+  "tags": "header pins male 40 pin",
+  "bn": "Male Header Pins 40-pin (2.54 mm) — প্রতিটি মেকারের ওয়ার্কবেঞ্চে থাকা দরকার।",
+  "desc": [
+   "Break off as many pins as you need."
+  ],
+  "feats": [
+   "40 pins",
+   "2.54 mm pitch"
+  ],
+  "specs": [
+   [
+    "Pitch",
+    "2.54 mm"
+   ]
+  ],
+  "faq": [],
+  "variants": [
+   [
+    "Male",
+    ""
+   ],
+   [
+    "Female",
+    ""
+   ]
+  ],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "perfboard-7x9",
+  "brand": "xeno",
+  "cat": "Tools & Accessories",
+  "art": "misc:perfboard",
+  "price": 45,
+  "compare": 0,
+  "stock": "order",
+  "name": "Perfboard / Dot PCB 7 × 9 cm",
+  "short": "Solder your finished circuits on a permanent board.",
+  "tags": "perfboard dot pcb 7x9",
+  "bn": "Perfboard / Dot PCB 7 × 9 cm — প্রতিটি মেকারের ওয়ার্কবেঞ্চে থাকা দরকার।",
+  "desc": [
+   "Double-sided, plated holes at 2.54 mm pitch."
+  ],
+  "feats": [
+   "7 × 9 cm",
+   "Double-sided plated"
+  ],
+  "specs": [
+   [
+    "Size",
+    "7 × 9 cm"
+   ],
+   [
+    "Pitch",
+    "2.54 mm"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "soldering-iron-60w",
+  "brand": "xeno",
+  "cat": "Tools & Accessories",
+  "art": "misc:iron",
+  "price": 580,
+  "compare": 0,
+  "stock": "order",
+  "name": "Adjustable Soldering Iron 60W",
+  "short": "Temperature-adjustable iron for electronics.",
+  "tags": "soldering iron 60w adjustable",
+  "bn": "Adjustable Soldering Iron 60W — প্রতিটি মেকারের ওয়ার্কবেঞ্চে থাকা দরকার।",
+  "desc": [
+   "A 60 W iron with a temperature dial (about 200–450 °C). Use around 330–350 °C for leaded solder."
+  ],
+  "feats": [
+   "60 W",
+   "Adjustable temperature",
+   "Replaceable tip"
+  ],
+  "specs": [
+   [
+    "Power",
+    "60 W"
+   ],
+   [
+    "Temperature",
+    "About 200–450 °C"
+   ],
+   [
+    "Plug",
+    "220 V"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [
+   "solder-wire"
+  ],
+  "images": []
+ },
+ {
+  "id": "solder-wire",
+  "brand": "xeno",
+  "cat": "Tools & Accessories",
+  "art": "misc:solder",
+  "price": 260,
+  "compare": 0,
+  "stock": "order",
+  "name": "Solder Wire 0.8 mm (63/37, rosin core)",
+  "short": "Easy-flowing solder for electronics.",
+  "tags": "solder wire 63/37 0.8mm",
+  "bn": "Solder Wire 0.8 mm (63/37, rosin core) — প্রতিটি মেকারের ওয়ার্কবেঞ্চে থাকা দরকার।",
+  "desc": [
+   "63/37 tin-lead solder with a rosin flux core. Solder in a ventilated place and wash your hands after."
+  ],
+  "feats": [
+   "0.8 mm diameter",
+   "Rosin flux core"
+  ],
+  "specs": [
+   [
+    "Alloy",
+    "Sn63/Pb37"
+   ],
+   [
+    "Diameter",
+    "0.8 mm"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "multimeter-dt830d",
+  "brand": "xeno",
+  "cat": "Tools & Accessories",
+  "art": "misc:multimeter",
+  "price": 380,
+  "compare": 0,
+  "stock": "order",
+  "name": "Digital Multimeter DT830D",
+  "short": "Measure volts, amps and resistance — the first tool every maker needs.",
+  "tags": "multimeter dt830d digital",
+  "bn": "Digital Multimeter DT830D — প্রতিটি মেকারের ওয়ার্কবেঞ্চে থাকা দরকার।",
+  "desc": [
+   "A basic digital multimeter with a continuity buzzer."
+  ],
+  "feats": [
+   "DC/AC voltage, DC current, resistance",
+   "Continuity buzzer"
+  ],
+  "specs": [
+   [
+    "Display",
+    "3½ digit LCD"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "heat-shrink-set",
+  "brand": "xeno",
+  "cat": "Tools & Accessories",
+  "art": "misc:heatshrink",
+  "price": 190,
+  "compare": 0,
+  "stock": "order",
+  "name": "Heat-Shrink Tube Assortment",
+  "short": "Insulate solder joints and wires neatly.",
+  "tags": "heat shrink tube set",
+  "bn": "Heat-Shrink Tube Assortment — প্রতিটি মেকারের ওয়ার্কবেঞ্চে থাকা দরকার।",
+  "desc": [
+   "Mixed sizes and colours of 2:1 heat-shrink tubing."
+  ],
+  "feats": [
+   "Mixed sizes and colours",
+   "2:1 shrink ratio"
+  ],
+  "specs": [
+   [
+    "Ratio",
+    "2:1"
+   ]
+  ],
+  "faq": [],
+  "variants": [],
+  "fbt": [],
+  "images": []
+ },
+ {
+  "id": "custom-name-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "keychain",
+  "price": 180,
+  "compare": 0,
+  "stock": 50,
+  "name": "Custom Name Keychain",
+  "short": "Any name or short word on a smooth, lightweight keychain — in your favourite colour.",
+  "tags": "keychain name custom personalised gift chabi",
+  "variants": [
+   [
+    "Pink",
+    "#ff7aa8"
+   ],
+   [
+    "Yellow",
+    "#ffd23f"
+   ],
+   [
+    "Mint",
+    "#7fe0c3"
+   ],
+   [
+    "Lilac",
+    "#b9a3ff"
+   ],
+   [
+    "Black",
+    "#26262a"
+   ],
+   [
+    "White",
+    "#f4f4f2"
+   ]
+  ],
+  "bn": "আপনার পছন্দের নাম দিয়ে কাস্টম কিচেইন — প্রিয়জনকে দেওয়ার জন্য ছোট্ট কিন্তু দারুণ সারপ্রাইজ।",
+  "desc": [
+   "Your name, your crush's name, your best friend's nickname — we make it into a neat little keychain with a metal ring. Light, durable and made to order.",
+   "Write the name in the order note at checkout (up to 10 letters works best)."
+  ],
+  "feats": [
+   "Any name up to ~10 letters",
+   "Six colours",
+   "Metal split ring included",
+   "Made to order"
+  ],
+  "specs": [
+   [
+    "Text",
+    "Up to ~10 letters"
+   ],
+   [
+    "Colours",
+    "Pink, Yellow, Mint, Lilac, Black, White"
+   ],
+   [
+    "Ring",
+    "Metal split ring"
+   ]
+  ],
+  "faq": [
+   [
+    "Where do I write the name?",
+    "In the order note at checkout, or send it on WhatsApp after ordering."
+   ],
+   [
+    "How long does it take?",
+    "Usually 1–3 days to make, plus delivery."
+   ]
+  ],
+  "fbt": [
+   "mini-figurine"
+  ],
+  "images": []
+ },
+ {
+  "id": "couple-keychain-set",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "couple",
+  "price": 350,
+  "compare": 420,
+  "stock": 30,
+  "name": "Couple Keychain Set (2 pcs)",
+  "short": "Two matching keychains that fit together — one for you, one for them.",
+  "tags": "couple keychain set matching pair love heart gift valentine",
+  "variants": [
+   [
+    "Pink + Lilac",
+    "#ff7aa8"
+   ],
+   [
+    "Yellow + Mint",
+    "#ffd23f"
+   ],
+   [
+    "Black + White",
+    "#26262a"
+   ]
+  ],
+  "bn": "কাপল কিচেইন সেট (২টি) — দুটো মিলে একটা হার্ট, একটা আপনার, একটা প্রিয় মানুষের।",
+  "desc": [
+   "Two halves of a heart that click together, each with its own ring. Add both names in the order note for a personalised pair."
+  ],
+  "feats": [
+   "2 matching keychains",
+   "Optional names on both",
+   "Three colour pairs"
+  ],
+  "specs": [
+   [
+    "Pieces",
+    "2"
+   ],
+   [
+    "Personalisation",
+    "Optional names"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "custom-name-keychain"
+  ],
+  "images": []
+ },
+ {
+  "id": "desk-name-plate",
+  "brand": "chotto",
+  "cat": "Desk & Decor",
+  "art": "plate",
+  "price": 450,
+  "compare": 0,
+  "stock": 20,
+  "name": "Personalised Desk Name Plate",
+  "short": "A clean name plate for a study table, office desk or teacher's table.",
+  "tags": "desk name plate nameplate personalised office table decor",
+  "variants": [
+   [
+    "White",
+    "#f4f4f2"
+   ],
+   [
+    "Black",
+    "#26262a"
+   ],
+   [
+    "Pink",
+    "#ff7aa8"
+   ],
+   [
+    "Sky",
+    "#7cc4ff"
+   ]
+  ],
+  "bn": "পার্সোনালাইজড ডেস্ক নেম প্লেট — পড়ার টেবিল, অফিস বা শিক্ষকের জন্য চমৎকার উপহার।",
+  "desc": [
+   "A personalised desk name plate with raised lettering. Great as a gift for teachers, new jobs and graduations."
+  ],
+  "feats": [
+   "Name + optional title",
+   "Raised two-tone lettering",
+   "Four colours"
+  ],
+  "specs": [
+   [
+    "Text",
+    "Name + one line"
+   ],
+   [
+    "Colours",
+    "White, Black, Pink, Sky"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "mini-figurine"
+  ],
+  "images": []
+ },
+ {
+  "id": "mini-figurine",
+  "brand": "chotto",
+  "cat": "Desk & Decor",
+  "art": "buddy",
+  "price": 250,
+  "compare": 0,
+  "stock": 25,
+  "name": "Cute Mini Desk Buddy",
+  "short": "A tiny friend for your desk, shelf or car dashboard.",
+  "tags": "mini figurine cute desk buddy cat bunny bear dino toy decor",
+  "variants": [
+   [
+    "Cat",
+    "#ffd23f"
+   ],
+   [
+    "Bunny",
+    "#ff7aa8"
+   ],
+   [
+    "Bear",
+    "#c89a6b"
+   ],
+   [
+    "Dino",
+    "#7fe0c3"
+   ]
+  ],
+  "bn": "কিউট মিনি ডেস্ক বাডি — বিড়াল, খরগোশ, ভালুক বা ডাইনো।",
+  "desc": [
+   "Pocket-size desk buddies with big personalities. Pick a cat, bunny, bear or dino."
+  ],
+  "feats": [
+   "About palm-size",
+   "Four characters"
+  ],
+  "specs": [
+   [
+    "Characters",
+    "Cat, Bunny, Bear, Dino"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "custom-name-keychain"
+  ],
+  "images": []
+ },
+ {
+  "id": "bike-key-tag",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "keytag",
+  "price": 220,
+  "compare": 0,
+  "stock": 40,
+  "name": "Bike / Car Key Tag with Name or Number",
+  "short": "A sturdy tag for your bike or car keys — add a name or number plate.",
+  "tags": "bike car key tag keychain number plate name",
+  "variants": [
+   [
+    "Black",
+    "#26262a"
+   ],
+   [
+    "Yellow",
+    "#ffd23f"
+   ],
+   [
+    "White",
+    "#f4f4f2"
+   ]
+  ],
+  "bn": "বাইক / গাড়ির চাবির ট্যাগ — নাম বা নম্বর প্লেট সহ।",
+  "desc": [
+   "A tougher, larger tag for bike and car keys. Add a name, a short message or your number plate."
+  ],
+  "feats": [
+   "Sturdy, larger tag",
+   "Name / number / short text"
+  ],
+  "specs": [
+   [
+    "Text",
+    "Up to ~12 characters"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "custom-name-keychain"
+  ],
+  "images": []
+ },
+ {
+  "id": "birthday-surprise-box",
+  "brand": "chotto",
+  "cat": "Gift Boxes",
+  "art": "giftbox",
+  "price": 990,
+  "compare": 1150,
+  "stock": 15,
+  "name": "Birthday Surprise Box",
+  "short": "A name keychain, a desk buddy and a handwritten card — wrapped and ready.",
+  "tags": "birthday gift box surprise combo present",
+  "bn": "বার্থডে সারপ্রাইজ বক্স — নাম কিচেইন, ডেস্ক বাডি ও হাতে লেখা কার্ড, সুন্দর করে প্যাক করা।",
+  "desc": [
+   "Our ready-to-give birthday box: a custom name keychain, a mini desk buddy and a handwritten card with your message, packed in a gift box."
+  ],
+  "feats": [
+   "Custom name keychain",
+   "Mini desk buddy",
+   "Handwritten card with your message",
+   "Gift-wrapped"
+  ],
+  "specs": [
+   [
+    "Includes",
+    "Keychain, desk buddy, card, box"
+   ]
+  ],
+  "faq": [
+   [
+    "Can you deliver directly to the birthday person?",
+    "Yes — put their address at checkout and your message in the note."
+   ]
+  ],
+  "fbt": [],
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "eid-gift-pack",
+  "brand": "chotto",
+  "cat": "Gift Boxes",
+  "art": "eid",
+  "price": 690,
+  "compare": 0,
+  "stock": 15,
+  "name": "Eid Mini Gift Pack",
+  "short": "A cheerful Eid pack with a name keychain and a greeting card — perfect Salami add-on.",
+  "tags": "eid gift pack salami greeting card festival",
+  "bn": "ঈদ মিনি গিফট প্যাক — নাম কিচেইন ও শুভেচ্ছা কার্ড, সালামির সাথে দারুণ।",
+  "desc": [
+   "A small Eid pack with a custom name keychain and an Eid greeting card, packed in a festive box."
+  ],
+  "feats": [
+   "Custom name keychain",
+   "Eid greeting card",
+   "Festive box"
+  ],
+  "specs": [
+   [
+    "Includes",
+    "Keychain, card, box"
+   ]
+  ],
+  "faq": [],
+  "fbt": [],
+  "variants": [],
+  "images": []
+ },
+ {
+  "id": "bulk-custom-keychains",
+  "brand": "chotto",
+  "cat": "Bulk Orders",
+  "art": "bulk",
+  "price": 90,
+  "compare": 0,
+  "stock": "svc",
+  "name": "Bulk Custom Keychains (logo / event / school)",
+  "short": "Your logo or event name on keychains — for clubs, schools, weddings and companies.",
+  "tags": "bulk keychain logo event school club wedding corporate custom order",
+  "bn": "বাল্ক কাস্টম কিচেইন — ক্লাব, স্কুল, বিয়ে বা কোম্পানির লোগো দিয়ে।",
+  "desc": [
+   "We make custom keychains in bulk for events, clubs, schools and businesses. Prices start from ৳90 per piece depending on size, colours and quantity."
+  ],
+  "feats": [
+   "Your logo or text",
+   "Multiple colours",
+   "Volume pricing"
+  ],
+  "specs": [
+   [
+    "Pricing",
+    "From ৳90 per piece"
+   ],
+   [
+    "Lead time",
+    "Confirmed with your quote"
+   ]
+  ],
+  "faq": [],
+  "fbt": [],
+  "custom": true,
+  "variants": [],
+  "images": []
+ }
+]
