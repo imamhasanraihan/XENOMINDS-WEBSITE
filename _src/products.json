@@ -95,7 +95,11 @@
   ],
   "has3d": true,
   "variants": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/lfr-16ch-ir-array-mxdv09b90.jpg",
+   "assets/img/uploads/lfr-16ch-ir-array-mxdv09bx1.jpg",
+   "assets/img/uploads/lfr-16ch-ir-array-mxdv09c72.jpg"
+  ]
  },
  {
   "id": "lfr-array-back-cover",
