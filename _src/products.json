@@ -5269,5 +5269,360 @@
    "assets/img/gifts/articulated-figure-1.jpg",
    "assets/img/gifts/articulated-figure-2.jpg"
   ]
+ },
+ {
+  "id": "photo-book-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "giftbox",
+  "price": 350,
+  "compare": 450,
+  "stock": 15,
+  "name": "Mini Photo Book Keychain",
+  "short": "A tiny book that unfolds into a strip of your own photos.",
+  "tags": "photo book keychain mini album custom photos gift couple memories",
+  "variants": [
+   [
+    "Pink / White",
+    "#e040a0"
+   ],
+   [
+    "Blue / White",
+    "#2a6bd7"
+   ],
+   [
+    "Grey / White",
+    "#8a8d93"
+   ],
+   [
+    "White / Blue",
+    "#f4f4f2"
+   ]
+  ],
+  "bn": "মিনি ফটো বুক কিচেইন — ছোট্ট বই খুললে আপনার ৮টি ছবি।",
+  "desc": [
+   "A pocket-size book keychain whose pages unfold into a strip of 8 photos. Send us your photos on WhatsApp after ordering and we print them in."
+  ],
+  "feats": [
+   "Holds 8 of your photos",
+   "Folds into a tiny book",
+   "Metal ring"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Photos",
+    "8 (you send them)"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "custom-name-keychain",
+   "couple-keychain-set"
+  ],
+  "images": [
+   "assets/img/gifts/photo-book-keychain-1.jpg",
+   "assets/img/gifts/photo-book-keychain-2.jpg",
+   "assets/img/gifts/photo-book-keychain-3.jpg"
+  ]
+ },
+ {
+  "id": "club-crest-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "jersey",
+  "price": 250,
+  "compare": 300,
+  "stock": 15,
+  "name": "Real Madrid Crest Keychain",
+  "short": "Multi-colour Real Madrid crest keychain with clip.",
+  "tags": "real madrid crest keychain football club badge fan gift",
+  "variants": [
+   [
+    "Real Madrid",
+    "#c9a227"
+   ]
+  ],
+  "bn": "রিয়াল মাদ্রিদ ক্রেস্ট কিচেইন — ব্যাগ বা চাবির জন্য।",
+  "desc": [
+   "A multi-colour 3D-printed Real Madrid crest on a chain with a clip — great for a bag or keys. Ask us for other clubs."
+  ],
+  "feats": [
+   "Multi-colour print",
+   "Clip + chain"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Size",
+    "About 6 cm"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "jersey-name-keychain",
+   "football-keychain"
+  ],
+  "images": [
+   "assets/img/gifts/club-crest-keychain-1.jpg"
+  ]
+ },
+ {
+  "id": "goku-cloud-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "figure",
+  "price": 250,
+  "compare": 300,
+  "stock": 15,
+  "name": "Goku on Cloud Keychain",
+  "short": "Black-and-white Goku sitting on his cloud.",
+  "tags": "goku cloud keychain dragon ball anime black white",
+  "variants": [
+   [
+    "Black / White",
+    "#26262a"
+   ]
+  ],
+  "bn": "মেঘে বসা গোকু কিচেইন — কালো-সাদা।",
+  "desc": [
+   "A two-colour keychain of young Goku sitting on his cloud, with a ball chain."
+  ],
+  "feats": [
+   "Two-colour print",
+   "About 8 cm"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Size",
+    "About 8 cm"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "anime-blade-keychain",
+   "goku-silhouette-stand"
+  ],
+  "images": [
+   "assets/img/gifts/goku-cloud-keychain-1.jpg"
+  ]
+ },
+ {
+  "id": "one-piece-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "figure",
+  "price": 250,
+  "compare": 300,
+  "stock": 15,
+  "name": "One Piece Keychains",
+  "short": "Black-and-white One Piece symbols — pick yours.",
+  "tags": "one piece keychain straw hat jolly roger going merry devil fruit chopper anime",
+  "variants": [
+   [
+    "Going Merry ship",
+    "#26262a"
+   ],
+   [
+    "Jolly Roger",
+    "#26262a"
+   ],
+   [
+    "One Piece logo",
+    "#26262a"
+   ],
+   [
+    "Chopper's hat",
+    "#26262a"
+   ],
+   [
+    "Slingshot",
+    "#26262a"
+   ],
+   [
+    "Straw hat",
+    "#26262a"
+   ],
+   [
+    "Devil fruit",
+    "#26262a"
+   ]
+  ],
+  "bn": "ওয়ান পিস কিচেইন — কালো-সাদা, ৭টি ডিজাইন।",
+  "desc": [
+   "Two-colour One Piece keychains: the ship, Jolly Roger, logo, Chopper's hat, slingshot, straw hat or devil fruit."
+  ],
+  "feats": [
+   "Two-colour print",
+   "7 designs"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Size",
+    "About 5–9 cm"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "anime-blade-keychain",
+   "goku-cloud-keychain"
+  ],
+  "images": [
+   "assets/img/gifts/one-piece-keychain-1.jpg"
+  ]
+ },
+ {
+  "id": "uiu-cse-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "figure",
+  "price": 250,
+  "compare": 300,
+  "stock": 15,
+  "name": "UIU CSE “Ctrl + Z My Life” Keychain",
+  "short": "For every tired UIU CSE student — keychain or fridge magnet.",
+  "tags": "uiu cse ctrl z keychain magnet student programmer funny united international university",
+  "variants": [
+   [
+    "Keychain",
+    "#26262a"
+   ],
+   [
+    "Fridge magnet",
+    "#f4f4f2"
+   ]
+  ],
+  "bn": "ইউআইইউ সিএসই “Ctrl + Z My Life” কিচেইন বা ম্যাগনেট।",
+  "desc": [
+   "Our own design for UIU CSE students — a two-colour black-and-white print as a keychain or fridge magnet. Great for friends, batches and clubs; ask for bulk prices."
+  ],
+  "feats": [
+   "Two-colour print",
+   "About 7 cm",
+   "Keychain or magnet"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Size",
+    "About 7 cm"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "custom-name-keychain",
+   "bulk-custom-keychains"
+  ],
+  "images": [
+   "assets/img/gifts/uiu-cse-keychain-1.jpg"
+  ]
+ },
+ {
+  "id": "doctor-pen-holder",
+  "brand": "chotto",
+  "cat": "Desk & Decor",
+  "art": "giftbox",
+  "price": 550,
+  "compare": 650,
+  "stock": 15,
+  "name": "Doctor Pen Holder with Name",
+  "short": "Doctor-coat pen holder with your name on the base.",
+  "tags": "doctor pen holder name desk gift medical stethoscope personalised",
+  "variants": [
+   [
+    "White / Black",
+    "#f4f4f2"
+   ]
+  ],
+  "bn": "ডাক্তার পেন হোল্ডার — বেসে আপনার নাম।",
+  "desc": [
+   "A pen holder shaped like a doctor's coat with stethoscope, on a base with the name and title you choose. Write them in the order note."
+  ],
+  "feats": [
+   "Name + title on base",
+   "Holds pens and pencils"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Personalisation",
+    "Name + title"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "desk-name-plate"
+  ],
+  "images": [
+   "assets/img/gifts/doctor-pen-holder-1.jpg"
+  ]
+ },
+ {
+  "id": "cat-key-holder",
+  "brand": "chotto",
+  "cat": "Wall Decor",
+  "art": "figure",
+  "price": 550,
+  "compare": 650,
+  "stock": 15,
+  "name": "Cat Key Holder (7 hooks)",
+  "short": "Four cheeky cats with 7 key hooks.",
+  "tags": "cat key holder wall hooks key hanger decor",
+  "variants": [
+   [
+    "Black",
+    "#26262a"
+   ],
+   [
+    "White",
+    "#f4f4f2"
+   ]
+  ],
+  "bn": "ক্যাট কি হোল্ডার — ৭টি হুক।",
+  "desc": [
+   "Four cheeky cats peeking over a bar with 7 hooks for keys. Screws onto the wall."
+  ],
+  "feats": [
+   "7 hooks",
+   "About 25 cm wide"
+  ],
+  "specs": [
+   [
+    "Material",
+    "PLA (3D printed)"
+   ],
+   [
+    "Hooks",
+    "7"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "hanging-cat-wall-art",
+   "cats-in-frames-wall-art"
+  ],
+  "images": [
+   "assets/img/gifts/cat-key-holder-1.jpg"
+  ]
  }
 ]
