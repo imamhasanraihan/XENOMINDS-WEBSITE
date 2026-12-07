@@ -4134,5 +4134,448 @@
   "custom": true,
   "variants": [],
   "images": []
+ },
+ {
+  "id": "anime-ninja-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "figure",
+  "price": 250,
+  "compare": 300,
+  "stock": 20,
+  "name": "Naruto 3D Figure Keychain",
+  "short": "Chibi Naruto characters in soft 3D PVC, with a wrist strap and gold ring.",
+  "tags": "naruto anime keychain kakashi sasuke itachi gaara sakura figure 3d pvc gift otaku",
+  "variants": [
+   [
+    "Naruto",
+    "#ff8a2a"
+   ],
+   [
+    "Kakashi",
+    "#2f6b4f"
+   ],
+   [
+    "Sasuke",
+    "#5b5f8a"
+   ],
+   [
+    "Itachi",
+    "#26262a"
+   ],
+   [
+    "Gaara",
+    "#b5372f"
+   ],
+   [
+    "Jiraiya",
+    "#c0392b"
+   ],
+   [
+    "Sakura",
+    "#e63946"
+   ],
+   [
+    "Rock Lee",
+    "#3f8f3a"
+   ]
+  ],
+  "bn": "নারুটো থ্রিডি ফিগার কিচেইন — নরম পিভিসি, স্ট্র্যাপ ও গোল্ডেন রিং সহ। পছন্দের ক্যারেক্টার বেছে নিন।",
+  "desc": [
+   "Cute chibi figures of your favourite Naruto characters, moulded in soft PVC with painted details. Each comes with a coloured wrist strap, gold key ring and clasp — great for bags, keys or as a small gift."
+  ],
+  "feats": [
+   "Soft 3D PVC figure",
+   "Wrist strap + gold ring & clasp",
+   "8 characters to choose from"
+  ],
+  "specs": [
+   [
+    "Material",
+    "Soft PVC / silicone"
+   ],
+   [
+    "Size",
+    "About 6–7 cm figure"
+   ],
+   [
+    "Includes",
+    "Figure, metal ring & clasp, strap"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "superhero-keychain",
+   "minecraft-keychain"
+  ],
+  "images": []
+ },
+ {
+  "id": "superhero-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "hero",
+  "price": 250,
+  "compare": 300,
+  "stock": 20,
+  "name": "Superhero 3D Keychain",
+  "short": "Mini superhero figures in soft PVC — Spider-Man, Batman, Iron Man and more.",
+  "tags": "superhero keychain marvel dc spiderman batman superman iron man captain america wonder woman figure gift",
+  "variants": [
+   [
+    "Spider-Man",
+    "#d62828"
+   ],
+   [
+    "Batman",
+    "#26262a"
+   ],
+   [
+    "Superman",
+    "#2a4ea3"
+   ],
+   [
+    "Iron Man",
+    "#a4161a"
+   ],
+   [
+    "Captain America",
+    "#3a6fd8"
+   ],
+   [
+    "Wonder Woman",
+    "#b5372f"
+   ]
+  ],
+  "bn": "সুপারহিরো থ্রিডি কিচেইন — স্পাইডারম্যান, ব্যাটম্যান, সুপারম্যান, আয়রন ম্যান সহ আরও অনেক।",
+  "desc": [
+   "Small, detailed superhero figures in soft PVC on a metal key ring. Pick your hero — a fun gift for kids and comic fans."
+  ],
+  "feats": [
+   "Soft 3D PVC figure",
+   "Metal key ring",
+   "6 heroes to choose from"
+  ],
+  "specs": [
+   [
+    "Material",
+    "Soft PVC / silicone"
+   ],
+   [
+    "Size",
+    "About 6–7 cm figure"
+   ],
+   [
+    "Includes",
+    "Figure, metal ring & clasp, strap"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "anime-ninja-keychain",
+   "gamepad-keychain"
+  ],
+  "images": []
+ },
+ {
+  "id": "football-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "jersey",
+  "price": 250,
+  "compare": 300,
+  "stock": 20,
+  "name": "Football 3D Keychain",
+  "short": "Football star figures and jersey keychains with a ‘Football’ strap.",
+  "tags": "football keychain ronaldo cr7 messi argentina jersey 10 portugal barcelona soccer fan gift",
+  "variants": [
+   [
+    "Ronaldo (No. 7)",
+    "#d62828"
+   ],
+   [
+    "Messi (club kit)",
+    "#2a4ea3"
+   ],
+   [
+    "Argentina No. 10 jersey",
+    "#7cc4ff"
+   ]
+  ],
+  "bn": "ফুটবল থ্রিডি কিচেইন — রোনালদো, মেসি ও আর্জেন্টিনা ১০ নম্বর জার্সি, ‘Football’ স্ট্র্যাপ সহ।",
+  "desc": [
+   "For football fans: a soft PVC player figure or jersey on a gold ring, with a matching ‘Football’ strap and ball."
+  ],
+  "feats": [
+   "Soft 3D PVC figure or jersey",
+   "‘Football’ strap + gold ring",
+   "3 designs"
+  ],
+  "specs": [
+   [
+    "Material",
+    "Soft PVC / silicone"
+   ],
+   [
+    "Size",
+    "About 6–7 cm figure"
+   ],
+   [
+    "Includes",
+    "Figure, metal ring & clasp, strap"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "gamepad-keychain",
+   "bike-keychain"
+  ],
+  "images": []
+ },
+ {
+  "id": "minecraft-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "blockfig",
+  "price": 250,
+  "compare": 300,
+  "stock": 20,
+  "name": "Minecraft 3D Keychain",
+  "short": "Blocky Minecraft figures — Steve, Creeper and Diamond Steve — with strap.",
+  "tags": "minecraft keychain steve creeper diamond block game kids gift figure",
+  "variants": [
+   [
+    "Steve",
+    "#3aa9c9"
+   ],
+   [
+    "Creeper",
+    "#5cbf4a"
+   ],
+   [
+    "Diamond Steve",
+    "#4dd0e1"
+   ]
+  ],
+  "bn": "মাইনক্রাফট থ্রিডি কিচেইন — স্টিভ, ক্রিপার ও ডায়মন্ড স্টিভ, স্ট্র্যাপ সহ।",
+  "desc": [
+   "Chunky block-style Minecraft figures in soft PVC with a printed Minecraft strap and gold ring. A favourite with young gamers."
+  ],
+  "feats": [
+   "Soft 3D PVC figure",
+   "Strap + gold ring & clasp",
+   "3 characters"
+  ],
+  "specs": [
+   [
+    "Material",
+    "Soft PVC / silicone"
+   ],
+   [
+    "Size",
+    "About 6–7 cm figure"
+   ],
+   [
+    "Includes",
+    "Figure, metal ring & clasp, strap"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "gamepad-keychain",
+   "anime-ninja-keychain"
+  ],
+  "images": []
+ },
+ {
+  "id": "gamepad-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "gamepad",
+  "price": 250,
+  "compare": 300,
+  "stock": 20,
+  "name": "Game Controller Keychain",
+  "short": "A tiny game controller in soft PVC — six colours.",
+  "tags": "game controller keychain gamepad gamer ps joystick gaming gift",
+  "variants": [
+   [
+    "Red",
+    "#e63946"
+   ],
+   [
+    "Black",
+    "#26262a"
+   ],
+   [
+    "Grey",
+    "#b8bcc4"
+   ],
+   [
+    "Blue",
+    "#3aa9e0"
+   ],
+   [
+    "Yellow",
+    "#ffd23f"
+   ],
+   [
+    "Khaki",
+    "#c9b37a"
+   ]
+  ],
+  "bn": "গেম কন্ট্রোলার কিচেইন — নরম পিভিসি, ৬টি রঙে। গেমারদের জন্য দারুণ উপহার।",
+  "desc": [
+   "A mini game controller with raised buttons and D-pad, on a metal chain and ring. Perfect for gamers."
+  ],
+  "feats": [
+   "Soft PVC, raised details",
+   "Metal chain & ring",
+   "6 colours"
+  ],
+  "specs": [
+   [
+    "Material",
+    "Soft PVC"
+   ],
+   [
+    "Size",
+    "About 5 cm wide"
+   ],
+   [
+    "Includes",
+    "Controller charm, chain & ring"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "minecraft-keychain",
+   "football-keychain"
+  ],
+  "images": []
+ },
+ {
+  "id": "bike-keychain",
+  "brand": "chotto",
+  "cat": "Keychains",
+  "art": "bike",
+  "price": 250,
+  "compare": 300,
+  "stock": 20,
+  "name": "Motorbike Keychain",
+  "short": "Flat rubber motorbike keychain — sport and adventure styles.",
+  "tags": "bike keychain motorbike motorcycle rubber biker gift sport adventure",
+  "variants": [
+   [
+    "Sport — Black",
+    "#26262a"
+   ],
+   [
+    "Sport — White",
+    "#f4f4f2"
+   ],
+   [
+    "Sport — Red",
+    "#e63946"
+   ],
+   [
+    "Adventure — Blue",
+    "#3aa9e0"
+   ],
+   [
+    "Adventure — White",
+    "#e9e9ec"
+   ]
+  ],
+  "bn": "মোটরবাইক কিচেইন — স্পোর্টস ও অ্যাডভেঞ্চার বাইক ডিজাইন, রাবারের তৈরি।",
+  "desc": [
+   "Detailed 2D rubber motorbike on a steel ring — a perfect fit for your bike keys."
+  ],
+  "feats": [
+   "Soft rubber, double-sided",
+   "Steel ring & chain",
+   "Sport and adventure styles"
+  ],
+  "specs": [
+   [
+    "Material",
+    "Soft rubber PVC"
+   ],
+   [
+    "Size",
+    "About 7 cm long"
+   ],
+   [
+    "Includes",
+    "Bike charm, chain & ring"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "bike-key-tag",
+   "gamepad-keychain"
+  ],
+  "images": []
+ },
+ {
+  "id": "flynova-spinner",
+  "brand": "chotto",
+  "cat": "Toys",
+  "art": "flyspin",
+  "price": 550,
+  "compare": 650,
+  "stock": 20,
+  "name": "Flynova Flying Spinner Ball",
+  "short": "Caged flying spinner ball with LED lights — throw it, it flies back.",
+  "tags": "flynova pro flying spinner ball boomerang orb fidget toy hover ufo led light kids gift usb rechargeable",
+  "variants": [
+   [
+    "Blue",
+    "#2a5bd7"
+   ],
+   [
+    "Red",
+    "#d62828"
+   ],
+   [
+    "Pink",
+    "#e040a0"
+   ]
+  ],
+  "bn": "ফ্লাইনোভা ফ্লাইং স্পিনার বল — এলইডি লাইট সহ, ছুড়ে দিলে উড়ে ঘুরে আবার ফিরে আসে। ইউএসবি চার্জিং।",
+  "desc": [
+   "A spinning ball inside a tough plastic cage: switch it on, toss it, and it flies, spins and boomerangs back to you. Colourful LED rings light up as it spins — great fun indoors and at night.",
+   "Charges by USB cable (included), and the cage keeps fingers away from the blades and protects it when it drops."
+  ],
+  "feats": [
+   "Flies, spins 360° and returns like a boomerang",
+   "Colourful LED lights",
+   "USB rechargeable (cable included)",
+   "Drop-resistant cage protects the blades"
+  ],
+  "specs": [
+   [
+    "Charging",
+    "USB (cable included)"
+   ],
+   [
+    "Lights",
+    "Multi-colour LED"
+   ],
+   [
+    "Age",
+    "6+ (adult supervision for young kids)"
+   ],
+   [
+    "Colours",
+    "Blue, Red, Pink"
+   ]
+  ],
+  "faq": [],
+  "fbt": [
+   "gamepad-keychain",
+   "minecraft-keychain"
+  ],
+  "images": []
  }
 ]

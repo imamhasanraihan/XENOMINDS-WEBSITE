@@ -159,6 +159,71 @@ def bulk_art():
         s += f'<rect x="{x}" y="{y+6}" width="40" height="34" rx="12" fill="{c}"/><circle cx="{x+20}" cy="{y+6}" r="5" fill="none" stroke="#c9ccd1" stroke-width="2"/><text x="{x+20}" y="{y+28}" text-anchor="middle" font-family="Arial Black,Arial" font-size="9" fill="#3b1f2b">LOGO</text>'
     return s
 
+# ---- ready-made gift keychains (generic drawings; no characters) ----
+def _strap(color="#26262a", x=118):
+    return (f'<circle cx="92" cy="26" r="14" fill="none" stroke="#d8b04a" stroke-width="4"/>'
+            f'<rect x="{x}" y="14" width="22" height="92" rx="9" fill="{color}" transform="rotate(14 {x+11} 60)"/><circle cx="{x+11}" cy="24" r="3.5" fill="#d8b04a" transform="rotate(14 {x+11} 60)"/>'
+            '<path d="M92 40 v14" stroke="#d8b04a" stroke-width="3" stroke-dasharray="3 2"/>')
+
+def figure_art(color="#ff8a2a"):
+    return (shadow(100, 182, 46, 6) + _strap() +
+            f'<rect x="76" y="108" width="48" height="44" rx="12" fill="{color}"/><rect x="80" y="148" width="16" height="26" rx="6" fill="#2b2b30"/><rect x="104" y="148" width="16" height="26" rx="6" fill="#2b2b30"/>'
+            f'<rect x="62" y="112" width="16" height="30" rx="8" fill="{color}"/><rect x="122" y="112" width="16" height="30" rx="8" fill="{color}"/>'
+            '<circle cx="100" cy="82" r="32" fill="#f6d2b4"/><path d="M68 78 a32 32 0 0 1 64 0 q-8 -6 -16 0 q-8 -8 -16 0 q-8 -8 -16 0 q-8 -6 -16 0z" fill="#3b2a24"/>'
+            '<circle cx="89" cy="88" r="4" fill="#2a1a20"/><circle cx="111" cy="88" r="4" fill="#2a1a20"/><path d="M93 100 q7 5 14 0" stroke="#2a1a20" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
+
+def blockfig_art(color="#5cbf4a"):
+    return (shadow(100, 182, 44, 6) + _strap("#5a5a60") +
+            f'<rect x="72" y="52" width="56" height="56" rx="4" fill="{color}"/><rect x="72" y="52" width="56" height="56" rx="4" fill="#fff" opacity=".12"/>'
+            '<rect x="82" y="70" width="12" height="12" fill="#2b2b30"/><rect x="106" y="70" width="12" height="12" fill="#2b2b30"/><rect x="94" y="88" width="12" height="10" fill="#2b2b30"/>'
+            f'<rect x="80" y="108" width="40" height="40" fill="{color}" opacity=".85"/><rect x="80" y="148" width="18" height="24" fill="#3a5fb0"/><rect x="102" y="148" width="18" height="24" fill="#3a5fb0"/>')
+
+def gamepad_art(color="#e63946"):
+    dark = color in ("#26262a",)
+    btn = "#fff" if dark else "#26262a"
+    return (shadow(100, 170, 70, 7) + '<circle cx="100" cy="34" r="16" fill="none" stroke="#c9ccd1" stroke-width="4"/><path d="M100 50 v14" stroke="#c9ccd1" stroke-width="3" stroke-dasharray="3 2"/>'
+            f'<path d="M58 72 h84 c18 0 26 16 30 40 c4 24 -2 40 -16 40 c-12 0 -18 -18 -30 -18 h-52 c-12 0 -18 18 -30 18 c-14 0 -20 -16 -16 -40 c4 -24 12 -40 30 -40z" fill="{color}"/>'
+            '<rect x="84" y="80" width="32" height="20" rx="3" fill="#26262a"/>'
+            f'<path d="M58 104 h20 M68 94 v20" stroke="{btn}" stroke-width="7" stroke-linecap="round"/>'
+            '<circle cx="132" cy="96" r="5" fill="#4dd0c4"/><circle cx="144" cy="106" r="5" fill="#fff"/><circle cx="120" cy="106" r="5" fill="#fff"/><circle cx="132" cy="116" r="5" fill="#4dd0c4"/>'
+            '<circle cx="86" cy="124" r="9" fill="#26262a"/><circle cx="114" cy="124" r="9" fill="#26262a"/>')
+
+def bike_art(color="#e63946"):
+    return (shadow(100, 166, 80, 6) + '<circle cx="168" cy="44" r="15" fill="none" stroke="#c9ccd1" stroke-width="4"/><path d="M160 56 l-8 12" stroke="#c9ccd1" stroke-width="3" stroke-dasharray="3 2"/>'
+            '<circle cx="52" cy="134" r="26" fill="#26262a"/><circle cx="52" cy="134" r="12" fill="none" stroke="#bbb" stroke-width="3"/><circle cx="150" cy="134" r="26" fill="#26262a"/><circle cx="150" cy="134" r="12" fill="none" stroke="#bbb" stroke-width="3"/>'
+            '<path d="M52 134 L84 100 H126 L150 134" stroke="#3c3c42" stroke-width="9" fill="none" stroke-linejoin="round"/>'
+            f'<path d="M70 98 q18 -30 56 -24 l20 -10 l12 4 l-10 18 l-14 14 h-56z" fill="{color}"/><path d="M40 92 h34 l-6 10 h-30z" fill="{color}"/>'
+            '<rect x="92" y="98" width="26" height="20" rx="3" fill="#55555c"/><path d="M146 66 l10 -14" stroke="#3c3c42" stroke-width="6" stroke-linecap="round"/>')
+
+def jersey_art(color="#7cc4ff", num="10"):
+    c2 = "#fff"
+    return (shadow(100, 178, 56, 6) + _strap("#2a4ea3") +
+            f'<path d="M66 62 l22 -10 q12 10 24 0 l22 10 l20 26 l-18 12 l-8 -10 v72 h-56 v-72 l-8 10 l-18 -12z" fill="{c2}"/>'
+            f'<rect x="80" y="70" width="12" height="102" fill="{color}"/><rect x="108" y="70" width="12" height="102" fill="{color}"/>'
+            f'<text x="100" y="126" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="26" fill="#1f3f8a">{escape(num)}</text>'
+            '<circle cx="152" cy="150" r="18" fill="#fff" stroke="#26262a" stroke-width="2"/><path d="M152 141 l8 6 -3 9 h-10 l-3 -9z" fill="#26262a"/>')
+
+def hero_art(color="#d62828"):
+    return (shadow(100, 182, 46, 6) + '<circle cx="100" cy="24" r="14" fill="none" stroke="#c9ccd1" stroke-width="4"/><path d="M100 38 v12" stroke="#c9ccd1" stroke-width="3" stroke-dasharray="3 2"/>'
+            f'<path d="M64 112 l-14 58 h100 l-14 -58z" fill="#26262a" opacity=".25"/>'
+            f'<rect x="76" y="106" width="48" height="46" rx="12" fill="{color}"/><rect x="62" y="110" width="16" height="32" rx="8" fill="{color}"/><rect x="122" y="110" width="16" height="32" rx="8" fill="{color}"/>'
+            f'<rect x="80" y="148" width="16" height="26" rx="6" fill="{color}"/><rect x="104" y="148" width="16" height="26" rx="6" fill="{color}"/>'
+            '<path d="M100 118 l6 12 h-12z" fill="#ffd23f"/>'
+            '<circle cx="100" cy="80" r="30" fill="#f6d2b4"/><path d="M70 74 a30 30 0 0 1 60 0 q-30 -14 -60 0z" fill="#3b2a24"/>'
+            f'<rect x="72" y="74" width="56" height="14" rx="7" fill="{color}"/><circle cx="89" cy="81" r="3.5" fill="#fff"/><circle cx="111" cy="81" r="3.5" fill="#fff"/>'
+            '<path d="M93 96 q7 5 14 0" stroke="#2a1a20" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
+
+def flyspin_art(color="#2a5bd7"):
+    rings = "".join(f'<ellipse cx="100" cy="{y}" rx="{rx}" ry="{ry}" fill="none" stroke="{c}" stroke-width="3" opacity=".9"/>'
+                    for y, rx, ry, c in [(62, 34, 6, "#4be37a"), (82, 46, 8, "#ff4d6d"), (104, 50, 9, "#5ee0ff"), (126, 44, 8, "#4be37a"), (144, 30, 5, "#ff4d6d")])
+    cage = "".join(f'<path d="M100 44 C {100+k} 70, {100+k} 130, 100 156" stroke="{color}" stroke-width="3.5" fill="none"/>' for k in (-62, -34, 0, 34, 62))
+    return (shadow(100, 180, 46, 6) + '<circle cx="100" cy="100" r="58" fill="#0f1230" opacity=".9"/>' + rings +
+            f'<circle cx="100" cy="100" r="56" fill="none" stroke="{color}" stroke-width="5"/>' + cage +
+            f'<ellipse cx="100" cy="100" rx="58" ry="10" fill="none" stroke="{color}" stroke-width="7"/>'
+            '<circle cx="100" cy="46" r="9" fill="#d9dde6" stroke="#26262a" stroke-width="2"/>')
+
+GIFT_ART = {"figure": figure_art, "blockfig": blockfig_art, "gamepad": gamepad_art, "bike": bike_art, "jersey": jersey_art, "hero": hero_art, "flyspin": flyspin_art}
+
 ART = {"array": array_art, "cover": cover_art, "robot": robot_art, "motor": motor_art, "tcrt": tcrt_art, "mux": mux_art, "esp32": esp32_art,
        "nano": nano_art, "driver": driver_art, "ultra": ultra_art, "wires": wires_art, "printer": printer_art, "giftbox": giftbox_art,
        "eid": eid_art, "bulk": bulk_art}
@@ -172,6 +237,7 @@ def product_art(p, variant=None):
     elif a == "plate": body = plate_art(col or "#f4f4f2")
     elif a == "buddy": body = buddy_art(col or "#ffd23f", v[0] if v and v[0] in ("Cat", "Bunny", "Bear", "Dino") else "Cat")
     elif a == "keytag": body = keytag_art(col or "#26262a")
+    elif a in GIFT_ART: body = GIFT_ART[a](col) if col else GIFT_ART[a]()
     elif ":" in a: fam, kind = a.split(":", 1); body = _CAT_ART[fam](kind)
     else: body = ART[a]()
     return svg(body, label=label + (f" — {v[0]}" if v and v[0] else ""))
