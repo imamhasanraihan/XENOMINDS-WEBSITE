@@ -272,7 +272,10 @@
    "tb6612fng-driver"
   ],
   "variants": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/25ga-370-motor-mxduyccp0.jpg",
+   "assets/img/uploads/25ga-370-motor-mxduyccx1.jpg"
+  ]
  },
  {
   "id": "tcrt5000l-sensor",
