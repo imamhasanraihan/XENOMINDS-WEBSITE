@@ -333,7 +333,7 @@
   "cat": "Modules",
   "art": "mux",
   "price": 180,
-  "compare": 0,
+  "compare": 210,
   "stock": 15,
   "name": "HW-178 CD74HC4067 16-Channel Analog Mux Module",
   "short": "Read 16 analog sensors with one ADC pin and 4 digital pins.",
@@ -375,7 +375,11 @@
    "tcrt5000l-sensor"
   ],
   "variants": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/hw-178-mux-mxev9iu50.jpg",
+   "assets/img/uploads/hw-178-mux-mxev9ive1.jpg",
+   "assets/img/uploads/hw-178-mux-mxev9iw22.jpg"
+  ]
  },
  {
   "id": "esp32-devkit",
