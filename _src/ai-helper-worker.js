@@ -7,7 +7,7 @@
    2. Create a free Cloudflare account → Workers & Pages → Create → "Hello World" worker.
    3. Replace its code with this file → Deploy.
    4. Worker → Settings → Variables and Secrets → add secret GEMINI_API_KEY = your key.
-      (optional) add ALLOWED_ORIGIN = https://imamhasanraihan.github.io
+      (optional) add ALLOWED_ORIGIN = https://www.xenominds.shop
    5. Copy the worker address (https://….workers.dev) into Admin → Shop settings →
       Design studio → "AI helper address", then Save & publish.
    Keep the key only in Cloudflare — never put it in the website or the repo. */

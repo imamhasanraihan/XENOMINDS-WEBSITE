@@ -10,7 +10,7 @@ A static store site (no server needed) for **Xeno Minds** (robotics) and **Chott
 4. Open the **Actions** tab and wait for “Build and deploy site” to turn green (1–2 minutes). The site is live at **https://imamhasanraihan.github.io/XENOMINDS-WEBSITE/**
 
 ## Add, edit or delete products (admin page)
-Open **https://imamhasanraihan.github.io/XENOMINDS-WEBSITE/admin.html**, sign in with a GitHub token (instructions are on the page), edit, then press **Save & publish**. Each save is one commit; the Action rebuilds the whole site (product pages, search, sitemap, Google data) in 1–2 minutes.
+Open **https://www.xenominds.shop/admin.html**, sign in with a GitHub token (instructions are on the page), edit, then press **Save & publish**. Each save is one commit; the Action rebuilds the whole site (product pages, search, sitemap, Google data) in 1–2 minutes.
 - Photos you upload are resized in the browser and stored in `assets/img/uploads/`. Use your own photos only.
 - Shop settings (phone, bKash/Nagad, delivery charges, coupons, Facebook links, analytics) are on the **Shop settings** tab.
 - Without a token you can open the admin in demo mode to look around; nothing is saved.
@@ -64,7 +64,7 @@ To let customers sign in (Google, Facebook, email or phone) and keep their cart,
    - **Email/Password** — one click.
    - **Phone** — one click (the free plan allows a small number of SMS per day).
    - **Facebook** — needs a free app at <https://developers.facebook.com>; paste its App ID and secret into Firebase.
-3. **Authentication → Settings → Authorized domains** → add `imamhasanraihan.github.io` (and your own domain if you get one).
+3. **Authentication → Settings → Authorized domains** → add `www.xenominds.shop` and `xenominds.shop`.
 4. **Build → Firestore Database → Create database**, then **Rules** → paste and publish:
 
    ```

@@ -6,4 +6,4 @@ Disallow: /orders.html
 Disallow: /account.html
 Disallow: /admin.html
 
-Sitemap: https://imamhasanraihan.github.io/XENOMINDS-WEBSITE/sitemap.xml
+Sitemap: https://www.xenominds.shop/sitemap.xml
