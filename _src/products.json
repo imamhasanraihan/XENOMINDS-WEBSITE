@@ -332,8 +332,8 @@
   "brand": "xeno",
   "cat": "Modules",
   "art": "mux",
-  "price": 180,
-  "compare": 210,
+  "price": 245,
+  "compare": 255,
   "stock": 15,
   "name": "HW-178 CD74HC4067 16-Channel Analog Mux Module",
   "short": "Read 16 analog sensors with one ADC pin and 4 digital pins.",
@@ -386,7 +386,7 @@
   "brand": "xeno",
   "cat": "Boards",
   "art": "esp32",
-  "price": 520,
+  "price": 540,
   "compare": 0,
   "stock": 20,
   "name": "ESP32 DevKit V1 (30-pin)",
@@ -429,7 +429,9 @@
    "jumper-wire-set"
   ],
   "variants": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/esp32-devkit-mxf0tq7e0.jpg"
+  ]
  },
  {
   "id": "arduino-nano",
