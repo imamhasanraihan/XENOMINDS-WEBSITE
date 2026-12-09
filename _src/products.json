@@ -902,7 +902,7 @@
   "brand": "xeno",
   "cat": "Boards",
   "art": "board:esp32cam",
-  "price": 850,
+  "price": 1100,
   "compare": 0,
   "stock": "order",
   "name": "ESP32-CAM with OV2640 Camera",
@@ -941,7 +941,9 @@
   "fbt": [
    "cp2102-usb-ttl"
   ],
-  "images": []
+  "images": [
+   "assets/img/uploads/esp32-cam-mxfubk7e0.jpg"
+  ]
  },
  {
   "id": "raspberry-pi-pico",
