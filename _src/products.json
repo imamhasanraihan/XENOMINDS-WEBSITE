@@ -1071,7 +1071,7 @@
   "brand": "xeno",
   "cat": "Cables & Programmers",
   "art": "board:cp2102",
-  "price": 240,
+  "price": 270,
   "compare": 0,
   "stock": "order",
   "name": "CP2102 USB-to-TTL Serial Converter",
@@ -1103,7 +1103,9 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/cp2102-usb-ttl-mxfukiaa0.jpg"
+  ]
  },
  {
   "id": "oled-096-i2c",
