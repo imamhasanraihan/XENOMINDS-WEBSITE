@@ -798,7 +798,7 @@
   "brand": "xeno",
   "cat": "Boards",
   "art": "board:promini",
-  "price": 380,
+  "price": 410,
   "compare": 0,
   "stock": "order",
   "name": "Arduino Pro Mini (5V 16MHz)",
@@ -837,7 +837,9 @@
    "cp2102-usb-ttl",
    "header-pins"
   ],
-  "images": []
+  "images": [
+   "assets/img/uploads/arduino-pro-mini-mxfu1ofh0.jpg"
+  ]
  },
  {
   "id": "nodemcu-esp8266",
