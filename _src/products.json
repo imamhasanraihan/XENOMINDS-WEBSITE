@@ -587,7 +587,7 @@
   "brand": "xeno",
   "cat": "Tools & Accessories",
   "art": "wires",
-  "price": 150,
+  "price": 120,
   "compare": 0,
   "stock": 50,
   "name": "Jumper Wires 40-pin Ribbon (20 cm)",
@@ -632,7 +632,9 @@
   ],
   "faq": [],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/jumper-wire-set-mxftik1l0.jpg"
+  ]
  },
  {
   "id": "custom-3d-printing",
