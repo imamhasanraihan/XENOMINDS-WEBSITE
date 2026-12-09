@@ -438,7 +438,7 @@
   "brand": "xeno",
   "cat": "Boards",
   "art": "nano",
-  "price": 380,
+  "price": 440,
   "compare": 0,
   "stock": 25,
   "name": "Arduino Nano Compatible Board (CH340)",
@@ -482,7 +482,9 @@
    "lfr-16ch-ir-array"
   ],
   "variants": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/arduino-nano-mxftcc570.jpg"
+  ]
  },
  {
   "id": "tb6612fng-driver",
