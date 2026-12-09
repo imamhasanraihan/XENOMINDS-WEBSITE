@@ -641,7 +641,7 @@
   "brand": "xeno",
   "cat": "Services",
   "art": "printer",
-  "price": 150,
+  "price": 5,
   "compare": 0,
   "stock": "svc",
   "name": "Custom 3D Printing Service (PLA / PETG / TPU)",
@@ -670,7 +670,9 @@
   "fbt": [],
   "quote": true,
   "variants": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/custom-3d-printing-mxftlptn0.jpg"
+  ]
  },
  {
   "id": "arduino-uno-r3",
