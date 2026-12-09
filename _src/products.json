@@ -846,7 +846,7 @@
   "brand": "xeno",
   "cat": "Boards",
   "art": "board:nodemcu",
-  "price": 480,
+  "price": 320,
   "compare": 0,
   "stock": "order",
   "name": "NodeMCU ESP8266 (CH340)",
@@ -893,7 +893,9 @@
   "fbt": [
    "relay-module-1ch"
   ],
-  "images": []
+  "images": [
+   "assets/img/uploads/nodemcu-esp8266-mxfu8p4e0.jpg"
+  ]
  },
  {
   "id": "esp32-cam",
