@@ -999,7 +999,7 @@
   "brand": "xeno",
   "cat": "Cables & Programmers",
   "art": "cable:ab",
-  "price": 90,
+  "price": 140,
   "compare": 0,
   "stock": "order",
   "name": "USB A-to-B Cable for Arduino Uno / Mega",
@@ -1026,7 +1026,9 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/usb-cable-a-b-mxfugrmy0.jpg"
+  ]
  },
  {
   "id": "usb-cable-mini",
