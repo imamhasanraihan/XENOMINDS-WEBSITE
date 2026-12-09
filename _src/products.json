@@ -491,7 +491,7 @@
   "brand": "xeno",
   "cat": "Motor Drivers",
   "art": "driver",
-  "price": 260,
+  "price": 215,
   "compare": 0,
   "stock": 10,
   "name": "TB6612FNG Dual Motor Driver",
@@ -530,7 +530,9 @@
    "25ga-370-motor"
   ],
   "variants": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/tb6612fng-driver-mxfth5fv0.jpg"
+  ]
  },
  {
   "id": "hc-sr04",
