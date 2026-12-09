@@ -574,7 +574,9 @@
    "esp32-devkit"
   ],
   "variants": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/hc-sr04-mxft1cx90.jpg"
+  ]
  },
  {
   "id": "jumper-wire-set",
