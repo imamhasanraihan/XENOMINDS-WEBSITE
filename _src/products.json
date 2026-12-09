@@ -1035,7 +1035,7 @@
   "brand": "xeno",
   "cat": "Cables & Programmers",
   "art": "cable:mini",
-  "price": 70,
+  "price": 85,
   "compare": 0,
   "stock": "order",
   "name": "Mini-USB Cable for Arduino Nano",
@@ -1062,7 +1062,9 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/usb-cable-mini-mxfujh4z0.jpg"
+  ]
  },
  {
   "id": "cp2102-usb-ttl",
