@@ -742,7 +742,7 @@
   "brand": "xeno",
   "cat": "Boards",
   "art": "board:mega",
-  "price": 1650,
+  "price": 1800,
   "compare": 0,
   "stock": "order",
   "name": "Arduino Mega 2560 Compatible",
@@ -789,7 +789,9 @@
   "fbt": [
    "usb-cable-a-b"
   ],
-  "images": []
+  "images": [
+   "assets/img/uploads/arduino-mega-2560-mxftxiy00.jpg"
+  ]
  },
  {
   "id": "arduino-pro-mini",
