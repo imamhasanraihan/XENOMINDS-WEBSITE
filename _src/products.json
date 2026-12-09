@@ -679,7 +679,7 @@
   "brand": "xeno",
   "cat": "Boards",
   "art": "board:uno",
-  "price": 850,
+  "price": 950,
   "compare": 0,
   "stock": "order",
   "name": "Arduino Uno R3 Compatible (CH340)",
@@ -733,7 +733,9 @@
    "usb-cable-a-b",
    "breadboard-830"
   ],
-  "images": []
+  "images": [
+   "assets/img/uploads/arduino-uno-r3-mxftnb500.jpg"
+  ]
  },
  {
   "id": "arduino-mega-2560",
