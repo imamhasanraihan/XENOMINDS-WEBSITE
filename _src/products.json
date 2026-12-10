@@ -1501,7 +1501,7 @@
   "brand": "xeno",
   "cat": "Sensors",
   "art": "sensor:irobstacle",
-  "price": 70,
+  "price": 55,
   "compare": 0,
   "stock": "order",
   "name": "IR Obstacle Avoidance Sensor (FC-51)",
@@ -1533,7 +1533,9 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/ir-obstacle-sensor-mxhgqeny0.jpg"
+  ]
  },
  {
   "id": "dht11-sensor",
