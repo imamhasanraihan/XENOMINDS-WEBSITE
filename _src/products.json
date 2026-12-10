@@ -1112,7 +1112,7 @@
   "brand": "xeno",
   "cat": "Displays",
   "art": "screen:oled096",
-  "price": 320,
+  "price": 285,
   "compare": 0,
   "stock": "order",
   "name": "0.96\" OLED Display 128×64 (I2C, SSD1306)",
@@ -1165,7 +1165,9 @@
    ]
   ],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/oled-096-i2c-mxha1nzv0.jpg"
+  ]
  },
  {
   "id": "oled-13-i2c",
