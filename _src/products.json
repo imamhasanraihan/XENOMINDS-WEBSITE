@@ -1174,7 +1174,7 @@
   "brand": "xeno",
   "cat": "Displays",
   "art": "screen:oled13",
-  "price": 480,
+  "price": 450,
   "compare": 0,
   "stock": "order",
   "name": "1.3\" OLED Display 128×64 (I2C, SH1106)",
@@ -1228,7 +1228,9 @@
    ]
   ],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/oled-13-i2c-mxha4oxm0.jpg"
+  ]
  },
  {
   "id": "oled-091-i2c",
