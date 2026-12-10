@@ -1460,7 +1460,7 @@
   "brand": "xeno",
   "cat": "Displays",
   "art": "screen:max7219",
-  "price": 240,
+  "price": 215,
   "compare": 0,
   "stock": "order",
   "name": "MAX7219 8×8 LED Dot Matrix Module",
@@ -1492,7 +1492,9 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/max7219-matrix-mxhgkbq70.jpg"
+  ]
  },
  {
   "id": "ir-obstacle-sensor",
