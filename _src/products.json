@@ -1419,7 +1419,7 @@
   "brand": "xeno",
   "cat": "Displays",
   "art": "screen:tm1637",
-  "price": 140,
+  "price": 120,
   "compare": 0,
   "stock": "order",
   "name": "TM1637 4-Digit 7-Segment Display",
@@ -1451,7 +1451,9 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/tm1637-display-mxhewhrz0.jpg"
+  ]
  },
  {
   "id": "max7219-matrix",
