@@ -1237,7 +1237,7 @@
   "brand": "xeno",
   "cat": "Displays",
   "art": "screen:oled091",
-  "price": 260,
+  "price": 330,
   "compare": 0,
   "stock": "order",
   "name": "0.91\" OLED Display 128×32 (I2C)",
@@ -1273,7 +1273,9 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/oled-091-i2c-mxha6uxy0.jpg"
+  ]
  },
  {
   "id": "lcd-1602-i2c",
