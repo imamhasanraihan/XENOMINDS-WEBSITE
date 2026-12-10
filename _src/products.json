@@ -1592,7 +1592,7 @@
   "brand": "xeno",
   "cat": "Sensors",
   "art": "sensor:dht22",
-  "price": 390,
+  "price": 600,
   "compare": 0,
   "stock": "order",
   "name": "DHT22 (AM2302) Temperature & Humidity Sensor",
@@ -1624,7 +1624,9 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/dht22-sensor-mxhhi4aq0.jpg"
+  ]
  },
  {
   "id": "mpu6050-gy521",
