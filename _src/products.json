@@ -1542,7 +1542,7 @@
   "brand": "xeno",
   "cat": "Sensors",
   "art": "sensor:dht11",
-  "price": 130,
+  "price": 115,
   "compare": 0,
   "stock": "order",
   "name": "DHT11 Temperature & Humidity Sensor",
@@ -1583,7 +1583,9 @@
    ]
   ],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/dht11-sensor-mxhgzlgx0.jpg"
+  ]
  },
  {
   "id": "dht22-sensor",
