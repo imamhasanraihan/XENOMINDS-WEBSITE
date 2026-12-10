@@ -1374,7 +1374,7 @@
   "brand": "xeno",
   "cat": "Displays",
   "art": "screen:tft18",
-  "price": 480,
+  "price": 570,
   "compare": 0,
   "stock": "order",
   "name": "1.8\" Color TFT Display 128×160 (ST7735, SPI)",
@@ -1410,7 +1410,9 @@
   "faq": [],
   "variants": [],
   "fbt": [],
-  "images": []
+  "images": [
+   "assets/img/uploads/tft-18-st7735-mxheuas00.jpg"
+  ]
  },
  {
   "id": "tm1637-display",
